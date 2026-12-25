@@ -1,0 +1,93 @@
+# FBR Invoice Fixer build plan
+
+**Goal:** an AI agent that fixes sales invoices rejected by a simulated FBR checker, with a person approving every fix.
+
+**Design:** https://claude.ai/artifact/VBL7D93eNkfJTzstewUfHS (approved 2026-12-25)
+
+**How it is built:** fixed LangGraph steps. Normal code makes the sure fixes, AI only picks from allowed lists, and a person supplies missing facts. The checker replies in FBR's own response format.
+
+**Tools:** Python 3.11+, LangGraph, LangChain (Gemini, Groq backup), LangSmith, Streamlit, pytest.
+
+## Rules for every task
+
+- Free tools only. Fake invoices only. The screen and README say "simulated FBR checker".
+- Codes and messages come from FBR's document v1.12, never from the private guide.
+- The 18 codes: 0001 0002 0005 0009 0013 0019 0046 0052 0053 0058 0073 0074 0090 0091 0099 0102 0104 0300.
+- Scenarios: SN001, SN002, SN005, SN008.
+- Nothing changes in an invoice without approval. The agent never makes up a number, price or product code.
+- API keys live in `.env`, which is never committed.
+- Write the test first, see it fail, then write the code.
+
+## Inputs most likely to break it
+
+1. Numbers typed as text, such as `"1,000.00"`: give 0300, do not crash. (Task 2)
+2. A date that looks right but is not real, such as `2025-02-30`: give 0005. (Task 2)
+3. An invoice with many items where only one is bad: only that item fails. (Task 2)
+4. An invoice outside our scope, such as a debit note or steel sale: say "not supported", not a fake error code. (Task 2)
+5. A file that is not proper JSON: show one clear line, not a Python error page. (Task 3)
+
+## Week 1: checker, test invoices, normal-code fixes
+
+### Task 1: Rule book and sample lists
+Files: `fbr_fixer/data/rulebook.json`, `fbr_fixer/data/reference.json`, `fbr_fixer/rulebook.py`, `tests/test_rulebook.py`
+
+- `load_rulebook() -> dict[str, Rule]`. `Rule` has `code, message, meaning, field, level ("invoice" or "item"), fixer ("code", "ai" or "person"), page, note`.
+- `load_reference() -> dict` with `provinces`, `registered_sellers`, `sale_types`, `unsupported_sale_types`, `products`. Each product has `description`, `uoms`, `sale_types` (sale type to allowed rates) and `source`.
+- [x] Test: exactly the 18 codes, split 7 code, 6 AI, 5 person, each with a page from 36 to 41.
+
+### Task 2: Practice checker
+Files: `fbr_fixer/checker.py`, `tests/test_checker.py`
+
+- `validate(invoice: dict, now: datetime | None = None) -> dict` in FBR's reply shape. `UnsupportedInvoice(ValueError)` for anything outside our scope.
+- [x] Test: FBR's own sample item passes, every one of the 18 codes can be triggered, plus inputs 1 to 4 above.
+
+### Task 3: Command line check and examples
+Files: `fbr_fixer/__main__.py`, `examples/*.json`, `tests/test_cli.py`, `README.md`
+
+- `python -m fbr_fixer invoice.json` prints the result in easy words. Exit code 0 passes, 1 has errors, 2 cannot be read.
+- [x] Test: good file, broken file, not-JSON file.
+
+### Task 4: Normal-code fixes
+Files: `fbr_fixer/fixes.py`, `tests/test_fixes.py`
+
+- `propose(invoice: dict, code: str, item: int | None) -> Fix | None`. `Fix` has `path, old, new, reason, by`. `None` means a person is needed. `apply_fix(invoice, fix) -> dict` returns a new invoice.
+- [x] Test: one sure fix for each of 0002, 0005, 0053, 0091, 0102, 0104, 0300. `05/04/2025` gives `None`. The input invoice is never changed.
+
+### Task 5: First 30 test invoices
+Files: `evals/build_cases.py`, `evals/cases_dev.json`, `tests/test_cases.py`
+
+- Each case has `id, invoice, expected_codes, expected_invoice, needs_person`.
+- [ ] Test: the checker returns the expected codes for each broken invoice, and every expected fixed invoice passes.
+
+## Week 2: agent, AI fixes, screen
+
+### Task 6: LangGraph flow
+File: `fbr_fixer/graph.py`
+
+- State: `invoice, response, proposal, history, tries, status`. Nodes: `check, find_cause, suggest, person_decides, apply_fix`. Pause with `interrupt`, continue with `Command(resume=...)`.
+- [ ] Test without any AI: approve passes the invoice, reject hands over, the third failed try hands over, and nothing changes before approval.
+
+### Task 7: AI fixes
+File: `fbr_fixer/ai.py`
+
+- `choose(invoice, rule, allowed: list[str]) -> Choice` with `value: str | None` and `reason`. An answer outside `allowed` becomes `None`. Gemini first, Groq if Gemini fails or hits its limit.
+- [ ] Needs from Been: free Gemini and Groq keys. Check the real daily limit in AI Studio, then pick the model.
+- [ ] Test with a fake model: good answer, answer outside the list, both models down.
+
+### Task 8: Streamlit screen
+File: `app.py`
+
+- Pick an example or upload JSON, see old and new values with the reason, then approve, reject or type the missing value.
+- [ ] Test with Streamlit's own app tester: the full approve path and the reject path.
+
+## Week 3: scores and going live
+
+### Task 9: Hidden 20 invoices and scoring
+Files: `evals/cases_hidden.json`, `evals/run.py`
+
+- Scores: correct fixes, made-up values (target 0), asked a person when needed, and normal code alone against code plus AI. Save to `evals/results/` and send to LangSmith when a key is set.
+- [ ] Test: the scorer gives known scores on a tiny made-up set.
+
+### Task 10: Go live
+- [ ] Needs from Been: a GitHub repository and a Streamlit account.
+- [ ] README with the flow picture, scores, limits and a short demo video.

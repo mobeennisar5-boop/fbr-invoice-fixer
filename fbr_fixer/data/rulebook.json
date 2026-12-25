@@ -1,0 +1,186 @@
+{
+  "source": "FBR Technical Specification for DI API, version 1.12, last updated 24 July 2025",
+  "url": "https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf",
+  "rules": [
+    {
+      "code": "0001",
+      "message": "Seller not registered for sales tax, please provide valid registration/NTN.",
+      "meaning": "The seller's number is missing, badly written, or not registered for sales tax.",
+      "field": "sellerNTNCNIC",
+      "level": "invoice",
+      "fixer": "person",
+      "page": 36,
+      "note": ""
+    },
+    {
+      "code": "0002",
+      "message": "Invalid Buyer Registration No or NTN",
+      "meaning": "The buyer's number is not written properly. It must be only digits: 13 for a CNIC, or 7 or 9 for an NTN.",
+      "field": "buyerNTNCNIC",
+      "level": "invoice",
+      "fixer": "code",
+      "page": 36,
+      "note": "FBR's document disagrees with itself: this code says NTN is 7 or 9 digits, but code 0402 and the sample invoice say 7. We accept both."
+    },
+    {
+      "code": "0005",
+      "message": "please provide date in valid format 01-DEC-2021",
+      "meaning": "The invoice date must be a real date written as YYYY-MM-DD, such as 2025-05-25.",
+      "field": "invoiceDate",
+      "level": "invoice",
+      "fixer": "code",
+      "page": 36,
+      "note": "FBR's message shows 01-DEC-2021, but its explanation and samples use YYYY-MM-DD. We use YYYY-MM-DD."
+    },
+    {
+      "code": "0009",
+      "message": "Provide Buyer registration No.",
+      "meaning": "The buyer is registered, so the buyer's number is needed.",
+      "field": "buyerNTNCNIC",
+      "level": "invoice",
+      "fixer": "person",
+      "page": 36,
+      "note": "Page 10 says the number is optional when the buyer is unregistered."
+    },
+    {
+      "code": "0013",
+      "message": "Provide valid Sale type.",
+      "meaning": "The sale type is empty or is not one FBR knows.",
+      "field": "saleType",
+      "level": "item",
+      "fixer": "ai",
+      "page": 36,
+      "note": ""
+    },
+    {
+      "code": "0019",
+      "message": "Please provide HSCode",
+      "meaning": "The product code (HS code) is missing.",
+      "field": "hsCode",
+      "level": "item",
+      "fixer": "person",
+      "page": 36,
+      "note": "Code 0044 on page 38 means the same thing. We use 0019."
+    },
+    {
+      "code": "0046",
+      "message": "Provide rate.",
+      "meaning": "The tax rate is empty or does not fit this product and sale type.",
+      "field": "rate",
+      "level": "item",
+      "fixer": "ai",
+      "page": 38,
+      "note": "Code 0020 on page 36 also covers an empty rate. We use 0046, as in FBR's sample reply on page 14."
+    },
+    {
+      "code": "0052",
+      "message": "Please provide valid HS Code against invoice no:",
+      "meaning": "The product code does not match the sale type.",
+      "field": "saleType",
+      "level": "item",
+      "fixer": "ai",
+      "page": 38,
+      "note": "FBR's sample on page 13 reports this for the whole invoice. We report it on the item, so the bad line is clear."
+    },
+    {
+      "code": "0053",
+      "message": "Provided buyer registration type is invalid",
+      "meaning": "The buyer type must be Registered or Unregistered.",
+      "field": "buyerRegistrationType",
+      "level": "invoice",
+      "fixer": "code",
+      "page": 38,
+      "note": "FBR has code 0012 for an empty value. We use 0053 for both."
+    },
+    {
+      "code": "0058",
+      "message": "Self-invoicing not allowed",
+      "meaning": "The buyer and the seller have the same number.",
+      "field": "buyerNTNCNIC",
+      "level": "invoice",
+      "fixer": "person",
+      "page": 38,
+      "note": ""
+    },
+    {
+      "code": "0073",
+      "message": "Provide Sale Origination Province of Supplier",
+      "meaning": "The seller's province is missing or is not a province name.",
+      "field": "sellerProvince",
+      "level": "invoice",
+      "fixer": "ai",
+      "page": 38,
+      "note": "FBR only describes an empty value. Refusing a city name is our own reading."
+    },
+    {
+      "code": "0074",
+      "message": "Provide Destination of Supply",
+      "meaning": "The buyer's province is missing or is not a province name.",
+      "field": "buyerProvince",
+      "level": "invoice",
+      "fixer": "ai",
+      "page": 38,
+      "note": "FBR only describes an empty value. Refusing a city name is our own reading."
+    },
+    {
+      "code": "0090",
+      "message": "Please provide Fixed / notified value or Retail Price",
+      "meaning": "3rd schedule goods are taxed on the retail price, so the retail price is needed.",
+      "field": "fixedNotifiedValueOrRetailPrice",
+      "level": "item",
+      "fixer": "person",
+      "page": 39,
+      "note": ""
+    },
+    {
+      "code": "0091",
+      "message": "Extra tax must be empty.",
+      "meaning": "Extra tax must be left blank for this sale type. Even 0 is not allowed.",
+      "field": "extraTax",
+      "level": "item",
+      "fixer": "code",
+      "page": 39,
+      "note": "FBR does not say which sale types this covers. Using it for reduced rate goods is our own reading."
+    },
+    {
+      "code": "0099",
+      "message": "Provide uom.",
+      "meaning": "The unit does not fit this product code.",
+      "field": "uoM",
+      "level": "item",
+      "fixer": "ai",
+      "page": 40,
+      "note": ""
+    },
+    {
+      "code": "0102",
+      "message": "Calculated tax not matched in 3rd schedule",
+      "meaning": "The sales tax is not equal to the retail price times the rate.",
+      "field": "salesTaxApplicable",
+      "level": "item",
+      "fixer": "code",
+      "page": 40,
+      "note": "FBR does not print the formula. We read the retail price as the total for the line."
+    },
+    {
+      "code": "0104",
+      "message": "The calculated percentage sales tax does not match.",
+      "meaning": "The sales tax is not equal to the sales value times the rate.",
+      "field": "salesTaxApplicable",
+      "level": "item",
+      "fixer": "code",
+      "page": 40,
+      "note": "FBR does not give a rounding rule. We allow a difference of 0.01 rupee."
+    },
+    {
+      "code": "0300",
+      "message": "Provided decimal value is not valid at field",
+      "meaning": "A number is missing, negative, far too big, or typed as text.",
+      "field": "(the number named in the error)",
+      "level": "item",
+      "fixer": "code",
+      "page": 40,
+      "note": "FBR does not list what makes a number invalid. Refusing text, negative and huge numbers is our own reading."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "warning": "Small sample lists for the practice checker. Do not use them for real tax work. FBR's full lists need a security token.",
+  "provinces": [
+    "Punjab",
+    "Sindh",
+    "Khyber Pakhtunkhwa",
+    "Balochistan",
+    "Capital Territory",
+    "Gilgit Baltistan",
+    "Azad Jammu and Kashmir"
+  ],
+  "provinces_source": "Punjab and Sindh are in the FBR document (page 23). The other names are sample data.",
+  "registered_sellers": [
+    "9000001",
+    "9000002",
+    "9000003"
+  ],
+  "registered_sellers_source": "Made-up numbers.",
+  "sale_types": [
+    "Goods at Standard Rate (default)",
+    "Goods at Reduced Rate",
+    "3rd Schedule Goods"
+  ],
+  "unsupported_sale_types": [
+    "Steel Melting and re-rolling",
+    "Ship breaking",
+    "Exempt Goods",
+    "Goods at zero-rate",
+    "Cotton Ginners",
+    "Telecommunication services",
+    "Toll Manufacturing",
+    "Petroleum Products",
+    "Electricity Supply to Retailers",
+    "Gas to CNG stations",
+    "Mobile Phones",
+    "Processing/ Conversion of Goods",
+    "Goods (FED in ST Mode)",
+    "Services (FED in ST Mode)",
+    "Services",
+    "Electric Vehicle",
+    "Cement /Concrete Block",
+    "Potassium Chlorate",
+    "CNG Sales",
+    "Goods as per SRO.297(|)/2023",
+    "Non-Adjustable Supplies"
+  ],
+  "products": {
+    "0101.2100": {
+      "description": "Horses",
+      "uoms": [
+        "Numbers, pieces, units"
+      ],
+      "sale_types": {
+        "Goods at Standard Rate (default)": [
+          "18%"
+        ]
+      },
+      "source": "FBR document page 8: code, unit and rate. Product name is ours"
+    },
+    "5904.9000": {
+      "description": "Floor coverings",
+      "uoms": [
+        "Square Meter"
+      ],
+      "sale_types": {
+        "Goods at Standard Rate (default)": [
+          "18%"
+        ]
+      },
+      "source": "FBR document page 31: code and unit. The rest is sample data"
+    },
+    "8471.3000": {
+      "description": "Laptop computers",
+      "uoms": [
+        "Numbers, pieces, units"
+      ],
+      "sale_types": {
+        "Goods at Standard Rate (default)": [
+          "18%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    },
+    "9403.3000": {
+      "description": "Wooden office furniture",
+      "uoms": [
+        "Numbers, pieces, units"
+      ],
+      "sale_types": {
+        "Goods at Standard Rate (default)": [
+          "18%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    },
+    "4819.1000": {
+      "description": "Paper cartons and boxes",
+      "uoms": [
+        "KG",
+        "Numbers, pieces, units"
+      ],
+      "sale_types": {
+        "Goods at Standard Rate (default)": [
+          "18%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    },
+    "3102.1000": {
+      "description": "Urea fertilizer",
+      "uoms": [
+        "KG"
+      ],
+      "sale_types": {
+        "Goods at Reduced Rate": [
+          "5%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    },
+    "8432.1000": {
+      "description": "Ploughs",
+      "uoms": [
+        "Numbers, pieces, units"
+      ],
+      "sale_types": {
+        "Goods at Reduced Rate": [
+          "5%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    },
+    "8701.9200": {
+      "description": "Farm tractors",
+      "uoms": [
+        "Numbers, pieces, units"
+      ],
+      "sale_types": {
+        "Goods at Standard Rate (default)": [
+          "18%"
+        ],
+        "Goods at Reduced Rate": [
+          "10%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    },
+    "3401.1100": {
+      "description": "Toilet soap",
+      "uoms": [
+        "KG"
+      ],
+      "sale_types": {
+        "3rd Schedule Goods": [
+          "18%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    },
+    "1905.3100": {
+      "description": "Sweet biscuits",
+      "uoms": [
+        "KG"
+      ],
+      "sale_types": {
+        "3rd Schedule Goods": [
+          "18%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    },
+    "2202.1000": {
+      "description": "Soft drinks",
+      "uoms": [
+        "Liter"
+      ],
+      "sale_types": {
+        "3rd Schedule Goods": [
+          "18%"
+        ]
+      },
+      "source": "sample data, not checked with FBR"
+    }
+  }
+}

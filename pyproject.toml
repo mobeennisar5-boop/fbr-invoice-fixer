@@ -1,0 +1,16 @@
+[project]
+name = "fbr-invoice-fixer"
+version = "0.1.0"
+description = "Finds and fixes errors in tax invoices, using a simulated FBR checker"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["fbr_fixer*"]
