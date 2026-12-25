@@ -1,0 +1,2723 @@
+[
+ {
+  "id": "buyer-cnic-dashes",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-07-03",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "12345-6789012-3",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 354000.0,
+     "valueSalesExcludingST": 300000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 54000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0002",
+    "item": null,
+    "field": "buyerNTNCNIC"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-07-03",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 354000.0,
+     "valueSalesExcludingST": 300000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 54000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "buyer-ntn-spaces",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-07-08",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "800 0001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 4,
+     "totalValues": 87320.0,
+     "valueSalesExcludingST": 74000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 13320.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0002",
+    "item": null,
+    "field": "buyerNTNCNIC"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-07-08",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 4,
+     "totalValues": 87320.0,
+     "valueSalesExcludingST": 74000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 13320.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "date-month-name",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "15-Jul-2025",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "4819.1000",
+     "productDescription": "Printed paper boxes, sold by weight",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 50,
+     "totalValues": 15340.0,
+     "valueSalesExcludingST": 13000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 2340.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0005",
+    "item": null,
+    "field": "invoiceDate"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-07-15",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "4819.1000",
+     "productDescription": "Printed paper boxes, sold by weight",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 50,
+     "totalValues": 15340.0,
+     "valueSalesExcludingST": 13000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 2340.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "date-day-first",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "23/08/2025",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "KG",
+     "quantity": 500,
+     "totalValues": 47250.0,
+     "valueSalesExcludingST": 45000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 2250.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0005",
+    "item": null,
+    "field": "invoiceDate"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-23",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "KG",
+     "quantity": 500,
+     "totalValues": 47250.0,
+     "valueSalesExcludingST": 45000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 2250.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "buyer-type-short",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-01",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "3210987654321",
+   "buyerBusinessName": "Sample Cash and Carry",
+   "buyerProvince": "Azad Jammu and Kashmir",
+   "buyerAddress": "Main Bazaar, Kotli",
+   "buyerRegistrationType": "Regd.",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 43660.0,
+     "valueSalesExcludingST": 37000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 6660.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0053",
+    "item": null,
+    "field": "buyerRegistrationType"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-01",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "3210987654321",
+   "buyerBusinessName": "Sample Cash and Carry",
+   "buyerProvince": "Azad Jammu and Kashmir",
+   "buyerAddress": "Main Bazaar, Kotli",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 43660.0,
+     "valueSalesExcludingST": 37000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 6660.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "buyer-type-hyphen",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-04",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "",
+   "buyerBusinessName": "Walk-in customer",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Model Town, Lahore",
+   "buyerRegistrationType": "Un-Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN002",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0053",
+    "item": null,
+    "field": "buyerRegistrationType"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-04",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "",
+   "buyerBusinessName": "Walk-in customer",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Model Town, Lahore",
+   "buyerRegistrationType": "Unregistered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN002",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "extra-tax-zero",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-11",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "8432.1000",
+     "productDescription": "Tractor plough",
+     "rate": "5%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 68250.0,
+     "valueSalesExcludingST": 65000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 3250.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "KG",
+     "quantity": 200,
+     "totalValues": 18900.0,
+     "valueSalesExcludingST": 18000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 900.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0091",
+    "item": 2,
+    "field": "extraTax"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-11",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "8432.1000",
+     "productDescription": "Tractor plough",
+     "rate": "5%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 68250.0,
+     "valueSalesExcludingST": 65000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 3250.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "KG",
+     "quantity": 200,
+     "totalValues": 18900.0,
+     "valueSalesExcludingST": 18000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 900.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "soap-tax-on-sale-value",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-19",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "3401.1100",
+     "productDescription": "Toilet soap bars",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 20,
+     "totalValues": 15680.0,
+     "valueSalesExcludingST": 12800.0,
+     "fixedNotifiedValueOrRetailPrice": 16000.0,
+     "salesTaxApplicable": 2304.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0102",
+    "item": 1,
+    "field": "salesTaxApplicable"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-08-19",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "3401.1100",
+     "productDescription": "Toilet soap bars",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 20,
+     "totalValues": 15680.0,
+     "valueSalesExcludingST": 12800.0,
+     "fixedNotifiedValueOrRetailPrice": 16000.0,
+     "salesTaxApplicable": 2880.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "tax-old-17-percent",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-02",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 10,
+     "totalValues": 218300.0,
+     "valueSalesExcludingST": 185000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 31450.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0104",
+    "item": 1,
+    "field": "salesTaxApplicable"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-02",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 10,
+     "totalValues": 218300.0,
+     "valueSalesExcludingST": 185000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 33300.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "tax-missing-zero",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-05",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "8000003",
+   "buyerBusinessName": "Fake Hardware",
+   "buyerProvince": "Khyber Pakhtunkhwa",
+   "buyerAddress": "Mansehra Road, Abbottabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "KG",
+     "quantity": 1000,
+     "totalValues": 94500.0,
+     "valueSalesExcludingST": 90000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 450.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0104",
+    "item": 1,
+    "field": "salesTaxApplicable"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-05",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "8000003",
+   "buyerBusinessName": "Fake Hardware",
+   "buyerProvince": "Khyber Pakhtunkhwa",
+   "buyerAddress": "Mansehra Road, Abbottabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "KG",
+     "quantity": 1000,
+     "totalValues": 94500.0,
+     "valueSalesExcludingST": 90000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 4500.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "value-typed-with-commas",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-09",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 354000.0,
+     "valueSalesExcludingST": "3,00,000.00",
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 54000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0300",
+    "item": 1,
+    "field": "valueSalesExcludingST"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-09",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 354000.0,
+     "valueSalesExcludingST": 300000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 54000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "sale-type-shop-words",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-12",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 6,
+     "totalValues": 130980.0,
+     "valueSalesExcludingST": 111000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 19980.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Normal 18% sale",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0013",
+    "item": 1,
+    "field": "saleType"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-12",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 6,
+     "totalValues": 130980.0,
+     "valueSalesExcludingST": 111000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 19980.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "sale-type-empty",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-16",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "1905.3100",
+     "productDescription": "Sweet biscuits",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 30,
+     "totalValues": 18540.0,
+     "valueSalesExcludingST": 15300.0,
+     "fixedNotifiedValueOrRetailPrice": 18000.0,
+     "salesTaxApplicable": 3240.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0013",
+    "item": 1,
+    "field": "saleType"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-16",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "1905.3100",
+     "productDescription": "Sweet biscuits",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 30,
+     "totalValues": 18540.0,
+     "valueSalesExcludingST": 15300.0,
+     "fixedNotifiedValueOrRetailPrice": 18000.0,
+     "salesTaxApplicable": 3240.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "rate-without-percent",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-20",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "3210987654321",
+   "buyerBusinessName": "Sample Cash and Carry",
+   "buyerProvince": "Azad Jammu and Kashmir",
+   "buyerAddress": "Main Bazaar, Kotli",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "4819.1000",
+     "productDescription": "Printed paper boxes, sold by weight",
+     "rate": "18",
+     "uoM": "KG",
+     "quantity": 120,
+     "totalValues": 36816.0,
+     "valueSalesExcludingST": 31200.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 5616.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0046",
+    "item": 1,
+    "field": "rate"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-20",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "3210987654321",
+   "buyerBusinessName": "Sample Cash and Carry",
+   "buyerProvince": "Azad Jammu and Kashmir",
+   "buyerAddress": "Main Bazaar, Kotli",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "4819.1000",
+     "productDescription": "Printed paper boxes, sold by weight",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 120,
+     "totalValues": 36816.0,
+     "valueSalesExcludingST": 31200.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 5616.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "rate-wrong-for-urea",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-24",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 300,
+     "totalValues": 28350.0,
+     "valueSalesExcludingST": 27000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 1350.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0046",
+    "item": 1,
+    "field": "rate"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-09-24",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "KG",
+     "quantity": 300,
+     "totalValues": 28350.0,
+     "valueSalesExcludingST": 27000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 1350.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "drinks-as-standard-goods",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-01",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "1905.3100",
+     "productDescription": "Sweet biscuits",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 10,
+     "totalValues": 6180.0,
+     "valueSalesExcludingST": 5100.0,
+     "fixedNotifiedValueOrRetailPrice": 6000.0,
+     "salesTaxApplicable": 1080.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "2202.1000",
+     "productDescription": "Soft drink bottles",
+     "rate": "18%",
+     "uoM": "Liter",
+     "quantity": 96,
+     "totalValues": 12326.4,
+     "valueSalesExcludingST": 10080.0,
+     "fixedNotifiedValueOrRetailPrice": 12480.0,
+     "salesTaxApplicable": 2246.4,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0052",
+    "item": 2,
+    "field": "saleType"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-01",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "1905.3100",
+     "productDescription": "Sweet biscuits",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 10,
+     "totalValues": 6180.0,
+     "valueSalesExcludingST": 5100.0,
+     "fixedNotifiedValueOrRetailPrice": 6000.0,
+     "salesTaxApplicable": 1080.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "2202.1000",
+     "productDescription": "Soft drink bottles",
+     "rate": "18%",
+     "uoM": "Liter",
+     "quantity": 96,
+     "totalValues": 12326.4,
+     "valueSalesExcludingST": 10080.0,
+     "fixedNotifiedValueOrRetailPrice": 12480.0,
+     "salesTaxApplicable": 2246.4,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "laptop-as-reduced-rate",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-06",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "",
+   "buyerBusinessName": "Walk-in customer",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Model Town, Lahore",
+   "buyerRegistrationType": "Unregistered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN002",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0052",
+    "item": 1,
+    "field": "saleType"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-06",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "",
+   "buyerBusinessName": "Walk-in customer",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Model Town, Lahore",
+   "buyerRegistrationType": "Unregistered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN002",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "seller-city-not-province",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-09",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Karachi",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 21830.0,
+     "valueSalesExcludingST": 18500.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 3330.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0073",
+    "item": null,
+    "field": "sellerProvince"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-09",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 21830.0,
+     "valueSalesExcludingST": 18500.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 3330.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "buyer-province-short-name",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-14",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000003",
+   "buyerBusinessName": "Fake Hardware",
+   "buyerProvince": "KPK",
+   "buyerAddress": "Mansehra Road, Abbottabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "8432.1000",
+     "productDescription": "Tractor plough",
+     "rate": "5%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 136500.0,
+     "valueSalesExcludingST": 130000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 6500.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0074",
+    "item": null,
+    "field": "buyerProvince"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-14",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000003",
+   "buyerBusinessName": "Fake Hardware",
+   "buyerProvince": "Khyber Pakhtunkhwa",
+   "buyerAddress": "Mansehra Road, Abbottabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "8432.1000",
+     "productDescription": "Tractor plough",
+     "rate": "5%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 136500.0,
+     "valueSalesExcludingST": 130000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 6500.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "buyer-province-empty-kotli",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-17",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "3210987654321",
+   "buyerBusinessName": "Sample Cash and Carry",
+   "buyerProvince": "",
+   "buyerAddress": "Main Bazaar, Kotli",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 3,
+     "totalValues": 531000.0,
+     "valueSalesExcludingST": 450000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 81000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0074",
+    "item": null,
+    "field": "buyerProvince"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-17",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "3210987654321",
+   "buyerBusinessName": "Sample Cash and Carry",
+   "buyerProvince": "Azad Jammu and Kashmir",
+   "buyerAddress": "Main Bazaar, Kotli",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 3,
+     "totalValues": 531000.0,
+     "valueSalesExcludingST": 450000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 81000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "unit-short-name",
+  "kind": "single",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-21",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 3,
+     "totalValues": 65490.0,
+     "valueSalesExcludingST": 55500.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 9990.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "pcs",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0099",
+    "item": 2,
+    "field": "uoM"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-21",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 3,
+     "totalValues": 65490.0,
+     "valueSalesExcludingST": 55500.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 9990.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "dashes-and-date",
+  "kind": "multi",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "28 October 2025",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "1234567-890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "4819.1000",
+     "productDescription": "Printed paper boxes, sold by weight",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 80,
+     "totalValues": 24544.0,
+     "valueSalesExcludingST": 20800.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 3744.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0005",
+    "item": null,
+    "field": "invoiceDate"
+   },
+   {
+    "code": "0002",
+    "item": null,
+    "field": "buyerNTNCNIC"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-10-28",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "4819.1000",
+     "productDescription": "Printed paper boxes, sold by weight",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 80,
+     "totalValues": 24544.0,
+     "valueSalesExcludingST": 20800.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 3744.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "city-and-wrong-tax",
+  "kind": "multi",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-03",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Hyderabad",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 5,
+     "totalValues": 109150.0,
+     "valueSalesExcludingST": 92500.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 16500.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0074",
+    "item": null,
+    "field": "buyerProvince"
+   },
+   {
+    "code": "0104",
+    "item": 2,
+    "field": "salesTaxApplicable"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-03",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 5,
+     "totalValues": 109150.0,
+     "valueSalesExcludingST": 92500.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 16650.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "two-bad-items",
+  "kind": "multi",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-07",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "3401.1100",
+     "productDescription": "Toilet soap bars",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 10,
+     "totalValues": 7840.0,
+     "valueSalesExcludingST": 6400.0,
+     "fixedNotifiedValueOrRetailPrice": 8000.0,
+     "salesTaxApplicable": 1152.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "2202.1000",
+     "productDescription": "Soft drink bottles",
+     "rate": "18%",
+     "uoM": "Ltr",
+     "quantity": 48,
+     "totalValues": 6163.2,
+     "valueSalesExcludingST": 5040.0,
+     "fixedNotifiedValueOrRetailPrice": 6240.0,
+     "salesTaxApplicable": 1123.2,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0102",
+    "item": 1,
+    "field": "salesTaxApplicable"
+   },
+   {
+    "code": "0099",
+    "item": 2,
+    "field": "uoM"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-07",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "3401.1100",
+     "productDescription": "Toilet soap bars",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 10,
+     "totalValues": 7840.0,
+     "valueSalesExcludingST": 6400.0,
+     "fixedNotifiedValueOrRetailPrice": 8000.0,
+     "salesTaxApplicable": 1440.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "2202.1000",
+     "productDescription": "Soft drink bottles",
+     "rate": "18%",
+     "uoM": "Liter",
+     "quantity": 48,
+     "totalValues": 6163.2,
+     "valueSalesExcludingST": 5040.0,
+     "fixedNotifiedValueOrRetailPrice": 6240.0,
+     "salesTaxApplicable": 1123.2,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "same-item-two-errors",
+  "kind": "multi",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-13",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "1905.3100",
+     "productDescription": "Sweet biscuits",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 25,
+     "totalValues": 15450.0,
+     "valueSalesExcludingST": 12750.0,
+     "fixedNotifiedValueOrRetailPrice": 15000.0,
+     "salesTaxApplicable": 2295.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0052",
+    "item": 1,
+    "field": "saleType"
+   },
+   {
+    "code": "0102",
+    "item": 1,
+    "field": "salesTaxApplicable"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-13",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "1905.3100",
+     "productDescription": "Sweet biscuits",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 25,
+     "totalValues": 15450.0,
+     "valueSalesExcludingST": 12750.0,
+     "fixedNotifiedValueOrRetailPrice": 15000.0,
+     "salesTaxApplicable": 2700.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "reduced-rate-messy",
+  "kind": "multi",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-18",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "8000003",
+   "buyerBusinessName": "Fake Hardware",
+   "buyerProvince": "Khyber Pakhtunkhwa",
+   "buyerAddress": "Mansehra Road, Abbottabad",
+   "buyerRegistrationType": "Reg.",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "Kilogram",
+     "quantity": 400,
+     "totalValues": 37800.0,
+     "valueSalesExcludingST": 36000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 1800.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0053",
+    "item": null,
+    "field": "buyerRegistrationType"
+   },
+   {
+    "code": "0099",
+    "item": 1,
+    "field": "uoM"
+   },
+   {
+    "code": "0091",
+    "item": 1,
+    "field": "extraTax"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-18",
+   "sellerNTNCNIC": "9000003",
+   "sellerBusinessName": "Demo Distributors",
+   "sellerProvince": "Khyber Pakhtunkhwa",
+   "sellerAddress": "Ring Road, Peshawar",
+   "buyerNTNCNIC": "8000003",
+   "buyerBusinessName": "Fake Hardware",
+   "buyerProvince": "Khyber Pakhtunkhwa",
+   "buyerAddress": "Mansehra Road, Abbottabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "3102.1000",
+     "productDescription": "Urea fertilizer",
+     "rate": "5%",
+     "uoM": "KG",
+     "quantity": 400,
+     "totalValues": 37800.0,
+     "valueSalesExcludingST": 36000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 1800.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Reduced Rate",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "typed-in-excel",
+  "kind": "multi",
+  "needs_person": false,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025/11/22",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "3210987654321",
+   "buyerBusinessName": "Sample Cash and Carry",
+   "buyerProvince": "Azad Jammu and Kashmir",
+   "buyerAddress": "Main Bazaar, Kotli",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 8,
+     "totalValues": 174640.0,
+     "valueSalesExcludingST": "Rs. 148,000",
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 26640.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "4819.1000",
+     "productDescription": "Printed paper boxes, sold by weight",
+     "rate": "0.18",
+     "uoM": "KG",
+     "quantity": 40,
+     "totalValues": 12272.0,
+     "valueSalesExcludingST": 10400.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 1872.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0005",
+    "item": null,
+    "field": "invoiceDate"
+   },
+   {
+    "code": "0300",
+    "item": 1,
+    "field": "valueSalesExcludingST"
+   },
+   {
+    "code": "0046",
+    "item": 2,
+    "field": "rate"
+   }
+  ],
+  "expected_invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-11-22",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "3210987654321",
+   "buyerBusinessName": "Sample Cash and Carry",
+   "buyerProvince": "Azad Jammu and Kashmir",
+   "buyerAddress": "Main Bazaar, Kotli",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 8,
+     "totalValues": 174640.0,
+     "valueSalesExcludingST": 148000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 26640.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    },
+    {
+     "hsCode": "4819.1000",
+     "productDescription": "Printed paper boxes, sold by weight",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 40,
+     "totalValues": 12272.0,
+     "valueSalesExcludingST": 10400.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 1872.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  }
+ },
+ {
+  "id": "buyer-number-missing",
+  "kind": "person",
+  "needs_person": true,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-12-02",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "8471.3000",
+     "productDescription": "Laptop computer",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 1,
+     "totalValues": 177000.0,
+     "valueSalesExcludingST": 150000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 27000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0009",
+    "item": null,
+    "field": "buyerNTNCNIC"
+   }
+  ],
+  "expected_invoice": null
+ },
+ {
+  "id": "retail-price-missing",
+  "kind": "person",
+  "needs_person": true,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-12-05",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "8000002",
+   "buyerBusinessName": "Mock Wholesale",
+   "buyerProvince": "Balochistan",
+   "buyerAddress": "Jinnah Road, Quetta",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN008",
+   "items": [
+    {
+     "hsCode": "3401.1100",
+     "productDescription": "Toilet soap bars",
+     "rate": "18%",
+     "uoM": "KG",
+     "quantity": 15,
+     "totalValues": 11760.0,
+     "valueSalesExcludingST": 9600.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 2160.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "3rd Schedule Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0090",
+    "item": 1,
+    "field": "fixedNotifiedValueOrRetailPrice"
+   }
+  ],
+  "expected_invoice": null
+ },
+ {
+  "id": "date-two-meanings",
+  "kind": "person",
+  "needs_person": true,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "05/04/2025",
+   "sellerNTNCNIC": "9000001",
+   "sellerBusinessName": "Fake Traders",
+   "sellerProvince": "Punjab",
+   "sellerAddress": "12 Mall Road, Lahore",
+   "buyerNTNCNIC": "8000001",
+   "buyerBusinessName": "Example Stores",
+   "buyerProvince": "Sindh",
+   "buyerAddress": "Autobahn Road, Hyderabad",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN001",
+   "items": [
+    {
+     "hsCode": "9403.3000",
+     "productDescription": "Wooden office desk",
+     "rate": "18%",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 2,
+     "totalValues": 43660.0,
+     "valueSalesExcludingST": 37000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 6660.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": 0.0,
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods at Standard Rate (default)",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0005",
+    "item": null,
+    "field": "invoiceDate"
+   }
+  ],
+  "expected_invoice": null
+ }
+]

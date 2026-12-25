@@ -28,6 +28,7 @@ python -m pytest
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
 - `fbr_fixer/data/reference.json` holds small sample lists of products, units and rates.
 - `examples/` has one good invoice and five broken ones. The file name shows the expected error.
+- `evals/` has 30 fake broken invoices with known answers, used to score the agent.
 
 ## Where the rules come from
 

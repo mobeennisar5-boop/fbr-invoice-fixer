@@ -56,8 +56,9 @@ Files: `fbr_fixer/fixes.py`, `tests/test_fixes.py`
 ### Task 5: First 30 test invoices
 Files: `evals/build_cases.py`, `evals/cases_dev.json`, `tests/test_cases.py`
 
-- Each case has `id, invoice, expected_codes, expected_invoice, needs_person`.
-- [ ] Test: the checker returns the expected codes for each broken invoice, and every expected fixed invoice passes.
+- Each case has `id, kind ("single", "multi" or "person"), needs_person, invoice, errors, expected_invoice`. `errors` lists `code, item, field` in the order the checker finds them. `expected_invoice` is empty when only a person can answer.
+- 21 cases have one error, 6 have two or more, and 3 need a person.
+- [x] Test: the checker returns the expected codes for each broken invoice, and every expected fixed invoice passes.
 
 ## Week 2: agent, AI fixes, screen
 
