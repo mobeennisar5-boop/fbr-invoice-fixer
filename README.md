@@ -11,13 +11,15 @@ An AI agent that finds and fixes errors in tax invoices rejected by FBR (Pakista
 You need Python 3.11 or newer. Open a terminal in this folder:
 
 ```
-pip install langgraph langchain-google-genai langchain-groq python-dotenv pytest "streamlit>=1.69,<1.70"
+pip install langgraph langchain-google-genai langchain-groq python-dotenv openpyxl pytest "streamlit>=1.69,<1.70"
 streamlit run app.py
 ```
 
 The screen opens in your browser. Choose "Three mistakes" and press "Check this invoice". A red circle shows what is wrong, and blue shows what is fixed.
 
-You can also work without the screen:
+To use your own file, press "Use my own file" and download the Excel template. Type a made-up invoice over the example, save it, and upload it. The "Lists" page in the template shows the sellers, products and units that the practice checker knows. The fixed invoice comes back as Excel and as JSON.
+
+You can also work without the screen (JSON files only):
 
 ```
 python -m fbr_fixer examples/0002_dashes_in_buyer_number.json
@@ -49,6 +51,7 @@ Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free 
 
 - `app.py` is the Streamlit screen. `style.css` and `.streamlit/config.toml` hold its look.
 - `fbr_fixer/screen.py` draws the invoice and writes the words on the screen.
+- `fbr_fixer/excel.py` makes the Excel template, and reads and writes invoices in it. No AI is used for this.
 - `fbr_fixer/checker.py` checks an invoice and replies in FBR's format.
 - `fbr_fixer/fixes.py` suggests sure fixes for 7 error codes. If there is any doubt, it leaves the choice to a person.
 - `fbr_fixer/ai.py` asks the AI to choose from a list, for up to 6 more error codes.
@@ -68,4 +71,5 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 - Covers 18 error codes on sale invoices, for standard rate, reduced rate and 3rd schedule goods.
 - The screen is tested with Streamlit 1.69. After an upgrade, the look must be checked again.
 - Does not check further tax, total value, or SRO numbers.
+- Excel files must use our template. PDF files and photos cannot be read.
 - Product, unit and rate lists are samples, not FBR's full lists.

@@ -30,7 +30,10 @@
 button[kind="primary"] { box-shadow: 0 4px 0 #12276F; }
 button[kind="primary"]:hover { background: #2A4FD0; border-color: #2A4FD0; transform: translateY(-1px); }
 button[kind="secondary"] { color: #1D3FB8; border-color: #1D3FB8; }
-.stButton button[kind="secondary"] { box-shadow: 0 4px 0 #A9B8E6; }
+.stButton button[kind="secondary"], .st-key-buttons .stDownloadButton button[kind="secondary"] { box-shadow: 0 4px 0 #A9B8E6; }
+.st-key-samples button { min-height: 44px; padding: 6px 16px; }
+.st-key-samples button:hover { background: #EEF2FF; }
+.st-key-samples button p { font-size: 16px; }
 .stButton button[kind="secondary"]:hover { background: #EEF2FF; transform: translateY(-1px); }
 .stButton button[kind="primary"]:active, .stDownloadButton button:active, .stButton button[kind="secondary"]:active { transform: translateY(4px); box-shadow: 0 0 0 #12276F; }
 .stButton button:disabled, .stButton button:disabled:hover { background: #5E6A88; border-color: #5E6A88; color: #FFF; box-shadow: none; transform: none; opacity: 1; }

@@ -17,12 +17,14 @@ from langgraph.types import Command
 from fbr_fixer import screen
 from fbr_fixer.ai import ai_propose, choices_for
 from fbr_fixer.checker import match_allowed
+from fbr_fixer.excel import ExcelProblem, read_excel, template, to_excel
 from fbr_fixer.fixes import typed_value
 from fbr_fixer.graph import build_graph, question
 from fbr_fixer.screen import Change
 
 HERE = Path(__file__).parent
 CONFIG = {"configurable": {"thread_id": "one-invoice"}}  # every visitor gets their own graph, so one name is enough
+EXCEL = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 EXAMPLE, OWN = "Try an example", "Use my own file"
 ANOTHER = "Another value"
 EXAMPLES = {  # name: (file, note, the mistakes to circle on the start screen)
@@ -85,14 +87,21 @@ def run(send, new: bool = False) -> None:
 
 
 def check() -> None:
-    S.error = ""
+    S.error, S.from_excel = "", False
     if S.source == OWN:
+        name = Path(S.file.name)
         try:
-            S.invoice = json.loads(S.file.getvalue().decode("utf-8-sig"))
+            if name.suffix.lower() == ".xlsx":
+                S.invoice, S.from_excel = read_excel(S.file.getvalue()), True
+            else:
+                S.invoice = json.loads(S.file.getvalue().decode("utf-8-sig"))
+        except ExcelProblem as problem:
+            S.error = str(problem)
+            return
         except ValueError:  # broken JSON or broken text
             S.error = "This file is not proper JSON. Please choose another file."
             return
-        S.file_name = Path(S.file.name).stem
+        S.file_name = name.stem
     else:
         S.file_name = EXAMPLES[S.example_name][0]
         S.invoice = load_example(S.file_name)
@@ -159,7 +168,13 @@ def start_panel() -> None:
             ready = True
         else:
             with st.container(key="own", border=True):
-                file = st.file_uploader("A JSON file in FBR’s format", type="json", key="file", disabled=busy)
+                file = st.file_uploader("Our Excel template, or a JSON file in FBR’s format", type=["xlsx", "json"], key="file", disabled=busy)
+                with st.container(key="samples", horizontal=True, gap="small"):
+                    st.download_button("Excel template", template_file(), file_name="invoice_template.xlsx", mime=EXCEL, key="template",
+                                       icon=":material/download:", on_click="ignore", disabled=busy)
+                    st.download_button("Sample JSON", sample_file(), file_name="sample_invoice.json", mime="application/json", key="sample",
+                                       icon=":material/download:", on_click="ignore", disabled=busy)
+                st.html('<p class="soft">No file yet? The template has a correct invoice to type over. The sample has three mistakes to fix.</p>')
                 fake = st.toggle("**This is a fake invoice.** Parts of it may go to an AI service, so I will not use a real one.",
                                  key="fake", disabled=busy)
             ready = bool(file and fake)
@@ -237,8 +252,11 @@ def done_panel() -> None:
     decided = "the change" if len(changes) == 1 else f"all {len(changes)} changes"
     st.html(screen.headline("This invoice now passes the practice check", f"You decided {decided}. Your original file is not changed."))
     with st.container(key="buttons", horizontal=True, gap="small"):
-        st.download_button("Download fixed invoice", json.dumps(S.result["invoice"], indent=2, ensure_ascii=False) + "\n",
-                           file_name=f"{S.file_name}_fixed.json", mime="application/json", key="download", type="primary", on_click="ignore")
+        if S.from_excel:
+            st.download_button("Download fixed Excel", to_excel(S.result["invoice"], changes), file_name=f"{S.file_name}_fixed.xlsx",
+                               mime=EXCEL, key="download_excel", type="primary", on_click="ignore")
+        st.download_button("Download as JSON" if S.from_excel else "Download fixed invoice", json.dumps(S.result["invoice"], indent=2, ensure_ascii=False) + "\n",
+                           file_name=f"{S.file_name}_fixed.json", mime="application/json", key="download", type="secondary" if S.from_excel else "primary", on_click="ignore")
         st.button("Check another invoice", key="restart", on_click=restart)
     st.html(screen.changes_table(changes))
     st.html('<p class="soft">This is a practice result. Do not send this file to the real FBR.</p>')
@@ -292,6 +310,16 @@ def changes_now() -> list[Change]:
 
 
 # ---- Small helpers
+
+@st.cache_data
+def template_file() -> bytes:
+    return template()
+
+
+@st.cache_data
+def sample_file() -> bytes:
+    return (HERE / "examples" / "0005_date_province_and_unit.json").read_bytes()
+
 
 @st.cache_data
 def load_example(name: str) -> dict:

@@ -91,6 +91,14 @@ Files: `app.py`, `fbr_fixer/screen.py`, `style.css`, `.streamlit/config.toml`, `
 - Text from an uploaded file is always escaped before it is shown.
 - [x] Test with Streamlit's own app tester: approve, reject, different value, refused value, upload, broken file, no key, AI down.
 
+### Task 8.1: Excel upload
+Files: `fbr_fixer/excel.py`, `app.py`, `tests/test_excel.py`, `tests/test_app.py`
+
+- `template() -> bytes`, `read_excel(bytes) -> dict`, `to_excel(invoice, changes) -> bytes`. A file that cannot be read raises `ExcelProblem` with a message for the person.
+- Plain code reads the file, not AI. Empty cells stay empty, so the app asks. A missing column is named.
+- PDF and photos are left out, because AI could read a number wrong.
+- [x] Test: good file, empty cells, Excel dates, long numbers, 18% kept as 0.18, moved columns, broken file, too big file.
+
 ## Week 3: scores and going live
 
 ### Task 9: Hidden 20 invoices and scoring

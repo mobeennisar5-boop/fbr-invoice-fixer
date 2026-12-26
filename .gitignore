@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .env
 *_fixed.json
+*_fixed.xlsx
+~$*

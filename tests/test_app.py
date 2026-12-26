@@ -6,6 +6,7 @@ from streamlit.testing.v1 import AppTest
 
 from fbr_fixer import ai
 from fbr_fixer.checker import validate
+from fbr_fixer.excel import read_excel, template, to_excel
 
 APP = str(Path(__file__).parent.parent / "app.py")
 AJK = "Azad Jammu and Kashmir"
@@ -192,3 +193,40 @@ def test_real_extra_tax_is_not_removed(app, invoice, reduced_item):
 
 def test_page_says_it_is_simulated(app):
     assert "simulated" in text(app.run()).lower()
+
+
+def test_excel_file_is_fixed_and_comes_back_as_excel(app):
+    broken = read_excel(template()) | {"invoiceDate": "17-Oct-2025"}
+    at = press(own_file(app, to_excel(broken), name="My Shop.xlsx"), "check")
+    assert "The date is written the wrong way" in text(at)
+    press(at, "approve")
+    assert at.session_state.phase == "done"
+    assert at.session_state.result["invoice"] == broken | {"invoiceDate": "2025-10-17"}
+    assert [d.key for d in at.get("download_button")] == ["download_excel", "download"]
+
+
+def test_json_file_comes_back_as_json_only(app):
+    at = press(start(app, "Tax on the wrong price"), "approve")
+    assert [d.key for d in at.get("download_button")] == ["download"]
+
+
+def test_example_after_an_excel_file_is_json_again(app):
+    at = press(own_file(app, template(), name="a.xlsx"), "check")
+    press(at, "restart")
+    at.radio(key="source").set_value("Try an example").run()
+    at.radio(key="example").set_value("Tax on the wrong price").run()
+    press(press(at, "check"), "approve")
+    assert [d.key for d in at.get("download_button")] == ["download"]
+
+
+@pytest.mark.parametrize("name, content", [("a.xlsx", b"{}"), ("a.XLSX", b"hello")])
+def test_broken_excel_file_gives_one_clear_line(app, name, content):
+    at = press(own_file(app, content, name=name), "check")
+    assert at.session_state.phase == "start" and "not a proper Excel file" in text(at)
+
+
+def test_template_and_sample_can_be_downloaded(app):
+    app.run()
+    assert len(app.get("download_button")) == 0
+    app.radio(key="source").set_value("Use my own file").run()
+    assert [d.key for d in app.get("download_button")] == ["template", "sample"]
