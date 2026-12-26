@@ -38,7 +38,7 @@ def validate(invoice: dict, now: datetime | None = None) -> dict:
             "statusCode": "01",
             "status": "Invalid",
             "errorCode": code,
-            "error": load_rulebook()[code].message,
+            "error": _message(code),
             "invoiceStatuses": None,
         }
         return reply
@@ -63,7 +63,7 @@ def _refuse_out_of_scope(invoice) -> None:
     if not isinstance(items, list) or not items or not all(isinstance(i, dict) for i in items):
         raise UnsupportedInvoice("The invoice has no proper list of items.")
     for item in items:
-        special = _match(item.get("saleType"), load_reference()["unsupported_sale_types"])
+        special = match_allowed(item.get("saleType"), load_reference()["unsupported_sale_types"])
         if special:
             raise UnsupportedInvoice(f"The sale type \"{special}\" is not supported yet.")
 
@@ -71,7 +71,7 @@ def _refuse_out_of_scope(invoice) -> None:
 def _invoice_error(invoice: dict) -> str | None:
     ref = load_reference()
     seller, buyer = invoice.get("sellerNTNCNIC"), invoice.get("buyerNTNCNIC")
-    buyer_type = _match(invoice.get("buyerRegistrationType"), ["Registered", "Unregistered"])
+    buyer_type = match_allowed(invoice.get("buyerRegistrationType"), ["Registered", "Unregistered"])
 
     if not is_tax_id(seller) or seller not in ref["registered_sellers"]:
         return "0001"
@@ -86,16 +86,16 @@ def _invoice_error(invoice: dict) -> str | None:
         return "0002"
     elif buyer == seller:
         return "0058"
-    if not _match(invoice.get("sellerProvince"), ref["provinces"]):
+    if not match_allowed(invoice.get("sellerProvince"), ref["provinces"]):
         return "0073"
-    if not _match(invoice.get("buyerProvince"), ref["provinces"]):
+    if not match_allowed(invoice.get("buyerProvince"), ref["provinces"]):
         return "0074"
     return None
 
 
 def _item_status(number: int, item: dict) -> dict:
     code, field = _item_error(item)
-    error = load_rulebook()[code].message if code else ""
+    error = _message(code) if code else ""
     return {
         "itemSNo": str(number),
         "statusCode": "01" if code else "00",
@@ -111,15 +111,15 @@ def _item_error(item: dict) -> tuple[str, str]:
     ref = load_reference()
     if _blank(item.get("hsCode")):
         return "0019", ""
-    sale_type = _match(item.get("saleType"), ref["sale_types"])
+    sale_type = match_allowed(item.get("saleType"), ref["sale_types"])
     if not sale_type:
         return "0013", ""
     product = ref["products"].get(item["hsCode"]) if isinstance(item["hsCode"], str) else None
     if not product or sale_type not in product["sale_types"]:
         return "0052", ""
-    if not _match(item.get("uoM"), product["uoms"]):
+    if not match_allowed(item.get("uoM"), product["uoms"]):
         return "0099", ""
-    if not _match(item.get("rate"), product["sale_types"][sale_type]):
+    if not match_allowed(item.get("rate"), product["sale_types"][sale_type]):
         return "0046", ""
 
     bad_field = bad_number_field(item)
@@ -156,7 +156,12 @@ def _tax_matches(item: dict, base_field: str) -> bool:
     return abs(Decimal(str(item["salesTaxApplicable"])) - expected_tax(item, base_field)) <= PAISA
 
 
-def _match(value, allowed: list[str]) -> str | None:
+def _message(code: str) -> str:
+    rule = load_rulebook().get(code)
+    return rule.message if rule else "This code is not in the rule book."
+
+
+def match_allowed(value, allowed: list[str]) -> str | None:
     """Find value in the allowed list. Capital letters do not matter, because FBR's own samples mix them."""
     if not isinstance(value, str):
         return None

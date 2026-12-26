@@ -70,12 +70,15 @@ Files: `fbr_fixer/graph.py`, `tests/test_graph.py`
 - The limit is 3 tries for the same error, so an invoice with many different errors can still be fixed.
 - [x] Test without any AI: approve passes the invoice, reject hands over, the third failed try hands over, and nothing changes before approval.
 
-### Task 7: AI fixes
-File: `fbr_fixer/ai.py`
+### Task 7: AI fixes and `--fix`
+Files: `fbr_fixer/ai.py`, `fbr_fixer/__main__.py`, `.env.example`, `tests/test_ai.py`, `tests/test_cli.py`
 
-- `ai_propose(invoice, code, item) -> Fix | None`, which calls `choose(invoice, rule, allowed: list[str]) -> Choice` with `value: str | None` and `reason`. An answer outside `allowed` becomes `None`. Gemini first, Groq if Gemini fails or hits its limit.
-- [ ] Needs from Been: free Gemini and Groq keys. Check the real daily limit in AI Studio, then pick the model.
-- [ ] Test with a fake model: good answer, answer outside the list, both models down.
+- `ai_propose(invoice, code, item, models=None) -> Fix | None`. `allowed_answers(invoice, code, item)` makes the list. An answer outside the list becomes `None`. Gemini first, Groq if Gemini fails.
+- Changed on 2026-12-26: in our 30 test invoices, 11 of the 15 AI errors have only one allowed answer. So one sale type or rate is suggested by normal code. A unit still goes to the AI, because "KG" does not mean "pieces".
+- `python -m fbr_fixer invoice.json --fix` asks for each fix and saves a new file.
+- A code that is not in the rule book goes to a person and does not crash the app.
+- [x] Test with a fake model: good answer, answer outside the list, not sure, one model down, both down, and no buyer details sent.
+- [ ] Needs from Been: free Gemini and Groq keys in `.env`, then try the two AI examples with the real models.
 
 ### Task 8: Streamlit screen
 File: `app.py`

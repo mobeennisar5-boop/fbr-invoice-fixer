@@ -112,12 +112,18 @@ def _tax_on(base_field: str, base_name: str):
     return fixer
 
 
-def _number(_item, value):
-    match = TYPED_AMOUNT.fullmatch(value.strip()) if isinstance(value, str) else None
+def read_amount(text: Any) -> float | None:
+    """Turn typed text such as "Rs. 1,000.50" into a number. None when it is not clear."""
+    match = TYPED_AMOUNT.fullmatch(text.strip()) if isinstance(text, str) else None
     if not match:
         return None
     number = float(match[1].replace(",", "") + (match[2] or ""))
-    return (number, "Same amount, written as a number instead of text.") if is_amount(number) else None
+    return number if is_amount(number) else None
+
+
+def _number(_item, value):
+    number = read_amount(value)
+    return None if number is None else (number, "Same amount, written as a number instead of text.")
 
 
 INVOICE_FIXERS = {

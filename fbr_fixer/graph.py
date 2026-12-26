@@ -94,10 +94,13 @@ def find_cause(state: State) -> State:
         bad = next(s for s in body["invoiceStatuses"] if s["errorCode"])
         code, item = bad["errorCode"], int(bad["itemSNo"])
 
+    rule = load_rulebook().get(code)
+    if rule is None:  # FBR added or changed a code and our rule book is old, so nobody should guess
+        return {"status": "handed_over", "message": f"Error {code} is not in the rule book, so a person must check it."}
     if state["tries"].get(_key(code, item), 0) >= MAX_TRIES:
         return {"status": "handed_over", "message": f"Error {code} is still there after {MAX_TRIES} tries."}
 
-    field = load_rulebook()[code].field
+    field = rule.field
     if code == "0300":
         field = bad_number_field(state["invoice"]["items"][item - 1])
     elif code == "0052" and state["invoice"]["items"][item - 1]["hsCode"] not in load_reference()["products"]:

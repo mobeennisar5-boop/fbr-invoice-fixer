@@ -1,0 +1,36 @@
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2025-10-17",
+  "sellerNTNCNIC": "9000001",
+  "sellerBusinessName": "Fake Traders",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "12 Mall Road, Lahore",
+  "buyerNTNCNIC": "3210987654321",
+  "buyerBusinessName": "Sample Cash and Carry",
+  "buyerProvince": "",
+  "buyerAddress": "Main Bazaar, Kotli",
+  "buyerRegistrationType": "Registered",
+  "invoiceRefNo": "",
+  "scenarioId": "SN001",
+  "items": [
+    {
+      "hsCode": "8471.3000",
+      "productDescription": "Laptop computer",
+      "rate": "18%",
+      "uoM": "Numbers, pieces, units",
+      "quantity": 3,
+      "totalValues": 531000.0,
+      "valueSalesExcludingST": 450000.0,
+      "fixedNotifiedValueOrRetailPrice": 0.0,
+      "salesTaxApplicable": 81000.0,
+      "salesTaxWithheldAtSource": 0.0,
+      "extraTax": 0.0,
+      "furtherTax": 0.0,
+      "sroScheduleNo": "",
+      "fedPayable": 0.0,
+      "discount": 0.0,
+      "saleType": "Goods at Standard Rate (default)",
+      "sroItemSerialNo": ""
+    }
+  ]
+}

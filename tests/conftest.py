@@ -1,8 +1,23 @@
 import pytest
 
+from fbr_fixer import ai
+
+REAL_GET_MODELS = ai.get_models
 STANDARD = "Goods at Standard Rate (default)"
 REDUCED = "Goods at Reduced Rate"
 THIRD = "3rd Schedule Goods"
+
+
+@pytest.fixture(autouse=True)
+def no_real_ai(monkeypatch):
+    """Tests must never use a real key, even when there is a .env file on this computer."""
+    monkeypatch.setattr(ai, "get_models", lambda: [])
+    monkeypatch.setattr("fbr_fixer.__main__.load_dotenv", lambda *_: None)
+
+
+@pytest.fixture
+def real_get_models():
+    return REAL_GET_MODELS
 
 
 @pytest.fixture

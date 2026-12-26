@@ -136,6 +136,17 @@ def test_unknown_product_code_asks_for_the_product_code(invoice, item):
     assert (asked["code"], asked["field"], asked["item"]) == ("0052", "hsCode", 1)
 
 
+@pytest.mark.parametrize("where", ["_item_error", "_invoice_error"])
+def test_code_missing_from_the_rule_book_goes_to_a_person(invoice, monkeypatch, where):
+    reply_with = ("9999", "") if where == "_item_error" else "9999"
+    monkeypatch.setattr(f"fbr_fixer.checker.{where}", lambda _: reply_with)
+    asked_ai = []
+    result = start(build_graph(lambda *args: asked_ai.append(args)), invoice)
+    assert result["status"] == "handed_over"
+    assert "9999" in result["message"] and "rule book" in result["message"]
+    assert result["invoice"] == invoice and asked_ai == []
+
+
 def test_unsupported_invoice_stops_with_a_reason(invoice):
     result = start(build_graph(), invoice | {"invoiceType": "Debit Note"})
     assert result["status"] == "unsupported"

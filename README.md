@@ -1,8 +1,8 @@
 # FBR Invoice Fixer
 
-An AI agent that will find and fix errors in tax invoices rejected by FBR (Pakistan). A person approves every fix.
+An AI agent that finds and fixes errors in tax invoices rejected by FBR (Pakistan). A person approves every fix.
 
-**Status:** the practice checker, the fixes that need no AI, and the LangGraph flow with approval are ready. The AI fixes and the screen come next. See [docs/build-plan.md](docs/build-plan.md).
+**Status:** the practice checker, the LangGraph flow with approval, and the fixes by normal code and AI are ready. The screen comes next. See [docs/build-plan.md](docs/build-plan.md).
 
 > This project uses a **simulated** FBR checker. It never connects to the real FBR system, and all invoices are fake. Do not use it for real tax work.
 
@@ -11,24 +11,41 @@ An AI agent that will find and fix errors in tax invoices rejected by FBR (Pakis
 You need Python 3.11 or newer. Open a terminal in this folder:
 
 ```
+pip install langgraph langchain-google-genai langchain-groq python-dotenv pytest
 python -m fbr_fixer examples/0002_dashes_in_buyer_number.json
 ```
 
-Run the tests:
+To fix the invoice too, add `--fix`. You approve, reject or change every suggestion. The result goes into a new file ending in `_fixed.json`, and your original file stays the same:
 
 ```
-pip install langgraph pytest
+python -m fbr_fixer examples/0002_dashes_in_buyer_number.json --fix
+```
+
+Run the tests (they need no key and no internet):
+
+```
 python -m pytest
 ```
+
+## Turn on the AI
+
+Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free Groq key in it. Without keys the app still works, but it asks you instead of the AI.
+
+- Normal code makes the list of allowed answers. The AI picks one and gives a reason, or says it is not sure. An answer outside the list is thrown away.
+- If the list has only one sale type or tax rate, no AI is used, because there is nothing to choose.
+- If Gemini is down, Groq is the backup. If both are down, the app asks you.
+- Buyer and seller names, tax numbers and full addresses are not sent to the AI. For a province it gets the typed value and the city. For an item it gets the product, description, sale type, rate and unit.
+- Free Gemini uses what you send to improve Google's products. Use fake invoices only.
 
 ## What is inside
 
 - `fbr_fixer/checker.py` checks an invoice and replies in FBR's format.
 - `fbr_fixer/fixes.py` suggests sure fixes for 7 error codes. If there is any doubt, it leaves the choice to a person.
+- `fbr_fixer/ai.py` asks the AI to choose from a list, for up to 6 more error codes.
 - `fbr_fixer/graph.py` runs the steps with LangGraph. It pauses and asks a person before every change.
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
 - `fbr_fixer/data/reference.json` holds small sample lists of products, units and rates.
-- `examples/` has one good invoice and five broken ones. The file name shows the expected error.
+- `examples/` has one good invoice and seven broken ones. The file name shows the expected error.
 - `evals/` has 30 fake broken invoices with known answers, used to score the agent.
 
 ## Where the rules come from
@@ -37,6 +54,7 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 
 ## Limits
 
+- If FBR adds or changes a code, the rule book must be updated by hand. The app hands an unknown code to a person.
 - Covers 18 error codes on sale invoices, for standard rate, reduced rate and 3rd schedule goods.
 - Does not check further tax, total value, or SRO numbers.
 - Product, unit and rate lists are samples, not FBR's full lists.
