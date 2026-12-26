@@ -11,6 +11,7 @@ DATA = Path(__file__).parent / "data"
 @dataclass(frozen=True)
 class Rule:
     code: str
+    title: str  # short heading for the screen
     message: str  # FBR's own words
     meaning: str  # the same thing in easy words
     field: str

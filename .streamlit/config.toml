@@ -1,0 +1,20 @@
+[theme]
+base = "light"
+primaryColor = "#1D3FB8"
+backgroundColor = "#E8EDF5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#17203A"
+borderColor = "#5E6A88"
+font = "'Atkinson Hyperlegible Next':https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap"
+baseFontSize = 17
+baseRadius = "6px"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[server]
+maxUploadSize = 1
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,320 @@
+"""The screen: streamlit run app.py
+
+All the work is done by the LangGraph flow in fbr_fixer/graph.py. This file only asks and shows.
+Phases: start -> checking -> fix -> saving -> fix ... -> done or stopped.
+"""
+
+import json
+import logging
+import time
+from functools import partial
+from pathlib import Path
+
+import streamlit as st
+from dotenv import load_dotenv
+from langgraph.types import Command
+
+from fbr_fixer import screen
+from fbr_fixer.ai import ai_propose, choices_for
+from fbr_fixer.checker import match_allowed
+from fbr_fixer.fixes import typed_value
+from fbr_fixer.graph import build_graph, question
+from fbr_fixer.screen import Change
+
+HERE = Path(__file__).parent
+CONFIG = {"configurable": {"thread_id": "one-invoice"}}  # every visitor gets their own graph, so one name is enough
+EXAMPLE, OWN = "Try an example", "Use my own file"
+ANOTHER = "Another value"
+EXAMPLES = {  # name: (file, note, the mistakes to circle on the start screen)
+    "Three mistakes": ("0005_date_province_and_unit", "Date, province and unit. Best one to start with.",
+                       [(None, "invoiceDate"), (None, "buyerProvince"), (1, "uoM")]),
+    "Empty province": ("0074_buyer_province_empty", "The AI works it out from the city.", [(None, "buyerProvince")]),
+    "Laptops sold by KG": ("0099_kg_for_laptops", "The AI is not sure, so it asks you.", [(1, "uoM")]),
+    "Tax on the wrong price": ("0102_tax_not_on_retail_price", "Fixed by plain arithmetic, without AI.", [(1, "salesTaxApplicable")]),
+}
+S = st.session_state
+
+
+def main() -> None:
+    st.set_page_config(page_title="FBR Invoice Fixer", page_icon=":material/receipt_long:", layout="wide")
+    load_dotenv(HERE / ".env")
+    st.html(HERE / "style.css")
+    for name, value in {"phase": "start", "step": 0, "example_name": next(iter(EXAMPLES)), "error": "", "open": False}.items():
+        S.setdefault(name, value)
+
+    st.html('<header class="bar"><b>FBR Invoice Fixer</b><span>Simulated FBR checker with fake invoices. '
+            "Not connected to the real FBR.</span></header>")
+    left, right = st.columns(2, gap="large")
+    # The name changes at every step, so the slide-in animation plays again.
+    with left, st.container(key=f"step_{'ab'[S.step % 2]}", gap="medium"):
+        {"start": start_panel, "checking": start_panel, "fix": fix_panel, "saving": fix_panel,
+         "done": done_panel, "stopped": stopped_panel}[S.phase]()
+    with right:
+        st.html(draw_sheet())
+    if S.step:
+        to_top()
+
+    # The slow part comes last, so the person sees the "Checking" or "Approved" screen while it runs.
+    if S.phase == "checking":
+        run({"invoice": S.invoice}, new=True)
+    elif S.phase == "saving":
+        run(Command(resume=S.reply))
+
+
+# ---- The flow
+
+def run(send, new: bool = False) -> None:
+    """Send the invoice or the person's reply to the graph, then show what it says."""
+    began = time.monotonic()
+    try:
+        if new:
+            S.ai_note = {}
+            S.graph = build_graph(partial(ai_propose, report=partial(S.ai_note.__setitem__, "why")))
+        S.ai_note.clear()
+        S.result = S.graph.invoke(send, CONFIG)
+    except Exception:  # a strange uploaded file must not leave the visitor on a broken page
+        logging.getLogger(__name__).exception("The flow failed")
+        S.phase, S.error = "start", "Something went wrong with this invoice. Nothing was changed. Please try another one."
+    else:
+        S.phase = "fix" if question(S.result) else {"passed": "done"}.get(S.result["status"], "stopped")
+        S.error = ""
+    time.sleep(max(0.0, screen.PAUSE - (time.monotonic() - began)))
+    S.step += 1
+    S.open, S.pending = False, None
+    st.rerun()
+
+
+def check() -> None:
+    S.error = ""
+    if S.source == OWN:
+        try:
+            S.invoice = json.loads(S.file.getvalue().decode("utf-8-sig"))
+        except ValueError:  # broken JSON or broken text
+            S.error = "This file is not proper JSON. Please choose another file."
+            return
+        S.file_name = Path(S.file.name).stem
+    else:
+        S.file_name = EXAMPLES[S.example_name][0]
+        S.invoice = load_example(S.file_name)
+    S.phase = "checking"
+
+
+def approve() -> None:
+    ask = question(S.result)
+    save({"action": "approve"}, Change(ask["item"], ask["field"], ask["old"], ask["new"], ask["by"]))
+
+
+def save_own_value() -> None:
+    """The person picked or typed a value. An answer outside the allowed list is refused here, before it is used."""
+    ask = question(S.result)
+    picked = S.get(f"pick_{S.step}")
+    value = picked if picked and picked != ANOTHER else typed_value(ask["field"], S.get(f"typed_{S.step}") or "")
+    choices = choices_for(ask, S.result["invoice"])
+    if value == "":
+        S.error = "Choose a value first." if choices and picked != ANOTHER else "Type a value first."
+        return
+    if choices:
+        allowed = match_allowed(value, choices)
+        if allowed is None:
+            S.error = f"The checker does not accept “{screen.show(value)}” here."
+            return
+        value = allowed
+    save({"action": "answer", "value": value}, Change(ask["item"], ask["field"], ask["old"], value, "person"))
+
+
+def save(reply: dict, change: Change) -> None:
+    S.reply, S.pending, S.phase, S.error = reply, change, "saving", ""
+
+
+def reject() -> None:
+    S.result = S.graph.invoke(Command(resume={"action": "reject"}), CONFIG)
+    S.phase, S.error = "stopped", ""
+    S.step += 1
+
+
+def again() -> None:
+    S.phase = "checking"
+
+
+def restart() -> None:
+    S.phase, S.error = "start", ""
+    S.step += 1
+
+
+# ---- The left side
+
+def start_panel() -> None:
+    busy = S.phase == "checking"
+    st.html(screen.headline("Fix a rejected tax invoice, one mistake at a time",
+                            "See what is wrong, read the suggested fix, and decide. Nothing changes until you approve it.", big=True))
+    with st.container(key="choose", gap="small"):
+        st.html("<h2>Choose an invoice</h2>")
+        source = st.radio("Where the invoice comes from", [EXAMPLE, OWN], key="source", horizontal=True,
+                          label_visibility="collapsed", disabled=busy)
+        if source == EXAMPLE:
+            names = list(EXAMPLES)
+            S.example_name = st.radio("Example", names, key="example", index=names.index(S.example_name),
+                                      captions=[note for _, note, _ in EXAMPLES.values()],
+                                      label_visibility="collapsed", disabled=busy)
+            ready = True
+        else:
+            with st.container(key="own", border=True):
+                file = st.file_uploader("A JSON file in FBR’s format", type="json", key="file", disabled=busy)
+                fake = st.toggle("**This is a fake invoice.** Parts of it may go to an AI service, so I will not use a real one.",
+                                 key="fake", disabled=busy)
+            ready = bool(file and fake)
+    if busy:
+        st.button("Checking", key="checking", type="primary", icon="spinner", disabled=True)
+    else:
+        st.button("Check this invoice", key="check", type="primary", on_click=check, disabled=not ready)
+        if not ready:
+            st.html('<p class="soft">Choose a file and switch on “This is a fake invoice” to continue.</p>')
+    show_error()
+
+
+def fix_panel() -> None:
+    ask, busy = question(S.result), S.phase == "saving"
+    choices = choices_for(ask, S.result["invoice"])
+    st.html(screen.headline(*screen.heading(ask)))
+    last = S.result["history"][-1] if S.result["history"] else None
+    if last and last["by"] == "person" and (last["item"], last["field"]) == (ask["item"], ask["field"]):
+        st.html(screen_note(f"“{screen.show(last['new'])}” was not accepted.", "Please look at it again."))
+
+    if ask["kind"] == "approve":
+        st.html(screen.suggestion(ask, choices))
+        approved = busy and S.reply["action"] == "approve"
+        with st.container(key="buttons", horizontal=True, gap="small"):
+            if approved:
+                st.button("Approved", key="saved", icon=":material/check:", disabled=True)
+            else:
+                st.button("Approve this change", key="approve", type="primary", on_click=approve, disabled=busy)
+            if choices != [ask["new"]]:  # with one allowed value there is nothing else to use
+                st.button("Use a different value", key="toggle", on_click=lambda: S.update(open=not S.open), disabled=busy,
+                          icon=":material/keyboard_arrow_down:", icon_position="right")
+        # Always on the page, so opening and closing can be smooth. style.css hides it until the marker says "open".
+        st.html(f'<i class="{"is-open" if S.open else "is-shut"}"></i>')
+        if choices != [ask["new"]]:
+            with st.container(key="other", border=True):
+                own_value(ask, choices, busy)
+    elif ask["code"] == "0091":
+        st.html(screen_note("The extra tax is a real amount.", "The app will not remove money that someone typed. "
+                                                               "Please stop here and check with the seller."))
+    else:
+        st.html(screen_note("No suggestion this time.", screen.no_suggestion(ask, S.ai_note.get("why", "")) + " Please decide."))
+        with st.container(key="answer", border=True):
+            own_value(ask, choices, busy)
+    st.button("Reject and stop", key="reject", type="tertiary", on_click=reject, disabled=busy)
+    st.html(screen.so_far(changes_now(), S.get("pending")) or "<span></span>")
+
+
+def own_value(ask: dict, choices: list[str], busy: bool) -> None:
+    """Let the person pick from the allowed list, or type a value when there is no list."""
+    label = screen.LABELS[ask["field"]]
+    picked = ANOTHER
+    if len(choices) > 3:
+        picked = st.selectbox(label, choices, index=None, key=f"pick_{S.step}", placeholder="Choose from the list", disabled=busy)
+    elif choices:
+        with st.container(key="picks"):
+            picked = st.radio(label, [*choices, ANOTHER], index=None, key=f"pick_{S.step}", disabled=busy, width="stretch")
+    if picked == ANOTHER:
+        st.text_input("Type the value" if choices else label, key=f"typed_{S.step}", disabled=busy)
+    if ask["field"] == "uoM":
+        st.html(f'<p class="soft">The quantity stays {screen.escape(screen.show(quantity(ask)))}. If the new unit means something else, '
+                "stop here and check with the seller.</p>")
+    show_error()
+    if busy and S.reply["action"] == "answer":
+        st.button("Saved", key="saved", icon=":material/check:", disabled=True)
+    else:
+        st.button("Use this value", key="save", type="primary", on_click=save_own_value, disabled=busy or (picked is None and len(choices) <= 3))
+
+
+def done_panel() -> None:
+    changes = changes_now()
+    if not changes:
+        st.html(screen.headline("This invoice already passes the practice check", "There was nothing to fix."))
+        st.button("Check another invoice", key="restart", type="primary", on_click=restart)
+        return
+    decided = "the change" if len(changes) == 1 else f"all {len(changes)} changes"
+    st.html(screen.headline("This invoice now passes the practice check", f"You decided {decided}. Your original file is not changed."))
+    with st.container(key="buttons", horizontal=True, gap="small"):
+        st.download_button("Download fixed invoice", json.dumps(S.result["invoice"], indent=2, ensure_ascii=False) + "\n",
+                           file_name=f"{S.file_name}_fixed.json", mime="application/json", key="download", type="primary", on_click="ignore")
+        st.button("Check another invoice", key="restart", on_click=restart)
+    st.html(screen.changes_table(changes))
+    st.html('<p class="soft">This is a practice result. Do not send this file to the real FBR.</p>')
+
+
+def stopped_panel() -> None:
+    result = S.result
+    if result["status"] == "unsupported":
+        st.html(screen.headline("The practice checker cannot check this invoice", result["message"]))
+        st.button("Choose another invoice", key="restart", type="primary", on_click=restart)
+        return
+    rejected = bool(result["history"]) and result["history"][-1]["decision"] == "reject"
+    st.html(screen.headline("You stopped before the end" if rejected else "A person needs to check this invoice",
+                            ("" if rejected else result["message"] + " ")
+                            + "No file was saved, because the invoice still has a mistake. Your original file is not changed."))
+    with st.container(key="buttons", horizontal=True, gap="small"):
+        st.button("Start this invoice again", key="again", type="primary", on_click=again)
+        st.button("Choose another invoice", key="restart", on_click=restart)
+    st.html(screen.changes_table(changes_now()) or "<span></span>")
+
+
+# ---- The right side
+
+def draw_sheet() -> str:
+    phase = S.phase
+    if phase in ("start", "checking"):
+        if S.source == OWN:
+            return screen.empty_sheet("Your invoice will show here after the check.", checking=phase == "checking")
+        file, _, mistakes = EXAMPLES[S.example_name]
+        foot = "Checking the invoice." if phase == "checking" else "Red circles show what the checker refuses. You fix them one by one."
+        return screen.sheet(load_example(file), wrong=mistakes, foot=foot, checking=phase == "checking")
+    result = S.result
+    if result["status"] == "unsupported":
+        return screen.empty_sheet("This invoice cannot be shown.")
+    if phase == "done":
+        return screen.sheet(result["invoice"], changes=changes_now(), stamp=True,
+                            foot="Blue shows what you changed." if changes_now() else "Nothing had to change.")
+    error = result.get("error")
+    wrong = [(error["item"], error["field"])] if error and phase != "saving" else []
+    foot = "The red circle is the mistake that is still there." if phase == "stopped" else \
+        "The red circle is the mistake you are fixing now. Blue is already fixed."
+    return screen.sheet(result["invoice"], wrong=wrong, changes=changes_now(), active=True, fresh=S.get("pending"), foot=foot)
+
+
+def changes_now() -> list[Change]:
+    """The fixes so far. A field with a question open is not fixed yet. A fix that is being saved is already shown."""
+    error = S.result.get("error") if S.phase in ("fix", "saving", "stopped") else None
+    asked = (error["item"], error["field"]) if error else None
+    changes = [c for c in screen.changes_from(S.result["history"]) if c.place != asked]
+    return changes + [S.pending] if S.phase == "saving" else changes
+
+
+# ---- Small helpers
+
+@st.cache_data
+def load_example(name: str) -> dict:
+    return json.loads((HERE / "examples" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def quantity(ask: dict):
+    return S.result["invoice"]["items"][ask["item"] - 1].get("quantity")
+
+
+def screen_note(strong: str, text: str) -> str:
+    return f'<div class="note"><b>{screen.escape(strong)}</b> {screen.escape(text)}</div>'
+
+
+def show_error() -> None:
+    if S.error:
+        st.html(f'<p class="problem" role="alert">{screen.escape(S.error)}</p>')
+
+
+def to_top() -> None:
+    """After a new step, bring the top of the page back into view. It matters most on a phone."""
+    st.html(f"<script>/* {S.step} */ document.querySelector('[data-testid=\"stMain\"]')?.scrollTo({{top: 0, behavior: 'smooth'}})</script>",
+            unsafe_allow_javascript=True)
+
+
+main()

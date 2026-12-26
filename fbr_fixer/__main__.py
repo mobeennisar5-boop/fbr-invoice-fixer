@@ -10,9 +10,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langgraph.types import Command
 
-from .ai import ai_propose, allowed_answers
-from .checker import OPTIONAL_NUMBERS, REQUIRED_NUMBERS, UnsupportedInvoice, validate
-from .fixes import read_amount
+from .ai import ai_propose, choices_for
+from .checker import UnsupportedInvoice, validate
+from .fixes import typed_value
 from .graph import build_graph, question
 from .rulebook import load_rulebook
 
@@ -93,8 +93,7 @@ def _fix(invoice, path: Path) -> int:
 def _ask_person(ask: dict, invoice: dict) -> dict:
     """Show one error and return the person's reply in the form the graph expects."""
     suggested = ask["kind"] == "approve"
-    # An unknown product code is asked for under 0052, and the list of sale types does not help there.
-    choices = [] if ask["field"] == "hsCode" else allowed_answers(invoice, ask["code"], ask["item"])
+    choices = choices_for(ask, invoice)
 
     where = f"Item {ask['item']}" if ask["item"] else "Invoice"
     print(f"\n{where}: {ask['code']} - {ask['message']}")
@@ -124,9 +123,7 @@ def _typed_value(field: str, choices: list[str]) -> str | float:
     text = input("  Number from the list, or the value: " if choices else "  Correct value: ").strip()
     if text in [str(n) for n in range(1, len(choices) + 1)]:
         return choices[int(text) - 1]
-    if field in REQUIRED_NUMBERS + OPTIONAL_NUMBERS and (amount := read_amount(text)) is not None:
-        return amount
-    return text
+    return typed_value(field, text)
 
 
 if __name__ == "__main__":

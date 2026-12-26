@@ -8,6 +8,7 @@ dependencies = [
     "langchain-google-genai>=4.6",
     "langchain-groq>=1.2",
     "python-dotenv>=1.2",
+    "streamlit>=1.69,<1.70",  # style.css depends on how this version builds the page
 ]
 
 [dependency-groups]

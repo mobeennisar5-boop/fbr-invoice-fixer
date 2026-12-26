@@ -67,6 +67,16 @@ def test_both_models_down_gives_no_suggestion_and_says_so(no_province, caplog):
     assert "Main" in caplog.text and "Backup" in caplog.text
 
 
+@pytest.mark.parametrize("models, why", [
+    ([], "off"), ([("Main", FakeAI(TimeoutError()))], "down"), ([("Main", says(None))], "not sure"),
+    ([("Main", says("Mars"))], "not sure"), ([("Main", says("Punjab"))], None),
+])
+def test_reports_why_there_is_no_suggestion(no_province, models, why):
+    told = []
+    ai_propose(no_province, "0074", None, models, told.append)
+    assert told == ([why] if why else [])
+
+
 def test_no_keys_gives_no_suggestion(no_province):
     assert ai_propose(no_province, "0074", None, []) is None
 

@@ -1,0 +1,194 @@
+import json
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from fbr_fixer import ai
+from fbr_fixer.checker import validate
+
+APP = str(Path(__file__).parent.parent / "app.py")
+AJK = "Azad Jammu and Kashmir"
+
+
+class FakeAI:
+    """Knows that Kotli is in Azad Kashmir, and is not sure about anything else."""
+
+    def invoke(self, messages):
+        sure = "Kotli" in str(messages)
+        return ai.Choice(value=AJK if sure else None, reason="Kotli is in Azad Kashmir." if sure else "Not clear.")
+
+
+@pytest.fixture
+def app(monkeypatch):
+    monkeypatch.setattr("fbr_fixer.screen.PAUSE", 0)
+    return AppTest.from_file(APP, default_timeout=30)
+
+
+@pytest.fixture
+def with_ai(monkeypatch):
+    monkeypatch.setattr(ai, "get_models", lambda: [("Fake", FakeAI())])
+
+
+def text(at):
+    assert not at.exception
+    return " ".join(h.proto.body for h in at.get("html"))
+
+
+def press(at, key):
+    return at.button(key=key).click().run()
+
+
+def start(at, example="Three mistakes"):
+    at.run()
+    at.radio(key="example").set_value(example).run()
+    return press(at, "check")
+
+
+def own_file(at, content, name="my.json", fake=True):
+    at.run()
+    at.radio(key="source").set_value("Use my own file").run()
+    at.file_uploader(key="file").set_value((name, content, "application/json")).run()
+    return at.toggle(key="fake").set_value(True).run() if fake else at
+
+
+def test_three_mistakes_from_start_to_download(app, with_ai):
+    at = start(app)
+    assert "The date is written the wrong way" in text(at) and "2025-10-17" in text(at)
+    press(at, "approve")
+    assert AJK in text(at) and "Kotli is in Azad Kashmir." in text(at)
+    press(at, "approve")
+    assert "The AI was not sure" in text(at)
+    assert at.button(key="save").disabled  # nothing is chosen for the person
+    at.radio(key="pick_3").set_value("Numbers, pieces, units").run()
+    press(at, "save")
+    assert "This invoice now passes the practice check" in text(at) and "You decided all 3 changes" in text(at)
+    download = at.download_button(key="download")
+    assert download.proto.label == "Download fixed invoice"
+    fixed = at.session_state.result["invoice"]
+    assert validate(fixed)["validationResponse"]["status"] == "Valid"
+    assert (fixed["invoiceDate"], fixed["buyerProvince"]) == ("2025-10-17", AJK)
+
+
+def test_nothing_changes_before_approval(app):
+    at = start(app)
+    assert at.session_state.result["invoice"]["invoiceDate"] == "17-Oct-2025"
+    assert at.session_state.result["history"] == []
+
+
+@pytest.mark.parametrize("example", ["Three mistakes", "Empty province", "Laptops sold by KG", "Tax on the wrong price"])
+def test_circles_on_the_start_screen_are_the_real_mistakes(app, with_ai, example):
+    app.run().radio(key="example").set_value(example).run()
+    shown = text(app).count('class="ring"')
+    at = press(app, "check")
+    steps = 0
+    while at.session_state.phase == "fix":
+        steps += 1
+        if "approve" in [b.key for b in at.button]:
+            press(at, "approve")
+        else:
+            at.radio(key=f"pick_{at.session_state.step}").set_value("Numbers, pieces, units").run()
+            press(at, "save")
+    assert at.session_state.phase == "done" and steps == shown
+
+
+def test_reject_stops_and_gives_no_file(app):
+    at = press(start(app), "approve")
+    press(at, "reject")
+    assert "You stopped before the end" in text(at) and "17-Oct-2025" in text(at)
+    assert len(at.get("download_button")) == 0
+    press(at, "again")
+    assert at.session_state.phase == "fix" and at.session_state.result["history"] == []
+
+
+def test_person_can_use_a_different_value(app, with_ai):
+    at = start(app, "Empty province")
+    press(at, "save")
+    assert "Choose a value first" in text(at)
+    at.selectbox(key="pick_1").set_value("Punjab").run()
+    press(at, "save")
+    assert at.session_state.result["invoice"]["buyerProvince"] == "Punjab"
+    assert "You" in text(at)
+
+
+def test_refused_value_is_asked_again(app):
+    at = start(app)
+    at.text_input(key="typed_1").set_value("someday").run()
+    press(at, "save")
+    assert at.session_state.phase == "fix" and "someday” was not accepted" in text(at)
+
+
+def test_unit_outside_the_list_is_refused_before_it_is_used(app, with_ai):
+    at = start(app, "Laptops sold by KG")
+    at.radio(key="pick_1").set_value("Another value").run()
+    press(at, "save")
+    assert "Type a value first" in text(at)
+    at.text_input(key="typed_1").set_value("box").run()
+    press(at, "save")
+    assert "does not accept “box”" in text(at) and at.session_state.result["history"] == []
+
+
+def test_without_a_key_the_screen_does_not_blame_the_ai(app):
+    at = start(app, "Laptops sold by KG")
+    assert "The AI is switched off" in text(at) and "not sure" not in text(at)
+
+
+def test_ai_that_is_down_is_named(app, monkeypatch):
+    class Broken:
+        def invoke(self, _messages):
+            raise TimeoutError
+
+    monkeypatch.setattr(ai, "get_models", lambda: [("Fake", Broken())])
+    assert "The AI could not answer" in text(start(app, "Laptops sold by KG"))
+
+
+def test_own_file_needs_the_fake_switch(app, invoice):
+    at = own_file(app, json.dumps(invoice).encode(), fake=False)
+    assert at.button(key="check").disabled
+    at.toggle(key="fake").set_value(True).run()
+    assert not at.button(key="check").disabled
+
+
+def test_own_file_can_be_fixed(app, invoice, third_item):
+    broken = invoice | {"items": [third_item | {"fixedNotifiedValueOrRetailPrice": 0.0}]}
+    at = press(own_file(app, json.dumps(broken).encode("utf-8-sig")), "check")
+    assert "The retail price is missing" in text(at) and "never makes up" in text(at)
+    at.text_input(key="typed_1").set_value("1,000").run()
+    press(at, "save")
+    assert at.session_state.result["invoice"]["items"][0]["fixedNotifiedValueOrRetailPrice"] == 1000.0
+    assert at.session_state.phase == "done"
+
+
+def test_good_file_passes_and_has_nothing_to_download(app, invoice):
+    at = press(own_file(app, json.dumps(invoice).encode()), "check")
+    assert "already passes" in text(at) and len(at.get("download_button")) == 0
+
+
+@pytest.mark.parametrize("content", [b"{not json", b"\xff\xfe\x00", b""])
+def test_file_that_is_not_json_gives_one_clear_line(app, content):
+    at = press(own_file(app, content), "check")
+    assert at.session_state.phase == "start" and "not proper JSON" in text(at)
+
+
+@pytest.mark.parametrize("content", [b"[]", b"5", b'{"invoiceType": "Debit Note"}', b'{"invoiceType": "Sale Invoice", "items": [1]}'])
+def test_unsupported_file_says_why(app, content):
+    at = press(own_file(app, content), "check")
+    assert "cannot check this invoice" in text(at)
+
+
+def test_crash_goes_back_to_the_start_with_a_message(app, monkeypatch):
+    def boom(_invoice):
+        raise RuntimeError("secret detail")
+
+    monkeypatch.setattr("fbr_fixer.graph.validate", boom)
+    at = start(app)
+    assert at.session_state.phase == "start" and "Something went wrong" in text(at) and "secret detail" not in text(at)
+
+
+def test_real_extra_tax_is_not_removed(app, invoice, reduced_item):
+    at = press(own_file(app, json.dumps(invoice | {"items": [reduced_item | {"extraTax": 50.0}]}).encode()), "check")
+    assert "check with the seller" in text(at) and "save" not in [b.key for b in at.button]
+
+
+def test_page_says_it_is_simulated(app):
+    assert "simulated" in text(app.run()).lower()

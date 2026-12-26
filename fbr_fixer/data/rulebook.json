@@ -4,6 +4,7 @@
   "rules": [
     {
       "code": "0001",
+      "title": "The seller’s number is not accepted",
       "message": "Seller not registered for sales tax, please provide valid registration/NTN.",
       "meaning": "The seller's number is missing, badly written, or not registered for sales tax.",
       "field": "sellerNTNCNIC",
@@ -14,6 +15,7 @@
     },
     {
       "code": "0002",
+      "title": "The buyer’s number is not written properly",
       "message": "Invalid Buyer Registration No or NTN",
       "meaning": "The buyer's number is not written properly. It must be only digits: 13 for a CNIC, or 7 or 9 for an NTN.",
       "field": "buyerNTNCNIC",
@@ -24,6 +26,7 @@
     },
     {
       "code": "0005",
+      "title": "The date is written the wrong way",
       "message": "please provide date in valid format 01-DEC-2021",
       "meaning": "The invoice date must be a real date written as YYYY-MM-DD, such as 2025-05-25.",
       "field": "invoiceDate",
@@ -34,6 +37,7 @@
     },
     {
       "code": "0009",
+      "title": "The buyer’s number is missing",
       "message": "Provide Buyer registration No.",
       "meaning": "The buyer is registered, so the buyer's number is needed.",
       "field": "buyerNTNCNIC",
@@ -44,6 +48,7 @@
     },
     {
       "code": "0013",
+      "title": "FBR does not know this sale type",
       "message": "Provide valid Sale type.",
       "meaning": "The sale type is empty or is not one FBR knows.",
       "field": "saleType",
@@ -54,6 +59,7 @@
     },
     {
       "code": "0019",
+      "title": "The product code is missing",
       "message": "Please provide HSCode",
       "meaning": "The product code (HS code) is missing.",
       "field": "hsCode",
@@ -64,6 +70,7 @@
     },
     {
       "code": "0046",
+      "title": "The tax rate does not fit this product",
       "message": "Provide rate.",
       "meaning": "The tax rate is empty or does not fit this product and sale type.",
       "field": "rate",
@@ -74,6 +81,7 @@
     },
     {
       "code": "0052",
+      "title": "The sale type does not fit this product",
       "message": "Please provide valid HS Code against invoice no:",
       "meaning": "The product code does not match the sale type.",
       "field": "saleType",
@@ -84,6 +92,7 @@
     },
     {
       "code": "0053",
+      "title": "The buyer type is not clear",
       "message": "Provided buyer registration type is invalid",
       "meaning": "The buyer type must be Registered or Unregistered.",
       "field": "buyerRegistrationType",
@@ -94,6 +103,7 @@
     },
     {
       "code": "0058",
+      "title": "The buyer and the seller are the same",
       "message": "Self-invoicing not allowed",
       "meaning": "The buyer and the seller have the same number.",
       "field": "buyerNTNCNIC",
@@ -104,6 +114,7 @@
     },
     {
       "code": "0073",
+      "title": "The seller’s province is not a province name",
       "message": "Provide Sale Origination Province of Supplier",
       "meaning": "The seller's province is missing or is not a province name.",
       "field": "sellerProvince",
@@ -114,6 +125,7 @@
     },
     {
       "code": "0074",
+      "title": "The buyer’s province is not a province name",
       "message": "Provide Destination of Supply",
       "meaning": "The buyer's province is missing or is not a province name.",
       "field": "buyerProvince",
@@ -124,6 +136,7 @@
     },
     {
       "code": "0090",
+      "title": "The retail price is missing",
       "message": "Please provide Fixed / notified value or Retail Price",
       "meaning": "3rd schedule goods are taxed on the retail price, so the retail price is needed.",
       "field": "fixedNotifiedValueOrRetailPrice",
@@ -134,6 +147,7 @@
     },
     {
       "code": "0091",
+      "title": "Extra tax must be left blank",
       "message": "Extra tax must be empty.",
       "meaning": "Extra tax must be left blank for this sale type. Even 0 is not allowed.",
       "field": "extraTax",
@@ -144,6 +158,7 @@
     },
     {
       "code": "0099",
+      "title": "Wrong unit for this product",
       "message": "Provide uom.",
       "meaning": "The unit does not fit this product code.",
       "field": "uoM",
@@ -154,6 +169,7 @@
     },
     {
       "code": "0102",
+      "title": "The sales tax does not match the retail price",
       "message": "Calculated tax not matched in 3rd schedule",
       "meaning": "The sales tax is not equal to the retail price times the rate.",
       "field": "salesTaxApplicable",
@@ -164,6 +180,7 @@
     },
     {
       "code": "0104",
+      "title": "The sales tax does not match the sales value",
       "message": "The calculated percentage sales tax does not match.",
       "meaning": "The sales tax is not equal to the sales value times the rate.",
       "field": "salesTaxApplicable",
@@ -174,6 +191,7 @@
     },
     {
       "code": "0300",
+      "title": "A number is not written properly",
       "message": "Provided decimal value is not valid at field",
       "meaning": "A number is missing, negative, far too big, or typed as text.",
       "field": "(the number named in the error)",

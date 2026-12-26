@@ -7,6 +7,7 @@ None means there is no safe suggestion, so the graph asks a person.
 import json
 import logging
 import os
+from collections.abc import Callable
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -41,8 +42,12 @@ class Choice(BaseModel):
     reason: str = Field(description="One short sentence in easy English.")
 
 
-def ai_propose(invoice: dict, code: str, item: int | None, models: list | None = None) -> Fix | None:
-    """Suggest a fix for one AI error code. Works like fixes.propose()."""
+def ai_propose(invoice: dict, code: str, item: int | None, models: list | None = None,
+               report: Callable[[str], None] = lambda _: None) -> Fix | None:
+    """Suggest a fix for one AI error code. Works like fixes.propose().
+
+    When the AI gives no suggestion, report is told why: "off" (no key), "down" or "not sure".
+    """
     allowed = allowed_answers(invoice, code, item)
     if not allowed:
         return None
@@ -54,8 +59,13 @@ def ai_propose(invoice: dict, code: str, item: int | None, models: list | None =
                  "Check that the product code is right too."
         return Fix(path, holder.get(field), allowed[0], reason, "code")
 
-    choice = _choose(_facts(invoice, code, item), allowed, get_models() if models is None else models)
-    if choice is None or choice.value not in allowed:
+    models = get_models() if models is None else models
+    choice = _choose(_facts(invoice, code, item), allowed, models)
+    if choice is None:
+        report("down" if models else "off")
+        return None
+    if choice.value not in allowed:
+        report("not sure")
         return None
     return Fix(path, holder.get(field), choice.value, choice.reason.strip(), "ai")
 
@@ -76,6 +86,12 @@ def allowed_answers(invoice: dict, code: str, item: int | None) -> list[str]:
     if code == "0046":
         return product["sale_types"].get(match_allowed(line.get("saleType"), list(product["sale_types"])), [])
     return list(product["sale_types"])
+
+
+def choices_for(ask: dict, invoice: dict) -> list[str]:
+    """The list to show a person for a question from the graph. Empty means they type the value."""
+    # An unknown product code is asked for under 0052, and the list of sale types does not help there.
+    return [] if ask["field"] == "hsCode" else allowed_answers(invoice, ask["code"], ask["item"])
 
 
 def get_models() -> list[tuple[str, Any]]:

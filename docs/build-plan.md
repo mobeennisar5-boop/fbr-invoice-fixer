@@ -78,13 +78,18 @@ Files: `fbr_fixer/ai.py`, `fbr_fixer/__main__.py`, `.env.example`, `tests/test_a
 - `python -m fbr_fixer invoice.json --fix` asks for each fix and saves a new file.
 - A code that is not in the rule book goes to a person and does not crash the app.
 - [x] Test with a fake model: good answer, answer outside the list, not sure, one model down, both down, and no buyer details sent.
-- [ ] Needs from Been: free Gemini and Groq keys in `.env`, then try the two AI examples with the real models.
+- [x] Tried with the real models on 2026-12-26: Kotli gave Azad Jammu and Kashmir, and KG for laptops gave no suggestion.
 
 ### Task 8: Streamlit screen
-File: `app.py`
+Files: `app.py`, `fbr_fixer/screen.py`, `style.css`, `.streamlit/config.toml`, `tests/test_app.py`, `tests/test_screen.py`
 
-- Pick an example or upload JSON, see old and new values with the reason, then approve, reject or type the missing value.
-- [ ] Test with Streamlit's own app tester: the full approve path and the reject path.
+- Design, approved 2026-12-26: https://claude.ai/artifact/PNfdwRSENvGKGTp8ftKBU6
+- Pick an example or upload JSON. See the wrong field in a red circle, the new value and the reason. Then approve, reject, or use a different value.
+- `app.py` only asks and shows. The work is done by the same graph as `--fix`.
+- An upload needs the "This is a fake invoice" switch. Only an invoice that passes can be downloaded.
+- When there is no suggestion, the screen says the true reason: AI switched off, AI down, AI not sure, or only a person can know.
+- Text from an uploaded file is always escaped before it is shown.
+- [x] Test with Streamlit's own app tester: approve, reject, different value, refused value, upload, broken file, no key, AI down.
 
 ## Week 3: scores and going live
 

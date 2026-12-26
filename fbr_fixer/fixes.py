@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from .checker import RETAIL_PRICE, bad_number_field, expected_tax, is_amount, is_tax_id
+from .checker import OPTIONAL_NUMBERS, REQUIRED_NUMBERS, RETAIL_PRICE, bad_number_field, expected_tax, is_amount, is_tax_id
 
 CLEAR_DATE_FORMATS = ("%Y/%m/%d", "%Y.%m.%d", "%d-%b-%Y", "%d %b %Y", "%d-%B-%Y", "%d %B %Y", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S")
 DAY_OR_MONTH_FIRST = re.compile(r"([0-9]{1,2})[-/.]([0-9]{1,2})[-/.]([0-9]{4})")
@@ -119,6 +119,13 @@ def read_amount(text: Any) -> float | None:
         return None
     number = float(match[1].replace(",", "") + (match[2] or ""))
     return number if is_amount(number) else None
+
+
+def typed_value(field: str, text: str) -> str | float:
+    """What a person typed, as a number when the field needs one. Unclear text stays as it is, so the checker refuses it."""
+    text = text.strip()
+    amount = read_amount(text) if field in REQUIRED_NUMBERS + OPTIONAL_NUMBERS else None
+    return text if amount is None else amount
 
 
 def _number(_item, value):

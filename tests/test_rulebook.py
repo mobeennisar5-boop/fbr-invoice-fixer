@@ -18,7 +18,7 @@ def test_who_fixes_what():
 def test_every_rule_points_to_the_fbr_document():
     for rule in load_rulebook().values():
         assert 36 <= rule.page <= 41
-        assert rule.message and rule.meaning and rule.field
+        assert rule.title and rule.message and rule.meaning and rule.field
         assert rule.level in ("invoice", "item")
 
 
