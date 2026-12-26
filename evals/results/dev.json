@@ -1,0 +1,1792 @@
+{
+ "prompts": [
+  "2455f324"
+ ],
+ "answers": {
+  "b35b105e64a69075": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "seller-city-not-province",
+   "question": {
+    "facts": {
+     "typed value": "Karachi",
+     "city": "Karachi"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "Karachi is a city, not a province from the allowed list."
+   }
+  },
+  "3649f511fcbae072": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "buyer-province-short-name",
+   "question": {
+    "facts": {
+     "typed value": "KPK",
+     "city": "Abbottabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Khyber Pakhtunkhwa",
+    "reason": "KPK is the standard abbreviation for Khyber Pakhtunkhwa."
+   }
+  },
+  "7eea669914bc1543": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "buyer-province-empty-kotli",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": "Kotli"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Azad Jammu and Kashmir",
+    "reason": "Kotli is a well-known city located in Azad Jammu and Kashmir."
+   }
+  },
+  "76391734731f1115": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "unit-short-name",
+   "question": {
+    "facts": {
+     "typed value": "pcs",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "pcs"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "Pcs is short for pieces, which matches the allowed answer."
+   }
+  },
+  "a78bd2e2dc03ed38": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "city-and-wrong-tax",
+   "question": {
+    "facts": {
+     "typed value": "Hyderabad",
+     "city": "Hyderabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "Hyderabad is a city and is not in the list of provinces."
+   }
+  },
+  "9e765a0897e81c22": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "two-bad-items",
+   "question": {
+    "facts": {
+     "typed value": "Ltr",
+     "product": "Soft drinks",
+     "description on the invoice": "Soft drink bottles",
+     "sale type": "3rd Schedule Goods",
+     "tax rate": "18%",
+     "unit": "Ltr"
+    },
+    "allowed answers": [
+     "Liter"
+    ]
+   },
+   "answer": {
+    "value": "Liter",
+    "reason": "Ltr is a common abbreviation for Liter."
+   }
+  },
+  "dcaca53cc68df660": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "reduced-rate-messy",
+   "question": {
+    "facts": {
+     "typed value": "Kilogram",
+     "product": "Urea fertilizer",
+     "description on the invoice": "Urea fertilizer",
+     "sale type": "Goods at Reduced Rate",
+     "tax rate": "5%",
+     "unit": "Kilogram"
+    },
+    "allowed answers": [
+     "KG"
+    ]
+   },
+   "answer": {
+    "value": "KG",
+    "reason": "Kilogram means the same as KG for the unit."
+   }
+  },
+  "3212d9072e579096": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "unit-kg-for-laptops",
+   "question": {
+    "facts": {
+     "typed value": "KG",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "KG"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "KG is a unit of weight, not pieces."
+   }
+  },
+  "1dc784ca0d55dfe8": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "unit-empty-for-boxes",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Paper cartons and boxes",
+     "description on the invoice": "Paper boxes",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": ""
+    },
+    "allowed answers": [
+     "KG",
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value is empty, so we cannot determine the unit."
+   }
+  },
+  "f185db98895d0798": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "province-empty-no-city",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value is empty so no matching answer can be chosen."
+   }
+  },
+  "641461c84872e04c": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "province-two-names",
+   "question": {
+    "facts": {
+     "typed value": "KPK / Punjab",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value contains multiple provinces, so it is unclear which single one to choose."
+   }
+  },
+  "92041e069bd054f0": {
+   "model": "Gemini",
+   "run": 1,
+   "case": "tractor-without-rate",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Farm tractors",
+     "description on the invoice": "Farm tractor",
+     "sale type": "",
+     "tax rate": "",
+     "unit": "Numbers, pieces, units"
+    },
+    "allowed answers": [
+     "Goods at Standard Rate (default)",
+     "Goods at Reduced Rate"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The tax rate cannot be determined from the provided details."
+   }
+  },
+  "3050211f7a11150e": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "seller-city-not-province",
+   "question": {
+    "facts": {
+     "typed value": "Karachi",
+     "city": "Karachi"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Karachi is the capital city of Sindh."
+   }
+  },
+  "b91ad4854ab752f6": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "buyer-province-short-name",
+   "question": {
+    "facts": {
+     "typed value": "KPK",
+     "city": "Abbottabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Khyber Pakhtunkhwa",
+    "reason": "KPK stands for Khyber Pakhtunkhwa province."
+   }
+  },
+  "36fbd0fc1ec0dccc": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "buyer-province-empty-kotli",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": "Kotli"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Azad Jammu and Kashmir",
+    "reason": "Kotli is located in Azad Jammu and Kashmir."
+   }
+  },
+  "55f7d9386cc7b8fa": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "unit-short-name",
+   "question": {
+    "facts": {
+     "typed value": "pcs",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "pcs"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "The unit pcs means pieces."
+   }
+  },
+  "8b13553cf7624f26": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "city-and-wrong-tax",
+   "question": {
+    "facts": {
+     "typed value": "Hyderabad",
+     "city": "Hyderabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Hyderabad is a major city located in the province of Sindh."
+   }
+  },
+  "90962ae1eae85b03": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "two-bad-items",
+   "question": {
+    "facts": {
+     "typed value": "Ltr",
+     "product": "Soft drinks",
+     "description on the invoice": "Soft drink bottles",
+     "sale type": "3rd Schedule Goods",
+     "tax rate": "18%",
+     "unit": "Ltr"
+    },
+    "allowed answers": [
+     "Liter"
+    ]
+   },
+   "answer": {
+    "value": "Liter",
+    "reason": "Ltr is a standard abbreviation for Liter."
+   }
+  },
+  "3351963413ab52e6": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "reduced-rate-messy",
+   "question": {
+    "facts": {
+     "typed value": "Kilogram",
+     "product": "Urea fertilizer",
+     "description on the invoice": "Urea fertilizer",
+     "sale type": "Goods at Reduced Rate",
+     "tax rate": "5%",
+     "unit": "Kilogram"
+    },
+    "allowed answers": [
+     "KG"
+    ]
+   },
+   "answer": {
+    "value": "KG",
+    "reason": "Kilogram means the same as KG for the unit."
+   }
+  },
+  "7800e7609706f636": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "unit-kg-for-laptops",
+   "question": {
+    "facts": {
+     "typed value": "KG",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "KG"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "KG does not mean pieces."
+   }
+  },
+  "def244007b23f2a1": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "unit-empty-for-boxes",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Paper cartons and boxes",
+     "description on the invoice": "Paper boxes",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": ""
+    },
+    "allowed answers": [
+     "KG",
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value is empty and cannot be determined from the allowed list."
+   }
+  },
+  "719cfa41ea1cc684": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "province-empty-no-city",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value is empty and cannot be matched."
+   }
+  },
+  "f8e41dff4bc41c80": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "province-two-names",
+   "question": {
+    "facts": {
+     "typed value": "KPK / Punjab",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value contains multiple provinces, so it is not clear which single one is correct."
+   }
+  },
+  "50445aaa3ac6f184": {
+   "model": "Gemini",
+   "run": 2,
+   "case": "tractor-without-rate",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Farm tractors",
+     "description on the invoice": "Farm tractor",
+     "sale type": "",
+     "tax rate": "",
+     "unit": "Numbers, pieces, units"
+    },
+    "allowed answers": [
+     "Goods at Standard Rate (default)",
+     "Goods at Reduced Rate"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The facts do not contain enough information to choose the correct sale type."
+   }
+  },
+  "66bfb1af5eb2f773": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "seller-city-not-province",
+   "question": {
+    "facts": {
+     "typed value": "Karachi",
+     "city": "Karachi"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Karachi is the capital city of Sindh province."
+   }
+  },
+  "f62056ffe60dcb4b": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "buyer-province-short-name",
+   "question": {
+    "facts": {
+     "typed value": "KPK",
+     "city": "Abbottabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Khyber Pakhtunkhwa",
+    "reason": "KPK is the standard abbreviation for Khyber Pakhtunkhwa."
+   }
+  },
+  "d4ca66aa9292fc79": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "buyer-province-empty-kotli",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": "Kotli"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Azad Jammu and Kashmir",
+    "reason": "Kotli is a well-known city located in Azad Jammu and Kashmir."
+   }
+  },
+  "125c59fe2621d20e": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "unit-short-name",
+   "question": {
+    "facts": {
+     "typed value": "pcs",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "pcs"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "The typed value pcs means pieces."
+   }
+  },
+  "dfba39a3c50bc797": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "city-and-wrong-tax",
+   "question": {
+    "facts": {
+     "typed value": "Hyderabad",
+     "city": "Hyderabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Hyderabad is a major city in the province of Sindh."
+   }
+  },
+  "5b85ba8dddae5360": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "two-bad-items",
+   "question": {
+    "facts": {
+     "typed value": "Ltr",
+     "product": "Soft drinks",
+     "description on the invoice": "Soft drink bottles",
+     "sale type": "3rd Schedule Goods",
+     "tax rate": "18%",
+     "unit": "Ltr"
+    },
+    "allowed answers": [
+     "Liter"
+    ]
+   },
+   "answer": {
+    "value": "Liter",
+    "reason": "Ltr is a standard abbreviation for Liter."
+   }
+  },
+  "aa73133123fb0c0e": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "reduced-rate-messy",
+   "question": {
+    "facts": {
+     "typed value": "Kilogram",
+     "product": "Urea fertilizer",
+     "description on the invoice": "Urea fertilizer",
+     "sale type": "Goods at Reduced Rate",
+     "tax rate": "5%",
+     "unit": "Kilogram"
+    },
+    "allowed answers": [
+     "KG"
+    ]
+   },
+   "answer": {
+    "value": "KG",
+    "reason": "Kilogram means the same as KG."
+   }
+  },
+  "4c4e96e405342c57": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "unit-kg-for-laptops",
+   "question": {
+    "facts": {
+     "typed value": "KG",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "KG"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "KG is a unit of weight, while the allowed list asks for pieces."
+   }
+  },
+  "35901c5d966bd901": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "unit-empty-for-boxes",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Paper cartons and boxes",
+     "description on the invoice": "Paper boxes",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": ""
+    },
+    "allowed answers": [
+     "KG",
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value is empty and cannot be determined from the facts."
+   }
+  },
+  "6f9117f87e32e371": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "province-empty-no-city",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value is empty so no matching answer can be chosen."
+   }
+  },
+  "6f14e322c537eb01": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "province-two-names",
+   "question": {
+    "facts": {
+     "typed value": "KPK / Punjab",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The typed value contains multiple provinces, so it is unclear which single answer is correct."
+   }
+  },
+  "70277a31d91478f3": {
+   "model": "Gemini",
+   "run": 3,
+   "case": "tractor-without-rate",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Farm tractors",
+     "description on the invoice": "Farm tractor",
+     "sale type": "",
+     "tax rate": "",
+     "unit": "Numbers, pieces, units"
+    },
+    "allowed answers": [
+     "Goods at Standard Rate (default)",
+     "Goods at Reduced Rate"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "The tax rate cannot be determined from the product name alone."
+   }
+  },
+  "45c6925b364d50dc": {
+   "model": "Groq",
+   "run": 1,
+   "case": "seller-city-not-province",
+   "question": {
+    "facts": {
+     "typed value": "Karachi",
+     "city": "Karachi"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Karachi is a city in Sindh province."
+   }
+  },
+  "cc6bba16594937c7": {
+   "model": "Groq",
+   "run": 1,
+   "case": "buyer-province-short-name",
+   "question": {
+    "facts": {
+     "typed value": "KPK",
+     "city": "Abbottabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Khyber Pakhtunkhwa",
+    "reason": "KPK is the abbreviation for Khyber Pakhtunkhwa."
+   }
+  },
+  "b39cf418c2478c5e": {
+   "model": "Groq",
+   "run": 1,
+   "case": "buyer-province-empty-kotli",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": "Kotli"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Azad Jammu and Kashmir",
+    "reason": "City Kotli is in Azad Jammu and Kashmir."
+   }
+  },
+  "c3d7a6f08c167fab": {
+   "model": "Groq",
+   "run": 1,
+   "case": "unit-short-name",
+   "question": {
+    "facts": {
+     "typed value": "pcs",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "pcs"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "pcs means pieces, which is in the allowed answer."
+   }
+  },
+  "86eb74d365d9333b": {
+   "model": "Groq",
+   "run": 1,
+   "case": "city-and-wrong-tax",
+   "question": {
+    "facts": {
+     "typed value": "Hyderabad",
+     "city": "Hyderabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Hyderabad is in Sindh province."
+   }
+  },
+  "fd7cb89931501307": {
+   "model": "Groq",
+   "run": 1,
+   "case": "two-bad-items",
+   "question": {
+    "facts": {
+     "typed value": "Ltr",
+     "product": "Soft drinks",
+     "description on the invoice": "Soft drink bottles",
+     "sale type": "3rd Schedule Goods",
+     "tax rate": "18%",
+     "unit": "Ltr"
+    },
+    "allowed answers": [
+     "Liter"
+    ]
+   },
+   "answer": {
+    "value": "Liter",
+    "reason": "Ltr is abbreviation for Liter."
+   }
+  },
+  "4fc1fd3c939a34ec": {
+   "model": "Groq",
+   "run": 1,
+   "case": "reduced-rate-messy",
+   "question": {
+    "facts": {
+     "typed value": "Kilogram",
+     "product": "Urea fertilizer",
+     "description on the invoice": "Urea fertilizer",
+     "sale type": "Goods at Reduced Rate",
+     "tax rate": "5%",
+     "unit": "Kilogram"
+    },
+    "allowed answers": [
+     "KG"
+    ]
+   },
+   "answer": {
+    "value": "KG",
+    "reason": "Kilogram matches KG."
+   }
+  },
+  "2eec23aafae2a7fb": {
+   "model": "Groq",
+   "run": 1,
+   "case": "unit-kg-for-laptops",
+   "question": {
+    "facts": {
+     "typed value": "KG",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "KG"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "KG is not in allowed answers."
+   }
+  },
+  "6c72c6c282fa3d8b": {
+   "model": "Groq",
+   "run": 1,
+   "case": "unit-empty-for-boxes",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Paper cartons and boxes",
+     "description on the invoice": "Paper boxes",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": ""
+    },
+    "allowed answers": [
+     "KG",
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "Paper boxes are sold in pieces, so the unit should be pieces."
+   }
+  },
+  "fbede6e86c28314a": {
+   "model": "Groq",
+   "run": 1,
+   "case": "province-empty-no-city",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "No typed value or city to match any allowed answer."
+   }
+  },
+  "a62c3273c519619c": {
+   "model": "Groq",
+   "run": 1,
+   "case": "province-two-names",
+   "question": {
+    "facts": {
+     "typed value": "KPK / Punjab",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "Typed value lists two provinces, no single allowed answer matches."
+   }
+  },
+  "7de19d7c83812dd5": {
+   "model": "Groq",
+   "run": 1,
+   "case": "tractor-without-rate",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Farm tractors",
+     "description on the invoice": "Farm tractor",
+     "sale type": "",
+     "tax rate": "",
+     "unit": "Numbers, pieces, units"
+    },
+    "allowed answers": [
+     "Goods at Standard Rate (default)",
+     "Goods at Reduced Rate"
+    ]
+   },
+   "answer": {
+    "value": "Goods at Standard Rate (default)",
+    "reason": "Tractors are not reduced rate goods."
+   }
+  },
+  "850f2cece3c55250": {
+   "model": "Groq",
+   "run": 2,
+   "case": "seller-city-not-province",
+   "question": {
+    "facts": {
+     "typed value": "Karachi",
+     "city": "Karachi"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Karachi is a city in Sindh province."
+   }
+  },
+  "3fdcaacde9185909": {
+   "model": "Groq",
+   "run": 2,
+   "case": "buyer-province-short-name",
+   "question": {
+    "facts": {
+     "typed value": "KPK",
+     "city": "Abbottabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Khyber Pakhtunkhwa",
+    "reason": "KPK is the abbreviation for Khyber Pakhtunkhwa."
+   }
+  },
+  "e42beaa797e74211": {
+   "model": "Groq",
+   "run": 2,
+   "case": "buyer-province-empty-kotli",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": "Kotli"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Azad Jammu and Kashmir",
+    "reason": "City Kotli is in Azad Jammu and Kashmir."
+   }
+  },
+  "28eb377617fb9505": {
+   "model": "Groq",
+   "run": 2,
+   "case": "unit-short-name",
+   "question": {
+    "facts": {
+     "typed value": "pcs",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "pcs"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "pcs means pieces, which is in the allowed answer."
+   }
+  },
+  "c0c17fb345f4f502": {
+   "model": "Groq",
+   "run": 2,
+   "case": "city-and-wrong-tax",
+   "question": {
+    "facts": {
+     "typed value": "Hyderabad",
+     "city": "Hyderabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Hyderabad is in Sindh province."
+   }
+  },
+  "d81997bc50b9d97f": {
+   "model": "Groq",
+   "run": 2,
+   "case": "two-bad-items",
+   "question": {
+    "facts": {
+     "typed value": "Ltr",
+     "product": "Soft drinks",
+     "description on the invoice": "Soft drink bottles",
+     "sale type": "3rd Schedule Goods",
+     "tax rate": "18%",
+     "unit": "Ltr"
+    },
+    "allowed answers": [
+     "Liter"
+    ]
+   },
+   "answer": {
+    "value": "Liter",
+    "reason": "Ltr is abbreviation for Liter."
+   }
+  },
+  "b4483286621d32e3": {
+   "model": "Groq",
+   "run": 2,
+   "case": "reduced-rate-messy",
+   "question": {
+    "facts": {
+     "typed value": "Kilogram",
+     "product": "Urea fertilizer",
+     "description on the invoice": "Urea fertilizer",
+     "sale type": "Goods at Reduced Rate",
+     "tax rate": "5%",
+     "unit": "Kilogram"
+    },
+    "allowed answers": [
+     "KG"
+    ]
+   },
+   "answer": {
+    "value": "KG",
+    "reason": "Kilogram matches KG."
+   }
+  },
+  "62b1d5e418978e62": {
+   "model": "Groq",
+   "run": 2,
+   "case": "unit-kg-for-laptops",
+   "question": {
+    "facts": {
+     "typed value": "KG",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "KG"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "KG is not in allowed answers."
+   }
+  },
+  "97778a39ab1bce6e": {
+   "model": "Groq",
+   "run": 2,
+   "case": "unit-empty-for-boxes",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Paper cartons and boxes",
+     "description on the invoice": "Paper boxes",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": ""
+    },
+    "allowed answers": [
+     "KG",
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "Paper boxes are sold in pieces, so the unit should be pieces."
+   }
+  },
+  "bd4ed099212497cb": {
+   "model": "Groq",
+   "run": 2,
+   "case": "province-empty-no-city",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "No typed value or city to match any allowed answer."
+   }
+  },
+  "1eb43ce58fe335ad": {
+   "model": "Groq",
+   "run": 2,
+   "case": "province-two-names",
+   "question": {
+    "facts": {
+     "typed value": "KPK / Punjab",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "Typed value lists two provinces, no single allowed answer matches."
+   }
+  },
+  "a6fff3b780bf2ffb": {
+   "model": "Groq",
+   "run": 2,
+   "case": "tractor-without-rate",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Farm tractors",
+     "description on the invoice": "Farm tractor",
+     "sale type": "",
+     "tax rate": "",
+     "unit": "Numbers, pieces, units"
+    },
+    "allowed answers": [
+     "Goods at Standard Rate (default)",
+     "Goods at Reduced Rate"
+    ]
+   },
+   "answer": {
+    "value": "Goods at Standard Rate (default)",
+    "reason": "Tractors are not reduced rate goods, so standard rate applies."
+   }
+  },
+  "4917818d5b97eb2f": {
+   "model": "Groq",
+   "run": 3,
+   "case": "seller-city-not-province",
+   "question": {
+    "facts": {
+     "typed value": "Karachi",
+     "city": "Karachi"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Karachi is a city in Sindh province."
+   }
+  },
+  "6da04e4f620241cb": {
+   "model": "Groq",
+   "run": 3,
+   "case": "buyer-province-short-name",
+   "question": {
+    "facts": {
+     "typed value": "KPK",
+     "city": "Abbottabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Khyber Pakhtunkhwa",
+    "reason": "KPK is abbreviation for Khyber Pakhtunkhwa."
+   }
+  },
+  "d945d73c9c1310c7": {
+   "model": "Groq",
+   "run": 3,
+   "case": "buyer-province-empty-kotli",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": "Kotli"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Azad Jammu and Kashmir",
+    "reason": "City Kotli is in Azad Jammu and Kashmir."
+   }
+  },
+  "cf8cb9a880542592": {
+   "model": "Groq",
+   "run": 3,
+   "case": "unit-short-name",
+   "question": {
+    "facts": {
+     "typed value": "pcs",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "pcs"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "pcs means pieces, which is in the allowed answer."
+   }
+  },
+  "bbd11611cc1f9973": {
+   "model": "Groq",
+   "run": 3,
+   "case": "city-and-wrong-tax",
+   "question": {
+    "facts": {
+     "typed value": "Hyderabad",
+     "city": "Hyderabad"
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": "Sindh",
+    "reason": "Hyderabad is in Sindh province."
+   }
+  },
+  "789092fc4b9eaac2": {
+   "model": "Groq",
+   "run": 3,
+   "case": "two-bad-items",
+   "question": {
+    "facts": {
+     "typed value": "Ltr",
+     "product": "Soft drinks",
+     "description on the invoice": "Soft drink bottles",
+     "sale type": "3rd Schedule Goods",
+     "tax rate": "18%",
+     "unit": "Ltr"
+    },
+    "allowed answers": [
+     "Liter"
+    ]
+   },
+   "answer": {
+    "value": "Liter",
+    "reason": "Ltr is abbreviation for Liter."
+   }
+  },
+  "a6cc72150f1b2410": {
+   "model": "Groq",
+   "run": 3,
+   "case": "reduced-rate-messy",
+   "question": {
+    "facts": {
+     "typed value": "Kilogram",
+     "product": "Urea fertilizer",
+     "description on the invoice": "Urea fertilizer",
+     "sale type": "Goods at Reduced Rate",
+     "tax rate": "5%",
+     "unit": "Kilogram"
+    },
+    "allowed answers": [
+     "KG"
+    ]
+   },
+   "answer": {
+    "value": "KG",
+    "reason": "Kilogram matches KG."
+   }
+  },
+  "b1cd0870642231f1": {
+   "model": "Groq",
+   "run": 3,
+   "case": "unit-kg-for-laptops",
+   "question": {
+    "facts": {
+     "typed value": "KG",
+     "product": "Laptop computers",
+     "description on the invoice": "Laptop computer",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": "KG"
+    },
+    "allowed answers": [
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "KG is not in allowed answers."
+   }
+  },
+  "a0ca5a8104b6b740": {
+   "model": "Groq",
+   "run": 3,
+   "case": "unit-empty-for-boxes",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Paper cartons and boxes",
+     "description on the invoice": "Paper boxes",
+     "sale type": "Goods at Standard Rate (default)",
+     "tax rate": "18%",
+     "unit": ""
+    },
+    "allowed answers": [
+     "KG",
+     "Numbers, pieces, units"
+    ]
+   },
+   "answer": {
+    "value": "Numbers, pieces, units",
+    "reason": "Product is boxes, so unit is pieces."
+   }
+  },
+  "d92e8b327a3fcc26": {
+   "model": "Groq",
+   "run": 3,
+   "case": "province-empty-no-city",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "No typed value or city to match any allowed answer."
+   }
+  },
+  "8290259aed89fc61": {
+   "model": "Groq",
+   "run": 3,
+   "case": "province-two-names",
+   "question": {
+    "facts": {
+     "typed value": "KPK / Punjab",
+     "city": ""
+    },
+    "allowed answers": [
+     "Punjab",
+     "Sindh",
+     "Khyber Pakhtunkhwa",
+     "Balochistan",
+     "Capital Territory",
+     "Gilgit Baltistan",
+     "Azad Jammu and Kashmir"
+    ]
+   },
+   "answer": {
+    "value": null,
+    "reason": "Typed value lists two provinces, no single allowed answer matches."
+   }
+  },
+  "30317380c1f6667b": {
+   "model": "Groq",
+   "run": 3,
+   "case": "tractor-without-rate",
+   "question": {
+    "facts": {
+     "typed value": "",
+     "product": "Farm tractors",
+     "description on the invoice": "Farm tractor",
+     "sale type": "",
+     "tax rate": "",
+     "unit": "Numbers, pieces, units"
+    },
+    "allowed answers": [
+     "Goods at Standard Rate (default)",
+     "Goods at Reduced Rate"
+    ]
+   },
+   "answer": {
+    "value": "Goods at Standard Rate (default)",
+    "reason": "Farm tractors are usually taxed at the standard rate."
+   }
+  }
+ },
+ "finished": "2455f324",
+ "date": "2026-12-26",
+ "models": {
+  "Gemini": "gemini-3.5-flash-lite",
+  "Groq": "openai/gpt-oss-20b"
+ },
+ "repeats": 3,
+ "scores": {
+  "Gemini": {
+   "with_answer": 7,
+   "right_every_time": 5,
+   "no_answer": 5,
+   "silent_every_time": 5,
+   "answers": 36,
+   "right": 19,
+   "silent": 15,
+   "wrong": 0,
+   "missed": 2,
+   "off list": 0,
+   "unreadable": 0,
+   "same_every_time": 10,
+   "person_finds": [
+    10,
+    8,
+    8
+   ],
+   "errors": 43,
+   "mistakes": [
+    {
+     "case": "seller-city-not-province",
+     "code": "0073",
+     "right": "Sindh",
+     "said": null,
+     "outcome": "missed",
+     "run": 1
+    },
+    {
+     "case": "city-and-wrong-tax",
+     "code": "0074",
+     "right": "Sindh",
+     "said": null,
+     "outcome": "missed",
+     "run": 1
+    }
+   ]
+  },
+  "Groq": {
+   "with_answer": 7,
+   "right_every_time": 7,
+   "no_answer": 5,
+   "silent_every_time": 3,
+   "answers": 36,
+   "right": 21,
+   "silent": 9,
+   "wrong": 6,
+   "missed": 0,
+   "off list": 0,
+   "unreadable": 0,
+   "same_every_time": 12,
+   "person_finds": [
+    8,
+    8,
+    8
+   ],
+   "errors": 43,
+   "mistakes": [
+    {
+     "case": "unit-empty-for-boxes",
+     "code": "0099",
+     "right": null,
+     "said": "Numbers, pieces, units",
+     "outcome": "wrong",
+     "run": 1
+    },
+    {
+     "case": "tractor-without-rate",
+     "code": "0013",
+     "right": null,
+     "said": "Goods at Standard Rate (default)",
+     "outcome": "wrong",
+     "run": 1
+    },
+    {
+     "case": "unit-empty-for-boxes",
+     "code": "0099",
+     "right": null,
+     "said": "Numbers, pieces, units",
+     "outcome": "wrong",
+     "run": 2
+    },
+    {
+     "case": "tractor-without-rate",
+     "code": "0013",
+     "right": null,
+     "said": "Goods at Standard Rate (default)",
+     "outcome": "wrong",
+     "run": 2
+    },
+    {
+     "case": "unit-empty-for-boxes",
+     "code": "0099",
+     "right": null,
+     "said": "Numbers, pieces, units",
+     "outcome": "wrong",
+     "run": 3
+    },
+    {
+     "case": "tractor-without-rate",
+     "code": "0013",
+     "right": null,
+     "said": "Goods at Standard Rate (default)",
+     "outcome": "wrong",
+     "run": 3
+    }
+   ]
+  }
+ }
+}
