@@ -3,7 +3,7 @@ name = "fbr-invoice-fixer"
 version = "0.1.0"
 description = "Finds and fixes errors in tax invoices, using a simulated FBR checker"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["langgraph>=1.3"]
 
 [dependency-groups]
 dev = ["pytest>=8"]

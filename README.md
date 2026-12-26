@@ -2,7 +2,7 @@
 
 An AI agent that will find and fix errors in tax invoices rejected by FBR (Pakistan). A person approves every fix.
 
-**Status:** the practice checker and the fixes that need no AI are ready. The AI agent and the screen come next. See [docs/build-plan.md](docs/build-plan.md).
+**Status:** the practice checker, the fixes that need no AI, and the LangGraph flow with approval are ready. The AI fixes and the screen come next. See [docs/build-plan.md](docs/build-plan.md).
 
 > This project uses a **simulated** FBR checker. It never connects to the real FBR system, and all invoices are fake. Do not use it for real tax work.
 
@@ -17,7 +17,7 @@ python -m fbr_fixer examples/0002_dashes_in_buyer_number.json
 Run the tests:
 
 ```
-pip install pytest
+pip install langgraph pytest
 python -m pytest
 ```
 
@@ -25,6 +25,7 @@ python -m pytest
 
 - `fbr_fixer/checker.py` checks an invoice and replies in FBR's format.
 - `fbr_fixer/fixes.py` suggests sure fixes for 7 error codes. If there is any doubt, it leaves the choice to a person.
+- `fbr_fixer/graph.py` runs the steps with LangGraph. It pauses and asks a person before every change.
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
 - `fbr_fixer/data/reference.json` holds small sample lists of products, units and rates.
 - `examples/` has one good invoice and five broken ones. The file name shows the expected error.

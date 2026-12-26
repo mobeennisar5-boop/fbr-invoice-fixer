@@ -63,15 +63,17 @@ Files: `evals/build_cases.py`, `evals/cases_dev.json`, `tests/test_cases.py`
 ## Week 2: agent, AI fixes, screen
 
 ### Task 6: LangGraph flow
-File: `fbr_fixer/graph.py`
+Files: `fbr_fixer/graph.py`, `tests/test_graph.py`
 
-- State: `invoice, response, proposal, history, tries, status`. Nodes: `check, find_cause, suggest, person_decides, apply_fix`. Pause with `interrupt`, continue with `Command(resume=...)`.
-- [ ] Test without any AI: approve passes the invoice, reject hands over, the third failed try hands over, and nothing changes before approval.
+- `build_graph(ai_propose=None, checkpointer=None)`. `ai_propose` works like `propose` in `fixes.py` and is only called for the 6 AI codes.
+- `question(result)` gives what the graph is asking now. Reply with `Command(resume={"action": "approve"})`, `"reject"`, or `"answer"` with a `value`.
+- The limit is 3 tries for the same error, so an invoice with many different errors can still be fixed.
+- [x] Test without any AI: approve passes the invoice, reject hands over, the third failed try hands over, and nothing changes before approval.
 
 ### Task 7: AI fixes
 File: `fbr_fixer/ai.py`
 
-- `choose(invoice, rule, allowed: list[str]) -> Choice` with `value: str | None` and `reason`. An answer outside `allowed` becomes `None`. Gemini first, Groq if Gemini fails or hits its limit.
+- `ai_propose(invoice, code, item) -> Fix | None`, which calls `choose(invoice, rule, allowed: list[str]) -> Choice` with `value: str | None` and `reason`. An answer outside `allowed` becomes `None`. Gemini first, Groq if Gemini fails or hits its limit.
 - [ ] Needs from Been: free Gemini and Groq keys. Check the real daily limit in AI Studio, then pick the model.
 - [ ] Test with a fake model: good answer, answer outside the list, both models down.
 

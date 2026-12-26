@@ -57,7 +57,8 @@ def apply_fix(invoice: dict, fix: Fix) -> dict:
     holder = fixed
     for step in fix.path[:-1]:
         holder = holder[step]
-    if holder.get(fix.path[-1]) != fix.old:
+    now = holder.get(fix.path[-1])
+    if now != fix.old and not (now != now and fix.old != fix.old):  # NaN is never equal to itself
         raise ValueError("The invoice has changed since this fix was suggested.")
     holder[fix.path[-1]] = fix.new
     return fixed
