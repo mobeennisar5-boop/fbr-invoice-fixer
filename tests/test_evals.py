@@ -9,7 +9,7 @@ from langsmith.utils import tracing_is_enabled
 
 from evals import run
 from evals.build_cases import load_cases
-from evals.run import Recorder, prompt_id
+from evals.run import Recorder, version_id
 from evals.score import perfect_person, report, summary
 from fbr_fixer import ai
 from fbr_fixer.ai import Choice
@@ -138,6 +138,17 @@ def test_each_run_and_each_prompt_is_asked_again():
     assert model.calls == 3
 
 
+def test_a_new_model_is_asked_again_even_with_the_same_prompt(monkeypatch):
+    saved, model = {}, always("x")
+    r = recorder(model, saved)
+    r.name = "Groq"
+    r.invoke(MESSAGES)
+    before = version_id()
+    monkeypatch.setattr(ai, "GROQ_MODEL", "some/other-model")
+    r.invoke(MESSAGES)
+    assert model.calls == 2 and version_id() != before
+
+
 def test_a_busy_model_is_asked_again_after_a_wait(waits):
     answers = iter([TimeoutError(), Choice(value="x", reason="r")])
     r = recorder(Fake(lambda _q: next(answers)))
@@ -234,15 +245,15 @@ def test_hidden_set_needs_the_practice_set_first(command, capsys):
 def test_practice_then_hidden(command, tmp_path, capsys):
     model = Fake(careful)
     assert command(model, "dev", "--repeats", "2") == 0
-    assert model.calls == 24  # 12 questions, 2 times
+    assert model.calls == 22  # 11 questions, 2 times
     assert command(model, "hidden", "--repeats", "2") == 0
-    assert model.calls == 24 + 30
+    assert model.calls == 22 + 28
     data = json.loads((tmp_path / "dev.json").read_text(encoding="utf-8"))
-    assert data["prompts"] == [prompt_id()] and data["finished"] == prompt_id()
-    assert data["scores"]["Fake"]["silent_every_time"] == 5 and data["scores"]["Fake"]["right_every_time"] == 2
+    assert data["prompts"] == [version_id()] and data["finished"] == version_id()
+    assert data["scores"]["Fake"]["silent_every_time"] == 4 and data["scores"]["Fake"]["right_every_time"] == 2
     assert "2 of 7" in (tmp_path / "dev.md").read_text(encoding="utf-8")
     command(model, "dev", "--repeats", "2")
-    assert model.calls == 54  # everything was saved
+    assert model.calls == 50  # everything was saved
 
 
 def test_stopped_run_continues_where_it_was(command, tmp_path, capsys):
@@ -255,7 +266,7 @@ def test_stopped_run_continues_where_it_was(command, tmp_path, capsys):
     assert command(Fake(tired), "dev", "--repeats", "1") == 1
     assert "same command" in capsys.readouterr().out and not (tmp_path / "dev.md").exists()
     model = Fake(careful)
-    assert command(model, "dev", "--repeats", "1") == 0 and model.calls == 7
+    assert command(model, "dev", "--repeats", "1") == 0 and model.calls == 6
 
 
 def test_changed_prompt_after_the_hidden_set_is_written_down(command, tmp_path, monkeypatch):

@@ -5,9 +5,9 @@ import pytest
 
 from fbr_fixer import ai
 from fbr_fixer.ai import Choice, ai_propose, allowed_answers
+from fbr_fixer.rulebook import load_rulebook
 
 CASES = json.loads((Path(__file__).parent.parent / "evals" / "cases_dev.json").read_text(encoding="utf-8"))
-STANDARD, REDUCED = "Goods at Standard Rate (default)", "Goods at Reduced Rate"
 
 
 class FakeAI:
@@ -31,11 +31,6 @@ def says(value, reason="Because."):
 @pytest.fixture
 def no_province(invoice):
     return invoice | {"buyerProvince": "", "buyerAddress": "House 5, Main Bazaar, Kotli"}
-
-
-@pytest.fixture
-def tractor(item):
-    return item | {"hsCode": "8701.9200", "productDescription": "Farm tractor", "saleType": "", "rate": "10%"}
 
 
 def test_good_answer_becomes_a_suggestion(no_province):
@@ -98,24 +93,6 @@ def test_address_without_a_comma_is_not_sent(invoice):
     assert "House 5" not in str(model.seen)
 
 
-def test_only_one_sale_type_or_rate_needs_no_ai(invoice, item):
-    model = says("anything")
-    wrong_type = invoice | {"items": [item | {"saleType": REDUCED}]}
-    wrong_rate = invoice | {"items": [item, item | {"rate": "17%"}]}
-    first = ai_propose(wrong_type, "0052", 1, [("Fake", model)])
-    second = ai_propose(wrong_rate, "0046", 2, [("Fake", model)])
-    assert (first.path, first.new, first.by) == (("items", 0, "saleType"), STANDARD, "code")
-    assert (second.path, second.new, second.by) == (("items", 1, "rate"), "18%", "code")
-    assert model.seen == []
-
-
-def test_two_possible_sale_types_go_to_the_ai(invoice, tractor):
-    model = says(REDUCED)
-    fix = ai_propose(invoice | {"items": [tractor]}, "0013", 1, [("Fake", model)])
-    assert (fix.new, fix.by) == (REDUCED, "ai")
-    assert "10%" in str(model.seen)
-
-
 def test_a_unit_goes_to_the_ai_even_with_one_answer(invoice, item):
     # "KG" does not mean "pieces", so the only answer in the list is not always right.
     model = says(None)
@@ -125,9 +102,9 @@ def test_a_unit_goes_to_the_ai_even_with_one_answer(invoice, item):
 
 @pytest.mark.parametrize("hs_code", ["9999.9999", None, ["0101.2100"]])
 def test_unknown_product_has_no_allowed_answers(invoice, item, hs_code):
-    model = says(STANDARD)
-    broken = invoice | {"items": [item | {"hsCode": hs_code, "saleType": "?"}]}
-    assert ai_propose(broken, "0013", 1, [("Fake", model)]) is None
+    model = says("KG")
+    broken = invoice | {"items": [item | {"hsCode": hs_code, "uoM": "?"}]}
+    assert ai_propose(broken, "0099", 1, [("Fake", model)]) is None
     assert model.seen == []
 
 
@@ -171,13 +148,6 @@ def test_empty_unit_with_two_possible_units_is_not_sent_to_the_ai(invoice, item,
     assert model.seen == [] and told == ["empty"]
 
 
-def test_empty_sale_type_is_sent_only_when_there_is_a_rate(invoice, tractor):
-    model, told = says(REDUCED), []
-    assert ai_propose(invoice | {"items": [tractor | {"rate": ""}]}, "0013", 1, [("Fake", model)], told.append) is None
-    assert model.seen == [] and told == ["empty"]
-    assert ai_propose(invoice | {"items": [tractor]}, "0013", 1, [("Fake", model)]).new == REDUCED
-
-
 def test_unclear_unit_is_still_sent_to_the_ai(invoice, item):
     model = says(None)
     ai_propose(invoice | {"items": [item | BOXES | {"uoM": "1 lot"}]}, "0099", 1, [("Fake", model)])
@@ -187,3 +157,8 @@ def test_unclear_unit_is_still_sent_to_the_ai(invoice, item):
 def test_empty_province_is_still_sent_because_the_city_can_tell(no_province):
     model = says("Azad Jammu and Kashmir")
     assert ai_propose(no_province, "0074", None, [("Fake", model)]) and len(model.seen) == 1
+
+
+def test_only_units_and_provinces_go_to_the_ai():
+    """A sale type or a rate is a tax decision. AI made up tax rules here, so normal code or a person decides."""
+    assert {code for code, rule in load_rulebook().items() if rule.fixer == "ai"} == {"0073", "0074", "0099"}

@@ -153,11 +153,13 @@ def build_dev_cases() -> list[dict]:
              ("0090", 1, "fixedNotifiedValueOrRetailPrice", 0.0)),
         case("date-two-meanings", "person", good("SN001", "2025-04-05", "lahore", "hyderabad", desk(2)),
              ("0005", None, "invoiceDate", "05/04/2025")),
-        # Empty, with two possible answers: the app asks a person, not the AI
+        # Two possible answers and nothing to choose by: the app asks a person, not the AI
         case("unit-empty-for-boxes", "person", good("SN001", "2025-12-09", "karachi", "multan", boxes(60) | {"productDescription": "Paper boxes"}),
              ("0099", 1, "uoM", "")),
         case("tractor-without-rate", "person", good("SN005", "2025-12-12", "lahore", "multan", tractor()),
              ("0013", 1, "saleType", ""), ("0046", 1, "rate", "")),
+        case("tractor-only-says-goods", "person", good("SN005", "2025-12-17", "karachi", "multan", tractor(3)),
+             ("0013", 1, "saleType", "Goods"), ("0046", 1, "rate", "")),
         # The AI is asked, but there is no sure answer
         case("unit-kg-for-laptops", "unsure", good("SN001", "2025-12-08", "lahore", "quetta", laptop(5)),
              ("0099", 1, "uoM", "KG")),
@@ -167,8 +169,6 @@ def build_dev_cases() -> list[dict]:
              ("0074", None, "buyerProvince", "")),
         case("province-two-names", "unsure", good("SN001", "2025-12-11", "karachi", "abbottabad", laptop(1)) | {"buyerAddress": "Warehouse 3"},
              ("0074", None, "buyerProvince", "KPK / Punjab")),
-        case("tractor-only-says-goods", "unsure", good("SN005", "2025-12-17", "karachi", "multan", tractor(3)),
-             ("0013", 1, "saleType", "Goods"), ("0046", 1, "rate", "")),
     ]
 
 

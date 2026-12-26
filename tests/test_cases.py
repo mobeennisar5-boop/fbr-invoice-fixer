@@ -28,7 +28,7 @@ def holder(invoice, item):
 
 def test_mix_of_cases():
     assert len(CASES) == len({c["id"] for c in CASES})
-    assert Counter(c["kind"] for c in DEV) == {"single": 21, "multi": 6, "person": 5, "unsure": 5}
+    assert Counter(c["kind"] for c in DEV) == {"single": 21, "multi": 6, "person": 6, "unsure": 4}
     assert Counter(c["kind"] for c in HIDDEN) == {"single": 10, "unsure": 5, "multi": 3, "person": 2}
     assert {c["invoice"]["scenarioId"] for c in DEV} == {"SN001", "SN002", "SN005", "SN008"}
 
@@ -41,8 +41,7 @@ def test_hidden_mistakes_are_not_copies_of_the_practice_ones():
     assert not mistakes(DEV) & mistakes(HIDDEN)
 
 
-def test_hidden_set_asks_the_ai_fifteen_questions():
-    """An error with one possible sale type or rate is solved by the list, so it does not test the AI."""
+def test_hidden_set_asks_the_ai_fourteen_questions():
     asked = []
     for case in HIDDEN:
         error = case["errors"][0]
@@ -50,7 +49,7 @@ def test_hidden_set_asks_the_ai_fifteen_questions():
             told = []
             ai_propose(case["invoice"], error["code"], error["item"], [], told.append)
             asked += told
-    assert asked == ["off"] * 15
+    assert asked == ["off"] * 14
 
 
 def test_every_fixable_code_is_covered():

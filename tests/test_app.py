@@ -258,6 +258,12 @@ def test_answer_outside_the_list_is_told(app, monkeypatch):
     assert "not in our list" in text(start(app, "Laptops sold by KG"))
 
 
+def test_sale_type_that_nobody_can_know_is_asked_without_naming_the_ai(app, invoice, item):
+    tractor = item | {"hsCode": "8701.9200", "productDescription": "Farm tractor", "saleType": "Goods", "rate": ""}
+    page = text(press(own_file(app, json.dumps(invoice | {"items": [tractor]}).encode()), "check"))
+    assert "no single sure answer" in page and "The AI" not in page
+
+
 def test_empty_unit_is_asked_without_blaming_the_ai(app, monkeypatch, invoice, item):
     class Model:
         def invoke(self, _messages):

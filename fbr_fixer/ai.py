@@ -12,17 +12,13 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from .checker import _blank, match_allowed
-from .fixes import Fix
+from .checker import _blank
+from .fixes import Fix, allowed_answers
 from .rulebook import load_reference, load_rulebook
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_MODEL = "openai/gpt-oss-120b"
 TIMEOUT = 20  # seconds, before we try the backup
-
-# With one allowed answer, the list alone decides these. A unit is different: if someone typed "KG"
-# and the list only has "pieces", the quantity is probably wrong too, so the AI must compare the meaning.
-LIST_CAN_DECIDE = {"0013": "sale type", "0052": "sale type", "0046": "tax rate"}
 
 INSTRUCTIONS = """You help to correct one field of a rejected sales tax invoice from Pakistan.
 Choose the allowed answer that means the same as the typed value, or that the facts clearly support.
@@ -57,12 +53,7 @@ def ai_propose(invoice: dict, code: str, item: int | None, models: list | None =
     field = load_rulebook()[code].field
     holder, path = (invoice, (field,)) if item is None else (invoice["items"][item - 1], ("items", item - 1, field))
 
-    if code in LIST_CAN_DECIDE and len(allowed) == 1:
-        reason = f"This is the only {LIST_CAN_DECIDE[code]} in our sample list for product {holder['hsCode']}. " \
-                 "Check that the product code is right too."
-        return Fix(path, holder.get(field), allowed[0], reason, "code")
-
-    if item is not None and len(allowed) > 1 and _nothing_typed(holder, field):
+    if code == "0099" and len(allowed) > 1 and _blank(holder.get(field)):  # Groq filled such cells with whatever is usual
         report("empty")
         return None
 
@@ -75,24 +66,6 @@ def ai_propose(invoice: dict, code: str, item: int | None, models: list | None =
         report("not sure" if choice.value is None else "off list")
         return None
     return Fix(path, holder.get(field), choice.value, choice.reason.strip(), "ai")
-
-
-def allowed_answers(invoice: dict, code: str, item: int | None) -> list[str]:
-    """Every answer the checker would accept for this error. Empty when we do not know."""
-    ref = load_reference()
-    if code in ("0073", "0074"):
-        return ref["provinces"]
-    if code not in ("0013", "0046", "0052", "0099") or not item:
-        return []
-    line = invoice["items"][item - 1]
-    product = ref["products"].get(line.get("hsCode")) if isinstance(line.get("hsCode"), str) else None
-    if not product:
-        return []
-    if code == "0099":
-        return product["uoms"]
-    if code == "0046":
-        return product["sale_types"].get(match_allowed(line.get("saleType"), list(product["sale_types"])), [])
-    return list(product["sale_types"])
 
 
 def choices_for(ask: dict, invoice: dict) -> list[str]:
@@ -115,14 +88,6 @@ def get_models() -> list[tuple[str, Any]]:
         groq = ChatGroq(model=GROQ_MODEL, api_key=key, temperature=0, timeout=TIMEOUT, max_retries=1)
         models.append(("Groq", groq.with_structured_output(Choice, method="json_schema", strict=True)))
     return models
-
-
-def _nothing_typed(line: dict, field: str) -> bool:
-    """True when the AI could only guess: the cell is empty, and for a sale type there is no tax rate to point to it.
-
-    Groq filled such cells with whatever is usual, so this is decided here and not left to the prompt.
-    """
-    return _blank(line.get(field)) and (field != "saleType" or _blank(line.get("rate")))
 
 
 def _facts(invoice: dict, code: str, item: int | None) -> dict:

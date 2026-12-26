@@ -10,7 +10,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from .checker import OPTIONAL_NUMBERS, REQUIRED_NUMBERS, RETAIL_PRICE, bad_number_field, expected_tax, is_amount, is_tax_id
+from .checker import OPTIONAL_NUMBERS, REQUIRED_NUMBERS, RETAIL_PRICE, bad_number_field, expected_tax, is_amount, is_tax_id, match_allowed
+from .rulebook import load_reference
 
 CLEAR_DATE_FORMATS = ("%Y/%m/%d", "%Y.%m.%d", "%d-%b-%Y", "%d %b %Y", "%d-%B-%Y", "%d %B %Y", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S")
 DAY_OR_MONTH_FIRST = re.compile(r"([0-9]{1,2})[-/.]([0-9]{1,2})[-/.]([0-9]{4})")
@@ -64,6 +65,35 @@ def apply_fix(invoice: dict, fix: Fix) -> dict:
     return fixed
 
 
+def allowed_answers(invoice: dict, code: str, item: int | None) -> list[str]:
+    """Every answer from our lists that the checker would accept for this error. Empty when there is no list."""
+    if code in ("0073", "0074"):
+        return load_reference()["provinces"]
+    if not item:
+        return []
+    line = invoice["items"][item - 1]
+    if code == "0099":
+        return _product(line).get("uoms", [])
+    if code == "0046":
+        return _rates(line)
+    return list(_sale_types(line)) if code in ("0013", "0052") else []
+
+
+def _product(line: dict) -> dict:
+    code = line.get("hsCode")
+    return load_reference()["products"].get(code, {}) if isinstance(code, str) else {}
+
+
+def _sale_types(line: dict) -> dict[str, list[str]]:
+    """The sale types this product can have, each with its tax rates."""
+    return _product(line).get("sale_types", {})
+
+
+def _rates(line: dict) -> list[str]:
+    types = _sale_types(line)
+    return types.get(match_allowed(line.get("saleType"), list(types)), [])
+
+
 def _buyer_number(_invoice, value):
     if not isinstance(value, str):
         return None
@@ -105,6 +135,33 @@ def _extra_tax(_item, value):
     return ("", "Extra tax was 0. FBR wants it blank for this sale type.") if is_amount(value) and value == 0 else None
 
 
+def _sale_type(line, typed):
+    types = _sale_types(line)
+    if len(types) == 1:
+        return next(iter(types)), _only_one("sale type", line)
+    fitting = [name for name, rates in types.items() if match_allowed(line.get("rate"), rates)]
+    if len(fitting) != 1:
+        return None
+    # "Standard goods" with the rate of the reduced type: one of the two is wrong, and only a person knows which.
+    if any(_words(str(typed)) & (_words(other) - _words(fitting[0])) for other in types if other != fitting[0]):
+        return None
+    return fitting[0], f"In our sample list, the rate {line['rate']} goes only with this sale type for product {line['hsCode']}. " \
+                       "Check that the rate is right too."
+
+
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[a-z]+", text.casefold()))
+
+
+def _rate(line, _typed):
+    rates = _rates(line)
+    return (rates[0], _only_one("tax rate", line)) if len(rates) == 1 else None
+
+
+def _only_one(what: str, line: dict) -> str:
+    return f"This is the only {what} in our sample list for product {line['hsCode']}. Check that the product code is right too."
+
+
 def _tax_on(base_field: str, base_name: str):
     def fixer(item, _value):
         tax = float(expected_tax(item, base_field))
@@ -139,6 +196,9 @@ INVOICE_FIXERS = {
     "0053": ("buyerRegistrationType", _buyer_type),
 }
 ITEM_FIXERS = {
+    "0013": ("saleType", _sale_type),
+    "0046": ("rate", _rate),
+    "0052": ("saleType", _sale_type),
     "0091": ("extraTax", _extra_tax),
     "0102": ("salesTaxApplicable", _tax_on(RETAIL_PRICE, "Retail price")),
     "0104": ("salesTaxApplicable", _tax_on("valueSalesExcludingST", "Sales value")),

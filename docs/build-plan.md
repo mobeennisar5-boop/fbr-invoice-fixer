@@ -33,7 +33,7 @@ Files: `fbr_fixer/data/rulebook.json`, `fbr_fixer/data/reference.json`, `fbr_fix
 
 - `load_rulebook() -> dict[str, Rule]`. `Rule` has `code, message, meaning, field, level ("invoice" or "item"), fixer ("code", "ai" or "person"), page, note`.
 - `load_reference() -> dict` with `provinces`, `registered_sellers`, `sale_types`, `unsupported_sale_types`, `products`. Each product has `description`, `uoms`, `sale_types` (sale type to allowed rates) and `source`.
-- [x] Test: exactly the 18 codes, split 7 code, 6 AI, 5 person, each with a page from 36 to 41.
+- [x] Test: exactly the 18 codes, split 10 code, 3 AI, 5 person, each with a page from 36 to 41.
 
 ### Task 2: Practice checker
 Files: `fbr_fixer/checker.py`, `tests/test_checker.py`
@@ -65,7 +65,7 @@ Files: `evals/build_cases.py`, `evals/cases_dev.json`, `tests/test_cases.py`
 ### Task 6: LangGraph flow
 Files: `fbr_fixer/graph.py`, `tests/test_graph.py`
 
-- `build_graph(ai_propose=None, checkpointer=None)`. `ai_propose` works like `propose` in `fixes.py` and is only called for the 6 AI codes.
+- `build_graph(ai_propose=None, checkpointer=None)`. `ai_propose` works like `propose` in `fixes.py` and is only called for the AI codes.
 - `question(result)` gives what the graph is asking now. Reply with `Command(resume={"action": "approve"})`, `"reject"`, or `"answer"` with a `value`.
 - The limit is 3 tries for the same error, so an invoice with many different errors can still be fixed.
 - [x] Test without any AI: approve passes the invoice, reject hands over, the third failed try hands over, and nothing changes before approval.
@@ -75,6 +75,7 @@ Files: `fbr_fixer/ai.py`, `fbr_fixer/__main__.py`, `.env.example`, `tests/test_a
 
 - `ai_propose(invoice, code, item, models=None) -> Fix | None`. `allowed_answers(invoice, code, item)` makes the list. An answer outside the list becomes `None`. Gemini first, Groq if Gemini fails.
 - Changed on 2026-12-26: in our 30 test invoices, 11 of the 15 AI errors have only one allowed answer. So one sale type or rate is suggested by normal code. A unit still goes to the AI, because "KG" does not mean "pieces".
+- Changed again after the practice tests: the AI made up tax rules, so sale types and rates (0013, 0046, 0052) are now decided in `fixes.py` or by a person. The AI has 3 codes: 0073, 0074, 0099. The backup is now `gpt-oss-120b`.
 - `python -m fbr_fixer invoice.json --fix` asks for each fix and saves a new file.
 - A code that is not in the rule book goes to a person and does not crash the app.
 - [x] Test with a fake model: good answer, answer outside the list, not sure, one model down, both down, and no buyer details sent.
@@ -105,8 +106,8 @@ Files: `fbr_fixer/excel.py`, `app.py`, `tests/test_excel.py`, `tests/test_app.py
 Files: `evals/cases_hidden.json`, `evals/run.py`, `evals/score.py`
 
 - Scores: right suggestions, wrong suggestions (target 0), "not sure" when nobody can know, answers outside the list, and normal code alone against code plus AI. Saved to `evals/results/`, and sent to LangSmith when a key is set.
-- The practice set has 5 more invoices where the AI must say it is not sure.
-- The first practice run showed that Groq guesses when a cell is empty. Now a person is asked, not the AI. The README has the numbers.
+- The practice set grew from 30 to 37 invoices, with 4 where the AI must say it is not sure. The README says what each practice run found.
+- After update 9.2: one practice run, then the hidden test, even if a few practice mistakes are left. More changes would only fit these few questions.
 - [x] Test: the scorer gives known scores on a tiny made-up set.
 - [ ] Run both sets with the real models, and put the hidden scores in the README.
 

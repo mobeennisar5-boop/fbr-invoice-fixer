@@ -42,8 +42,8 @@ python -m pytest
 Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free Groq key in it. Without keys the app still works, but it asks you instead of the AI.
 
 - Normal code makes the list of allowed answers. The AI picks one and gives a reason, or says it is not sure. An answer outside the list is thrown away.
-- If the list has only one sale type or tax rate, no AI is used, because there is nothing to choose.
-- If a unit is empty and the product can have more than one, the AI is not asked, because it could only guess. The same is true for a sale type when the tax rate is empty too.
+- The AI is asked only about units and provinces. Sale types and tax rates are tax decisions: normal code suggests one when our list leaves a single answer, and a person chooses otherwise.
+- If a unit is empty and the product can have more than one, the AI is not asked, because it could only guess.
 - If Gemini is down, Groq is the backup. If both are down, the app asks you.
 - Buyer and seller names, tax numbers and full addresses are not sent to the AI. For a province it gets the typed value and the city. For an item it gets the product, description, sale type, rate and unit.
 - Free Gemini uses what you send to improve Google's products. Use fake invoices only.
@@ -56,26 +56,31 @@ python -m evals.run hidden
 ```
 
 - `dev` is a practice set of 37 invoices. It is used to improve the prompt.
-- `hidden` is the final exam: 20 other invoices, with 15 questions for the AI. In 5 of them the only right answer is "I am not sure". The prompt must not be changed after looking at these results. If it is, the report says so.
+- `hidden` is the final exam: 20 other invoices, with 14 questions for the AI. In 5 of them the only right answer is "I am not sure". The prompt and the models must not be changed after looking at these results. If it is, the report says so.
 - Gemini and Groq are scored separately, and every question is asked 3 times.
 - The most important number is wrong suggestions, and the target is 0. "Not sure" only costs the person some typing, but a wrong suggestion can be approved by mistake.
 - The results are saved in `evals/results/`, with every answer the models gave.
 - The script asks slowly because of the free limits. If a limit stops it, run the same command again and it continues.
 - If `LANGSMITH_API_KEY` is in `.env`, the scoring runs also go to LangSmith. Only these fake invoices are sent. The app itself never sends an invoice there.
 
-### What the first practice test found
+### What the practice tests found
 
-12 questions, each asked 3 times (26 December 2026):
+Each test had 12 questions, asked 3 times (26 December 2026):
 
-| | Gemini | Groq (backup) |
-|---|---|---|
-| Right, when there was one right answer | 19 of 21 | 21 of 21 |
-| "Not sure", when nobody could know | 15 of 15 | 9 of 15 |
-| Wrong suggestions | 0 of 36 | 6 of 36 |
+| | Gemini, test 1 | Gemini, test 2 | Groq, test 1 | Groq, test 2 |
+|---|---|---|---|---|
+| Right, when there was one right answer | 19 of 21 | 21 of 21 | 21 of 21 | 21 of 21 |
+| "Not sure", when nobody could know | 15 of 15 | 13 of 15 | 9 of 15 | 11 of 15 |
+| Wrong suggestions | 0 of 36 | 2 of 36 | 6 of 36 | 4 of 36 |
 
-- Groq filled empty cells with what is usual for the product. It also made up a reason: "Tractors are not reduced rate goods". Now normal code stops this, and the AI is not asked about such cells.
-- Gemini sometimes did not answer when a city was typed in place of a province. Now the prompt explains this.
-- Two of the practice questions are new after this change, so later practice scores are not the same test as this one.
+Two questions were replaced by harder ones after test 1, so the two tests are not exactly the same.
+
+- **Empty cells.** Groq filled them with what is usual for the product. Now the app asks a person.
+- **Made-up tax rules.** Groq said "Tractors are not reduced rate goods" and Gemini said "Farm tractors are standard goods under Pakistan sales tax rules". Nothing we sent says that. Now the AI is never asked about sale types.
+- **Cities.** Gemini sometimes did not answer when a city was typed in place of a province. A line in the prompt solved this.
+- **Unclear units.** Groq read "1 lot" as pieces. The backup is now a bigger model (`gpt-oss-120b`). We did not add this example to the prompt, because the hidden test has similar questions.
+
+The hidden test had 15 questions for the AI. When sale types moved to normal code, one of them moved too, before any model had seen the hidden test.
 
 ## What is inside
 
@@ -83,8 +88,8 @@ python -m evals.run hidden
 - `fbr_fixer/screen.py` draws the invoice and writes the words on the screen.
 - `fbr_fixer/excel.py` makes the Excel template, and reads and writes invoices in it. No AI is used for this.
 - `fbr_fixer/checker.py` checks an invoice and replies in FBR's format.
-- `fbr_fixer/fixes.py` suggests sure fixes for 7 error codes. If there is any doubt, it leaves the choice to a person.
-- `fbr_fixer/ai.py` asks the AI to choose from a list, for up to 6 more error codes.
+- `fbr_fixer/fixes.py` suggests sure fixes for 10 error codes. If there is any doubt, it leaves the choice to a person.
+- `fbr_fixer/ai.py` asks the AI to choose from a list, for 3 more error codes.
 - `fbr_fixer/graph.py` runs the steps with LangGraph. It pauses and asks a person before every change.
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
 - `fbr_fixer/data/reference.json` holds small sample lists of products, units and rates.
@@ -102,5 +107,5 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 - The screen is tested with Streamlit 1.69. After an upgrade, the look must be checked again.
 - Does not check further tax, total value, or SRO numbers.
 - Excel files must use our template. PDF files and photos cannot be read.
-- The hidden test is small (15 questions for the AI), so its scores are a check, not proof.
+- The hidden test is small (14 questions for the AI), so its scores are a check, not proof.
 - Product, unit and rate lists are samples, not FBR's full lists.

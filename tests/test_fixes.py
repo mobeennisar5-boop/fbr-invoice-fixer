@@ -111,3 +111,44 @@ def test_old_fix_is_refused_when_the_invoice_has_changed(invoice):
     fix = Fix(("invoiceDate",), "21-Apr-2025", "2025-04-21", "why", "code")
     with pytest.raises(ValueError):
         apply_fix(invoice | {"invoiceDate": "22-Apr-2025"}, fix)
+
+
+# ---- Sale type and rate
+
+STANDARD, REDUCED = "Goods at Standard Rate (default)", "Goods at Reduced Rate"
+
+
+def tractor(invoice, **changes):
+    """In our list a tractor can be standard rate (18%) or reduced rate (10%)."""
+    return invoice | {"items": [invoice["items"][0] | {"hsCode": "8701.9200", "productDescription": "Farm tractor"} | changes]}
+
+
+def test_the_only_sale_type_or_rate_in_the_list_is_suggested(invoice):
+    item = invoice["items"][0]
+    first = propose(invoice | {"items": [item | {"saleType": REDUCED}]}, "0052", 1)
+    second = propose(invoice | {"items": [item, item | {"rate": "17%"}]}, "0046", 2)
+    assert (first.path, first.new, first.by) == (("items", 0, "saleType"), STANDARD, "code")
+    assert (second.path, second.new, second.by) == (("items", 1, "rate"), "18%", "code")
+
+
+@pytest.mark.parametrize("rate, answer", [("10%", REDUCED), ("18%", STANDARD)])
+@pytest.mark.parametrize("typed", ["", None, "Goods", "tractors"])
+def test_the_rate_decides_between_two_sale_types(invoice, typed, rate, answer):
+    fix = propose(tractor(invoice, saleType=typed, rate=rate), "0013", 1)
+    assert (fix.new, fix.by) == (answer, "code") and rate in fix.reason
+
+
+@pytest.mark.parametrize("rate", ["", None, "17%", 10, ["10%"]])
+def test_without_a_known_rate_a_person_chooses_the_sale_type(invoice, rate):
+    assert propose(tractor(invoice, saleType="Goods", rate=rate), "0013", 1) is None
+
+
+@pytest.mark.parametrize("typed, rate", [("Standard goods", "10%"), ("REDUCED rate", "18%")])
+def test_a_rate_that_does_not_match_the_typed_words_goes_to_a_person(invoice, typed, rate):
+    assert propose(tractor(invoice, saleType=typed, rate=rate), "0013", 1) is None
+
+
+@pytest.mark.parametrize("hs_code", ["9999.9999", None, ["0101.2100"]])
+def test_unknown_product_gives_no_sale_type_or_rate(invoice, hs_code):
+    broken = tractor(invoice, hsCode=hs_code, saleType="?")
+    assert propose(broken, "0013", 1) is propose(broken, "0052", 1) is propose(broken, "0046", 1) is None

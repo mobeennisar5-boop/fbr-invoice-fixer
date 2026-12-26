@@ -2824,6 +2824,60 @@
   "expected_invoice": null
  },
  {
+  "id": "tractor-only-says-goods",
+  "kind": "person",
+  "needs_person": true,
+  "invoice": {
+   "invoiceType": "Sale Invoice",
+   "invoiceDate": "2025-12-17",
+   "sellerNTNCNIC": "9000002",
+   "sellerBusinessName": "Sample Supplies",
+   "sellerProvince": "Sindh",
+   "sellerAddress": "Plot 7, SITE Area, Karachi",
+   "buyerNTNCNIC": "1234567890123",
+   "buyerBusinessName": "Test Mart",
+   "buyerProvince": "Punjab",
+   "buyerAddress": "Bosan Road, Multan",
+   "buyerRegistrationType": "Registered",
+   "invoiceRefNo": "",
+   "scenarioId": "SN005",
+   "items": [
+    {
+     "hsCode": "8701.9200",
+     "productDescription": "Farm tractor",
+     "rate": "",
+     "uoM": "Numbers, pieces, units",
+     "quantity": 3,
+     "totalValues": 6270000.0,
+     "valueSalesExcludingST": 5700000.0,
+     "fixedNotifiedValueOrRetailPrice": 0.0,
+     "salesTaxApplicable": 570000.0,
+     "salesTaxWithheldAtSource": 0.0,
+     "extraTax": "",
+     "furtherTax": 0.0,
+     "sroScheduleNo": "",
+     "fedPayable": 0.0,
+     "discount": 0.0,
+     "saleType": "Goods",
+     "sroItemSerialNo": ""
+    }
+   ]
+  },
+  "errors": [
+   {
+    "code": "0013",
+    "item": 1,
+    "field": "saleType"
+   },
+   {
+    "code": "0046",
+    "item": 1,
+    "field": "rate"
+   }
+  ],
+  "expected_invoice": null
+ },
+ {
   "id": "unit-kg-for-laptops",
   "kind": "unsure",
   "needs_person": true,
@@ -3015,60 +3069,6 @@
     "code": "0074",
     "item": null,
     "field": "buyerProvince"
-   }
-  ],
-  "expected_invoice": null
- },
- {
-  "id": "tractor-only-says-goods",
-  "kind": "unsure",
-  "needs_person": true,
-  "invoice": {
-   "invoiceType": "Sale Invoice",
-   "invoiceDate": "2025-12-17",
-   "sellerNTNCNIC": "9000002",
-   "sellerBusinessName": "Sample Supplies",
-   "sellerProvince": "Sindh",
-   "sellerAddress": "Plot 7, SITE Area, Karachi",
-   "buyerNTNCNIC": "1234567890123",
-   "buyerBusinessName": "Test Mart",
-   "buyerProvince": "Punjab",
-   "buyerAddress": "Bosan Road, Multan",
-   "buyerRegistrationType": "Registered",
-   "invoiceRefNo": "",
-   "scenarioId": "SN005",
-   "items": [
-    {
-     "hsCode": "8701.9200",
-     "productDescription": "Farm tractor",
-     "rate": "",
-     "uoM": "Numbers, pieces, units",
-     "quantity": 3,
-     "totalValues": 6270000.0,
-     "valueSalesExcludingST": 5700000.0,
-     "fixedNotifiedValueOrRetailPrice": 0.0,
-     "salesTaxApplicable": 570000.0,
-     "salesTaxWithheldAtSource": 0.0,
-     "extraTax": "",
-     "furtherTax": 0.0,
-     "sroScheduleNo": "",
-     "fedPayable": 0.0,
-     "discount": 0.0,
-     "saleType": "Goods",
-     "sroItemSerialNo": ""
-    }
-   ]
-  },
-  "errors": [
-   {
-    "code": "0013",
-    "item": 1,
-    "field": "saleType"
-   },
-   {
-    "code": "0046",
-    "item": 1,
-    "field": "rate"
    }
   ],
   "expected_invoice": null

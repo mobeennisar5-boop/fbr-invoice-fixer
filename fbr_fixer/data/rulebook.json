@@ -53,7 +53,7 @@
       "meaning": "The sale type is empty or is not one FBR knows.",
       "field": "saleType",
       "level": "item",
-      "fixer": "ai",
+      "fixer": "code",
       "page": 36,
       "note": ""
     },
@@ -75,7 +75,7 @@
       "meaning": "The tax rate is empty or does not fit this product and sale type.",
       "field": "rate",
       "level": "item",
-      "fixer": "ai",
+      "fixer": "code",
       "page": 38,
       "note": "Code 0020 on page 36 also covers an empty rate. We use 0046, as in FBR's sample reply on page 14."
     },
@@ -86,7 +86,7 @@
       "meaning": "The product code does not match the sale type.",
       "field": "saleType",
       "level": "item",
-      "fixer": "ai",
+      "fixer": "code",
       "page": 38,
       "note": "FBR's sample on page 13 reports this for the whole invoice. We report it on the item, so the bad line is clear."
     },

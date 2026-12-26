@@ -12,7 +12,7 @@ def test_has_exactly_the_approved_codes():
 
 
 def test_who_fixes_what():
-    assert Counter(r.fixer for r in load_rulebook().values()) == {"code": 7, "ai": 6, "person": 5}
+    assert Counter(r.fixer for r in load_rulebook().values()) == {"code": 10, "ai": 3, "person": 5}
 
 
 def test_every_rule_points_to_the_fbr_document():

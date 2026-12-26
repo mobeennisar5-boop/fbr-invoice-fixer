@@ -43,7 +43,7 @@ class Recorder:
         self.used: set[str] = set()
 
     def invoke(self, messages: list) -> Choice | None:
-        key = hashlib.sha256(json.dumps([self.name, self.run, messages], ensure_ascii=False).encode()).hexdigest()[:16]
+        key = hashlib.sha256(json.dumps([self.name, model_ids().get(self.name), self.run, messages], ensure_ascii=False).encode()).hexdigest()[:16]
         if key not in self.saved:
             answer = self._ask(messages)
             self.saved[key] = {"model": self.name, "run": self.run, "case": self.case, "question": json.loads(messages[1][1]),
@@ -91,9 +91,14 @@ def _problem(error: Exception) -> str:
     return "refused" if code in (400, 404, 422) else "busy"
 
 
-def prompt_id() -> str:
-    """Changes when the instructions change, so old and new results are never mixed."""
-    return hashlib.sha256((ai.INSTRUCTIONS + json.dumps(Choice.model_json_schema(), sort_keys=True)).encode()).hexdigest()[:8]
+def model_ids() -> dict[str, str]:
+    return {"Gemini": ai.GEMINI_MODEL, "Groq": ai.GROQ_MODEL}
+
+
+def version_id() -> str:
+    """Changes when the prompt or a model changes, so old and new results are never mixed."""
+    parts = [ai.INSTRUCTIONS, Choice.model_json_schema(), model_ids()]
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:8]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -107,14 +112,14 @@ def main(argv: list[str] | None = None) -> int:
     if not models:
         print("No AI key found. Put your Gemini and Groq keys in the .env file first.")
         return 2
-    prompt = prompt_id()
-    if args.set == "hidden" and _load("dev").get("finished") != prompt:
-        print("Run the practice set first, with this prompt: python -m evals.run dev")
+    version = version_id()
+    if args.set == "hidden" and _load("dev").get("finished") != version:
+        print("Run the practice set first, with this prompt and these models: python -m evals.run dev")
         return 2
 
     data = _load(args.set)
-    if prompt not in data["prompts"]:
-        data["prompts"].append(prompt)
+    if version not in data["prompts"]:
+        data["prompts"].append(version)
     cases = load_cases(args.set)
     recorders = [Recorder(name, model, data["answers"], lambda: _save(args.set, data), PAUSES.get(name, 0)) for name, model in models]
     use_langsmith = bool(os.environ.get("LANGSMITH_API_KEY"))
@@ -141,17 +146,17 @@ def main(argv: list[str] | None = None) -> int:
     scores = {name: summary(r) for name, r in runs.items()}
     alone = sum(s.outcome != "right" for case in cases for s in perfect_person(case, []))
     used = set().union(*(r.used for r in recorders))
-    data |= {"finished": prompt, "date": date.today().isoformat(), "models": {"Gemini": ai.GEMINI_MODEL, "Groq": ai.GROQ_MODEL},
+    data |= {"finished": version, "date": date.today().isoformat(), "models": model_ids(),
              "repeats": args.repeats, "scores": scores, "answers": {k: v for k, v in data["answers"].items() if k in used}}
     _save(args.set, data)
-    page = report(args.set, scores, alone, data["prompts"], data["date"], args.repeats)
+    page = report(args.set, scores, alone, data["prompts"], data["date"], args.repeats, data["models"])
     (RESULTS / f"{args.set}.md").write_text(page, encoding="utf-8")
     print("\n" + page)
     print(f"Saved in evals/results/{args.set}.md and {args.set}.json")
 
     if use_langsmith:
         try:
-            send_to_langsmith(args.set, runs, data["answers"], prompt)
+            send_to_langsmith(args.set, runs, data["answers"], version)
             print(f"Also sent to LangSmith. Look at the project {PROJECT} and at Datasets & Experiments.")
         except Exception as error:  # the scores are already saved, so this must not look like a failed run
             print(f"LangSmith did not take the results ({type(error).__name__}). They are still saved on this computer.")
@@ -163,7 +168,7 @@ def tracing(on: bool):
     return tracing_context(enabled=on, project_name=PROJECT)
 
 
-def send_to_langsmith(set_name: str, runs: dict[str, list[list[Step]]], answers: dict, prompt: str) -> None:
+def send_to_langsmith(set_name: str, runs: dict[str, list[list[Step]]], answers: dict, version: str) -> None:
     """Make one dataset for the set and one experiment for each model. The saved answers are used, so no model is asked again."""
     from langchain_core.tracers.langchain import wait_for_all_tracers
     from langsmith import Client
@@ -172,8 +177,8 @@ def send_to_langsmith(set_name: str, runs: dict[str, list[list[Step]]], answers:
     right = {step.case: step.answer for run in next(iter(runs.values())) for step in run if step.asked_ai}
     questions = {a["case"]: a["question"] for a in answers.values()}
     examples = [{"inputs": {"invoice": case, **question}, "outputs": {"answer": right[case]}} for case, question in sorted(questions.items())]
-    version = hashlib.sha256(json.dumps(examples, sort_keys=True).encode()).hexdigest()[:6]
-    name = f"fbr-invoice-fixer-{set_name}-{version}"  # a new name when the questions change, so old experiments stay true
+    questions_id = hashlib.sha256(json.dumps(examples, sort_keys=True).encode()).hexdigest()[:6]
+    name = f"fbr-invoice-fixer-{set_name}-{questions_id}"  # a new name when the questions change, so old experiments stay true
 
     client = Client()
     if not client.has_dataset(dataset_name=name):
@@ -189,8 +194,8 @@ def send_to_langsmith(set_name: str, runs: dict[str, list[list[Step]]], answers:
             seen[case] = seen.get(case, 0) + 1
             return said[case, seen[case]] or {"value": None, "reason": "The answer could not be read."}
 
-        client.evaluate(target, data=name, evaluators=[correct, wrong_suggestion], experiment_prefix=f"{model}-{prompt}",
-                        num_repetitions=len(model_runs), max_concurrency=0, metadata={"prompt": prompt, "set": set_name, "model": model})
+        client.evaluate(target, data=name, evaluators=[correct, wrong_suggestion], experiment_prefix=f"{model}-{version}",
+                        num_repetitions=len(model_runs), max_concurrency=0, metadata={"version": version, "set": set_name, "model": model_ids().get(model, model)})
 
 
 def correct(outputs: dict, reference_outputs: dict) -> bool:

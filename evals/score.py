@@ -90,7 +90,7 @@ def summary(runs: list[list[Step]]) -> dict:
     }
 
 
-def report(set_name: str, scores: dict[str, dict], code_alone: int, prompts: list[str], day: str, repeats: int) -> str:
+def report(set_name: str, scores: dict[str, dict], code_alone: int, prompts: list[str], day: str, repeats: int, models: dict[str, str] | None = None) -> str:
     """The results as a page. Counts, not percentages, because the set is small."""
     names = list(scores)
     title = "Hidden test" if set_name == "hidden" else "Practice test"
@@ -105,6 +105,7 @@ def report(set_name: str, scores: dict[str, dict], code_alone: int, prompts: lis
         ("Questions with the same answer every time", lambda s: f"{s['same_every_time']} of {s['with_answer'] + s['no_answer']}"),
     ]
     out = [f"# {title}", "", f"Run on {day}. Every question was asked {times}. All invoices are fake, and the FBR checker is simulated.", "",
+           *([", ".join(f"{name} is {model}" for name, model in models.items()) + ".", ""] if models else []),
            "| | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
     out += [f"| {label} | " + " | ".join(show(scores[n]) for n in names) + " |" for label, show in rows]
     out += ["", "How many errors the person has to solve without a right suggestion:", "",
@@ -126,7 +127,7 @@ def report(set_name: str, scores: dict[str, dict], code_alone: int, prompts: lis
                 "- It is small, so one mistake changes a lot. Read it as a check, not as proof.",
                 "- The same helper wrote the prompt and the invoices, so real invoices can be harder."]
         if len(prompts) > 1:
-            out += [f"- The prompt was changed after this set was used. It has now been run with {len(prompts)} versions, so it is less hidden than before."]
+            out += [f"- The prompt or a model was changed after this set was used. It has now been run with {len(prompts)} versions, so it is less hidden than before."]
     return "\n".join(out) + "\n"
 
 
