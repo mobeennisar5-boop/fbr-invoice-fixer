@@ -230,3 +230,29 @@ def test_template_and_sample_can_be_downloaded(app):
     assert len(app.get("download_button")) == 0
     app.radio(key="source").set_value("Use my own file").run()
     assert [d.key for d in app.get("download_button")] == ["template", "sample"]
+
+
+def test_uploaded_invoices_are_never_traced(app, monkeypatch, invoice):
+    from langsmith.utils import tracing_is_enabled
+
+    monkeypatch.setenv("LANGSMITH_TRACING", "true")  # LangSmith's own guide tells people to set this
+    traced = []
+
+    class Model:
+        def invoke(self, _messages):
+            traced.append(tracing_is_enabled())
+            return ai.Choice(value="Sindh", reason="r")
+
+    monkeypatch.setattr(ai, "get_models", lambda: [("Fake", Model())])
+    at = press(own_file(app, json.dumps(invoice | {"sellerProvince": "Karachi", "invoiceDate": "21-Apr-2025"}).encode()), "check")
+    press(press(at, "approve"), "approve")
+    assert at.session_state.phase == "done" and traced == [False]
+
+
+def test_answer_outside_the_list_is_told(app, monkeypatch):
+    class Model:
+        def invoke(self, _messages):
+            return ai.Choice(value="box", reason="r")
+
+    monkeypatch.setattr(ai, "get_models", lambda: [("Fake", Model())])
+    assert "not in our list" in text(start(app, "Laptops sold by KG"))

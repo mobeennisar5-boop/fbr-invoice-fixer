@@ -9,6 +9,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from langgraph.types import Command
+from langsmith import tracing_context
 
 from .ai import ai_propose, choices_for
 from .checker import UnsupportedInvoice, validate
@@ -34,7 +35,10 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError:  # broken JSON or broken text
         print(f"This file is not proper JSON: {path}")
         return 2
-    return _fix(invoice, path) if args.fix else _check(invoice)
+    if not args.fix:
+        return _check(invoice)
+    with tracing_context(enabled=False):  # an invoice never goes to LangSmith
+        return _fix(invoice, path)
 
 
 def _check(invoice) -> int:

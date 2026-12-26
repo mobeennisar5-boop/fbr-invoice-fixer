@@ -2,7 +2,7 @@
 
 An AI agent that finds and fixes errors in tax invoices rejected by FBR (Pakistan). A person approves every fix.
 
-**Status:** the practice checker, the LangGraph flow with approval, the fixes by normal code and AI, and the screen are ready. The scores and the online version come next. See [docs/build-plan.md](docs/build-plan.md).
+**Status:** the practice checker, the LangGraph flow with approval, the fixes by normal code and AI, the screen and the scoring are ready. The online version comes next. See [docs/build-plan.md](docs/build-plan.md).
 
 > This project uses a **simulated** FBR checker. It never connects to the real FBR system, and all invoices are fake. Do not use it for real tax work.
 
@@ -47,6 +47,21 @@ Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free 
 - Buyer and seller names, tax numbers and full addresses are not sent to the AI. For a province it gets the typed value and the city. For an item it gets the product, description, sale type, rate and unit.
 - Free Gemini uses what you send to improve Google's products. Use fake invoices only.
 
+## Score the AI
+
+```
+python -m evals.run dev
+python -m evals.run hidden
+```
+
+- `dev` is a practice set of 35 invoices. It is used to improve the prompt.
+- `hidden` is the final exam: 20 other invoices, with 15 questions for the AI. In 5 of them the only right answer is "I am not sure". The prompt must not be changed after looking at these results. If it is, the report says so.
+- Gemini and Groq are scored separately, and every question is asked 3 times.
+- The most important number is wrong suggestions, and the target is 0. "Not sure" only costs the person some typing, but a wrong suggestion can be approved by mistake.
+- The results are saved in `evals/results/`, with every answer the models gave.
+- The script asks slowly because of the free limits. If a limit stops it, run the same command again and it continues.
+- If `LANGSMITH_API_KEY` is in `.env`, the scoring runs also go to LangSmith. Only these fake invoices are sent. The app itself never sends an invoice there.
+
 ## What is inside
 
 - `app.py` is the Streamlit screen. `style.css` and `.streamlit/config.toml` hold its look.
@@ -59,7 +74,7 @@ Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free 
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
 - `fbr_fixer/data/reference.json` holds small sample lists of products, units and rates.
 - `examples/` has one good invoice and eight broken ones. The file name shows the first error.
-- `evals/` has 30 fake broken invoices with known answers, used to score the agent.
+- `evals/` has 55 fake broken invoices with known answers, and the code that scores the AI with them.
 
 ## Where the rules come from
 
@@ -72,4 +87,5 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 - The screen is tested with Streamlit 1.69. After an upgrade, the look must be checked again.
 - Does not check further tax, total value, or SRO numbers.
 - Excel files must use our template. PDF files and photos cannot be read.
+- The hidden test is small (15 questions for the AI), so its scores are a check, not proof.
 - Product, unit and rate lists are samples, not FBR's full lists.

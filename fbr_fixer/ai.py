@@ -46,7 +46,7 @@ def ai_propose(invoice: dict, code: str, item: int | None, models: list | None =
                report: Callable[[str], None] = lambda _: None) -> Fix | None:
     """Suggest a fix for one AI error code. Works like fixes.propose().
 
-    When the AI gives no suggestion, report is told why: "off" (no key), "down" or "not sure".
+    When the AI gives no suggestion, report is told why: "off" (no key), "down", "not sure" or "off list".
     """
     allowed = allowed_answers(invoice, code, item)
     if not allowed:
@@ -65,7 +65,7 @@ def ai_propose(invoice: dict, code: str, item: int | None, models: list | None =
         report("down" if models else "off")
         return None
     if choice.value not in allowed:
-        report("not sure")
+        report("not sure" if choice.value is None else "off list")
         return None
     return Fix(path, holder.get(field), choice.value, choice.reason.strip(), "ai")
 

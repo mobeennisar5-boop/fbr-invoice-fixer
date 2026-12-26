@@ -69,7 +69,7 @@ def test_both_models_down_gives_no_suggestion_and_says_so(no_province, caplog):
 
 @pytest.mark.parametrize("models, why", [
     ([], "off"), ([("Main", FakeAI(TimeoutError()))], "down"), ([("Main", says(None))], "not sure"),
-    ([("Main", says("Mars"))], "not sure"), ([("Main", says("Punjab"))], None),
+    ([("Main", says("Mars"))], "off list"), ([("Main", says("Punjab"))], None),
 ])
 def test_reports_why_there_is_no_suggestion(no_province, models, why):
     told = []
@@ -136,7 +136,7 @@ def test_every_known_answer_is_in_the_allowed_list():
     for case in CASES:
         for error in case["errors"]:
             code, item, field = error["code"], error["item"], error["field"]
-            if code not in ("0013", "0046", "0052", "0073", "0074", "0099"):
+            if case["needs_person"] or code not in ("0013", "0046", "0052", "0073", "0074", "0099"):
                 continue
             right = case["expected_invoice"]
             holder = right if item is None else right["items"][item - 1]

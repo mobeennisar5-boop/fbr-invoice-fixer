@@ -102,10 +102,12 @@ Files: `fbr_fixer/excel.py`, `app.py`, `tests/test_excel.py`, `tests/test_app.py
 ## Week 3: scores and going live
 
 ### Task 9: Hidden 20 invoices and scoring
-Files: `evals/cases_hidden.json`, `evals/run.py`
+Files: `evals/cases_hidden.json`, `evals/run.py`, `evals/score.py`
 
-- Scores: correct fixes, made-up values (target 0), asked a person when needed, and normal code alone against code plus AI. Save to `evals/results/` and send to LangSmith when a key is set.
-- [ ] Test: the scorer gives known scores on a tiny made-up set.
+- Scores: right suggestions, wrong suggestions (target 0), "not sure" when nobody can know, answers outside the list, and normal code alone against code plus AI. Saved to `evals/results/`, and sent to LangSmith when a key is set.
+- The practice set has 5 more invoices where the AI must say it is not sure.
+- [x] Test: the scorer gives known scores on a tiny made-up set.
+- [ ] Run both sets with the real models, and put the hidden scores in the README.
 
 ### Task 10: Go live
 - [ ] Needs from Been: a GitHub repository and a Streamlit account.

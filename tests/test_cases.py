@@ -1,17 +1,16 @@
 import copy
-import json
 from collections import Counter
-from pathlib import Path
 
 import pytest
 
-from evals.build_cases import build_dev_cases
+from evals.build_cases import SETS, load_cases
+from fbr_fixer.ai import ai_propose
 from fbr_fixer.checker import validate
 from fbr_fixer.fixes import apply_fix, propose
 from fbr_fixer.rulebook import load_rulebook
 
-FILE = Path(__file__).parent.parent / "evals" / "cases_dev.json"
-CASES = json.loads(FILE.read_text(encoding="utf-8"))
+DEV, HIDDEN = load_cases("dev"), load_cases("hidden")
+CASES = DEV + HIDDEN
 RULES = load_rulebook()
 all_cases = pytest.mark.parametrize("case", CASES, ids=lambda c: c["id"])
 
@@ -28,18 +27,40 @@ def holder(invoice, item):
 
 
 def test_mix_of_cases():
-    assert len(CASES) == len({c["id"] for c in CASES}) == 30
-    assert Counter(c["kind"] for c in CASES) == {"single": 21, "multi": 6, "person": 3}
-    assert {c["invoice"]["scenarioId"] for c in CASES} == {"SN001", "SN002", "SN005", "SN008"}
+    assert len(CASES) == len({c["id"] for c in CASES})
+    assert Counter(c["kind"] for c in DEV) == {"single": 21, "multi": 6, "person": 3, "unsure": 5}
+    assert Counter(c["kind"] for c in HIDDEN) == {"single": 10, "unsure": 5, "multi": 3, "person": 2}
+    assert {c["invoice"]["scenarioId"] for c in DEV} == {"SN001", "SN002", "SN005", "SN008"}
+
+
+def test_hidden_mistakes_are_not_copies_of_the_practice_ones():
+    def mistakes(cases):
+        return {(e["code"], str(holder(c["invoice"], e["item"])[e["field"]]).casefold(), c["invoice"]["buyerAddress"])
+                for c in cases for e in c["errors"]}
+
+    assert not mistakes(DEV) & mistakes(HIDDEN)
+
+
+def test_hidden_set_asks_the_ai_fifteen_questions():
+    """An error with one possible sale type or rate is solved by the list, so it does not test the AI."""
+    asked = []
+    for case in HIDDEN:
+        error = case["errors"][0]
+        if RULES[error["code"]].fixer == "ai":
+            told = []
+            ai_propose(case["invoice"], error["code"], error["item"], [], told.append)
+            asked += told
+    assert asked == ["off"] * 15
 
 
 def test_every_fixable_code_is_covered():
     fixable = {code for code, rule in RULES.items() if rule.fixer != "person"}
-    assert {c["errors"][0]["code"] for c in CASES if c["kind"] == "single"} == fixable
+    assert {c["errors"][0]["code"] for c in DEV if c["kind"] == "single"} == fixable
 
 
-def test_file_is_up_to_date():
-    assert build_dev_cases() == CASES
+@pytest.mark.parametrize("name", SETS)
+def test_files_are_up_to_date(name):
+    assert SETS[name]() == load_cases(name)
 
 
 @all_cases

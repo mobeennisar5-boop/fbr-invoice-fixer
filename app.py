@@ -13,6 +13,7 @@ from pathlib import Path
 import streamlit as st
 from dotenv import load_dotenv
 from langgraph.types import Command
+from langsmith import tracing_context
 
 from fbr_fixer import screen
 from fbr_fixer.ai import ai_propose, choices_for
@@ -73,7 +74,7 @@ def run(send, new: bool = False) -> None:
             S.ai_note = {}
             S.graph = build_graph(partial(ai_propose, report=partial(S.ai_note.__setitem__, "why")))
         S.ai_note.clear()
-        S.result = S.graph.invoke(send, CONFIG)
+        S.result = invoke(send)
     except Exception:  # a strange uploaded file must not leave the visitor on a broken page
         logging.getLogger(__name__).exception("The flow failed")
         S.phase, S.error = "start", "Something went wrong with this invoice. Nothing was changed. Please try another one."
@@ -84,6 +85,12 @@ def run(send, new: bool = False) -> None:
     S.step += 1
     S.open, S.pending = False, None
     st.rerun()
+
+
+def invoke(send) -> dict:
+    """Run the graph. A visitor's invoice never goes to LangSmith, even when tracing is on for this computer."""
+    with tracing_context(enabled=False):
+        return S.graph.invoke(send, CONFIG)
 
 
 def check() -> None:
@@ -136,7 +143,7 @@ def save(reply: dict, change: Change) -> None:
 
 
 def reject() -> None:
-    S.result = S.graph.invoke(Command(resume={"action": "reject"}), CONFIG)
+    S.result = invoke(Command(resume={"action": "reject"}))
     S.phase, S.error = "stopped", ""
     S.step += 1
 
