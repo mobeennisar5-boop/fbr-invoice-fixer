@@ -43,6 +43,7 @@ Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free 
 
 - Normal code makes the list of allowed answers. The AI picks one and gives a reason, or says it is not sure. An answer outside the list is thrown away.
 - If the list has only one sale type or tax rate, no AI is used, because there is nothing to choose.
+- If a unit is empty and the product can have more than one, the AI is not asked, because it could only guess. The same is true for a sale type when the tax rate is empty too.
 - If Gemini is down, Groq is the backup. If both are down, the app asks you.
 - Buyer and seller names, tax numbers and full addresses are not sent to the AI. For a province it gets the typed value and the city. For an item it gets the product, description, sale type, rate and unit.
 - Free Gemini uses what you send to improve Google's products. Use fake invoices only.
@@ -54,13 +55,27 @@ python -m evals.run dev
 python -m evals.run hidden
 ```
 
-- `dev` is a practice set of 35 invoices. It is used to improve the prompt.
+- `dev` is a practice set of 37 invoices. It is used to improve the prompt.
 - `hidden` is the final exam: 20 other invoices, with 15 questions for the AI. In 5 of them the only right answer is "I am not sure". The prompt must not be changed after looking at these results. If it is, the report says so.
 - Gemini and Groq are scored separately, and every question is asked 3 times.
 - The most important number is wrong suggestions, and the target is 0. "Not sure" only costs the person some typing, but a wrong suggestion can be approved by mistake.
 - The results are saved in `evals/results/`, with every answer the models gave.
 - The script asks slowly because of the free limits. If a limit stops it, run the same command again and it continues.
 - If `LANGSMITH_API_KEY` is in `.env`, the scoring runs also go to LangSmith. Only these fake invoices are sent. The app itself never sends an invoice there.
+
+### What the first practice test found
+
+12 questions, each asked 3 times (26 December 2026):
+
+| | Gemini | Groq (backup) |
+|---|---|---|
+| Right, when there was one right answer | 19 of 21 | 21 of 21 |
+| "Not sure", when nobody could know | 15 of 15 | 9 of 15 |
+| Wrong suggestions | 0 of 36 | 6 of 36 |
+
+- Groq filled empty cells with what is usual for the product. It also made up a reason: "Tractors are not reduced rate goods". Now normal code stops this, and the AI is not asked about such cells.
+- Gemini sometimes did not answer when a city was typed in place of a province. Now the prompt explains this.
+- Two of the practice questions are new after this change, so later practice scores are not the same test as this one.
 
 ## What is inside
 
@@ -74,7 +89,7 @@ python -m evals.run hidden
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
 - `fbr_fixer/data/reference.json` holds small sample lists of products, units and rates.
 - `examples/` has one good invoice and eight broken ones. The file name shows the first error.
-- `evals/` has 55 fake broken invoices with known answers, and the code that scores the AI with them.
+- `evals/` has 57 fake broken invoices with known answers, and the code that scores the AI with them.
 
 ## Where the rules come from
 

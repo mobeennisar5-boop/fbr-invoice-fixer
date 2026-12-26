@@ -28,7 +28,7 @@ def holder(invoice, item):
 
 def test_mix_of_cases():
     assert len(CASES) == len({c["id"] for c in CASES})
-    assert Counter(c["kind"] for c in DEV) == {"single": 21, "multi": 6, "person": 3, "unsure": 5}
+    assert Counter(c["kind"] for c in DEV) == {"single": 21, "multi": 6, "person": 5, "unsure": 5}
     assert Counter(c["kind"] for c in HIDDEN) == {"single": 10, "unsure": 5, "multi": 3, "person": 2}
     assert {c["invoice"]["scenarioId"] for c in DEV} == {"SN001", "SN002", "SN005", "SN008"}
 

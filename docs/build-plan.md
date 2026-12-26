@@ -106,6 +106,7 @@ Files: `evals/cases_hidden.json`, `evals/run.py`, `evals/score.py`
 
 - Scores: right suggestions, wrong suggestions (target 0), "not sure" when nobody can know, answers outside the list, and normal code alone against code plus AI. Saved to `evals/results/`, and sent to LangSmith when a key is set.
 - The practice set has 5 more invoices where the AI must say it is not sure.
+- The first practice run showed that Groq guesses when a cell is empty. Now a person is asked, not the AI. The README has the numbers.
 - [x] Test: the scorer gives known scores on a tiny made-up set.
 - [ ] Run both sets with the real models, and put the hidden scores in the README.
 

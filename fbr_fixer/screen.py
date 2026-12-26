@@ -93,6 +93,7 @@ def no_suggestion(ask: dict, ai_note: str) -> str:
         return "Only a person can know this. The app never makes up a value."
     if fixer == "ai":
         return {"off": "The AI is switched off here, because there is no key.",
+                "empty": "This was left empty and more than one answer is possible, so only you can know.",
                 "down": "The AI could not answer just now.",
                 "off list": "The AI gave an answer that is not in our list, so the app did not use it."}.get(ai_note, "The AI was not sure, so it did not guess.")
     return "There is no single sure answer, so the app did not guess."

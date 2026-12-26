@@ -159,3 +159,31 @@ def test_models_follow_the_keys(monkeypatch, real_get_models):
 
 def test_tests_can_never_call_a_real_model():
     assert ai.get_models() == []
+
+
+BOXES = {"hsCode": "4819.1000", "productDescription": "Paper boxes"}
+
+
+@pytest.mark.parametrize("blank", ["", "  ", None])
+def test_empty_unit_with_two_possible_units_is_not_sent_to_the_ai(invoice, item, blank):
+    model, told = says("Numbers, pieces, units"), []
+    assert ai_propose(invoice | {"items": [item | BOXES | {"uoM": blank}]}, "0099", 1, [("Fake", model)], told.append) is None
+    assert model.seen == [] and told == ["empty"]
+
+
+def test_empty_sale_type_is_sent_only_when_there_is_a_rate(invoice, tractor):
+    model, told = says(REDUCED), []
+    assert ai_propose(invoice | {"items": [tractor | {"rate": ""}]}, "0013", 1, [("Fake", model)], told.append) is None
+    assert model.seen == [] and told == ["empty"]
+    assert ai_propose(invoice | {"items": [tractor]}, "0013", 1, [("Fake", model)]).new == REDUCED
+
+
+def test_unclear_unit_is_still_sent_to_the_ai(invoice, item):
+    model = says(None)
+    ai_propose(invoice | {"items": [item | BOXES | {"uoM": "1 lot"}]}, "0099", 1, [("Fake", model)])
+    assert len(model.seen) == 1
+
+
+def test_empty_province_is_still_sent_because_the_city_can_tell(no_province):
+    model = says("Azad Jammu and Kashmir")
+    assert ai_propose(no_province, "0074", None, [("Fake", model)]) and len(model.seen) == 1

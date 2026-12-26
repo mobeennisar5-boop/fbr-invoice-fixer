@@ -256,3 +256,14 @@ def test_answer_outside_the_list_is_told(app, monkeypatch):
 
     monkeypatch.setattr(ai, "get_models", lambda: [("Fake", Model())])
     assert "not in our list" in text(start(app, "Laptops sold by KG"))
+
+
+def test_empty_unit_is_asked_without_blaming_the_ai(app, monkeypatch, invoice, item):
+    class Model:
+        def invoke(self, _messages):
+            raise AssertionError("The AI must not be asked")
+
+    monkeypatch.setattr(ai, "get_models", lambda: [("Fake", Model())])
+    boxes = item | {"hsCode": "4819.1000", "productDescription": "Paper boxes", "uoM": ""}
+    page = text(press(own_file(app, json.dumps(invoice | {"items": [boxes]}).encode()), "check"))
+    assert "was left empty" in page and "AI was not sure" not in page
