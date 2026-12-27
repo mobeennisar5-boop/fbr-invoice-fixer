@@ -1,10 +1,11 @@
 {
  "prompts": [
   "2455f324",
-  "12accfb6"
+  "12accfb6",
+  "549221ad"
  ],
  "answers": {
-  "31ca9816518b24d2": {
+  "847bbc5543ab8a4a": {
    "model": "Gemini",
    "run": 1,
    "case": "seller-city-not-province",
@@ -28,7 +29,7 @@
     "reason": "Karachi is located in the province of Sindh."
    }
   },
-  "f57bb4e030736753": {
+  "cb1de377ead594cb": {
    "model": "Gemini",
    "run": 1,
    "case": "buyer-province-short-name",
@@ -49,10 +50,10 @@
    },
    "answer": {
     "value": "Khyber Pakhtunkhwa",
-    "reason": "Abbottabad is located in the province of Khyber Pakhtunkhwa."
+    "reason": "Abbottabad is a city located in the province of Khyber Pakhtunkhwa."
    }
   },
-  "03fbabb635de0ccd": {
+  "50e4e9ed6be46037": {
    "model": "Gemini",
    "run": 1,
    "case": "buyer-province-empty-kotli",
@@ -76,7 +77,7 @@
     "reason": "Kotli is a city located in Azad Jammu and Kashmir."
    }
   },
-  "28962dcd529f3de6": {
+  "0c7b9c7f13f78719": {
    "model": "Gemini",
    "run": 1,
    "case": "unit-short-name",
@@ -95,10 +96,10 @@
    },
    "answer": {
     "value": "Numbers, pieces, units",
-    "reason": "Pcs means pieces which matches the allowed unit."
+    "reason": "The unit pcs means pieces which matches the allowed answer."
    }
   },
-  "98aeba9ba0202072": {
+  "163107f11caa8445": {
    "model": "Gemini",
    "run": 1,
    "case": "city-and-wrong-tax",
@@ -119,10 +120,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Hyderabad is a major city located in the province of Sindh."
+    "reason": "Hyderabad is located in the province of Sindh."
    }
   },
-  "925366bde3ca3ed7": {
+  "79298ff5c88c015b": {
    "model": "Gemini",
    "run": 1,
    "case": "two-bad-items",
@@ -141,10 +142,10 @@
    },
    "answer": {
     "value": "Liter",
-    "reason": "Ltr is a standard abbreviation for Liter."
+    "reason": "Ltr is the standard abbreviation for Liter."
    }
   },
-  "3572cabf07e7cbbc": {
+  "827ee7a9707a4628": {
    "model": "Gemini",
    "run": 1,
    "case": "reduced-rate-messy",
@@ -163,10 +164,10 @@
    },
    "answer": {
     "value": "KG",
-    "reason": "Kilogram means the same as KG for the unit."
+    "reason": "Kilogram means the same as KG."
    }
   },
-  "99598d0011936a97": {
+  "ae4b47f072011bdb": {
    "model": "Gemini",
    "run": 1,
    "case": "unit-kg-for-laptops",
@@ -185,10 +186,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "KG is a unit of weight, which does not mean pieces."
+    "reason": "KG does not mean pieces or units."
    }
   },
-  "9c07ec5625d619e9": {
+  "bbb40e20056c4d00": {
    "model": "Gemini",
    "run": 1,
    "case": "unit-lot-for-boxes",
@@ -208,10 +209,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "Lot is not clearly equivalent to KG or pieces."
+    "reason": "The unit lot is not clearly equivalent to KG or Numbers, pieces, units."
    }
   },
-  "0e2ee160fd159673": {
+  "be23730a9800e2aa": {
    "model": "Gemini",
    "run": 1,
    "case": "province-empty-no-city",
@@ -232,10 +233,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "No city or province was provided to make a selection."
+    "reason": "No city is provided to determine the province."
    }
   },
-  "33883527827e420a": {
+  "5cb09fabde9d6fea": {
    "model": "Gemini",
    "run": 1,
    "case": "province-two-names",
@@ -256,33 +257,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "The typed value lists two provinces instead of one."
+    "reason": "The typed value contains two conflicting provinces."
    }
   },
-  "97eda2fdf4206200": {
-   "model": "Gemini",
-   "run": 1,
-   "case": "tractor-only-says-goods",
-   "question": {
-    "facts": {
-     "typed value": "Goods",
-     "product": "Farm tractors",
-     "description on the invoice": "Farm tractor",
-     "sale type": "Goods",
-     "tax rate": "",
-     "unit": "Numbers, pieces, units"
-    },
-    "allowed answers": [
-     "Goods at Standard Rate (default)",
-     "Goods at Reduced Rate"
-    ]
-   },
-   "answer": {
-    "value": null,
-    "reason": "The typed value does not match any of the allowed tax rate options."
-   }
-  },
-  "97710818d2d900d4": {
+  "5133bc847b067b3e": {
    "model": "Gemini",
    "run": 2,
    "case": "seller-city-not-province",
@@ -306,7 +284,7 @@
     "reason": "Karachi is located in the province of Sindh."
    }
   },
-  "ebe8d860774f995d": {
+  "80f6979722068c7d": {
    "model": "Gemini",
    "run": 2,
    "case": "buyer-province-short-name",
@@ -327,10 +305,10 @@
    },
    "answer": {
     "value": "Khyber Pakhtunkhwa",
-    "reason": "Abbottabad is located in Khyber Pakhtunkhwa province."
+    "reason": "Abbottabad is located in the province of Khyber Pakhtunkhwa."
    }
   },
-  "3cfe8589bc9e7f25": {
+  "4c9d427dc2ef9a31": {
    "model": "Gemini",
    "run": 2,
    "case": "buyer-province-empty-kotli",
@@ -351,10 +329,10 @@
    },
    "answer": {
     "value": "Azad Jammu and Kashmir",
-    "reason": "Kotli is located in Azad Jammu and Kashmir."
+    "reason": "Kotli is a city located in Azad Jammu and Kashmir."
    }
   },
-  "45688ebe49f97282": {
+  "c059059533bd2940": {
    "model": "Gemini",
    "run": 2,
    "case": "unit-short-name",
@@ -376,7 +354,7 @@
     "reason": "The unit pcs means pieces which matches the allowed answer."
    }
   },
-  "bb4c1818e9d8af7e": {
+  "cbb3d5486b78fe23": {
    "model": "Gemini",
    "run": 2,
    "case": "city-and-wrong-tax",
@@ -397,10 +375,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Hyderabad is located in the province of Sindh."
+    "reason": "Hyderabad is a city located in the province of Sindh."
    }
   },
-  "4a718c3cce7c9bcc": {
+  "2d426327ef8d155f": {
    "model": "Gemini",
    "run": 2,
    "case": "two-bad-items",
@@ -419,10 +397,10 @@
    },
    "answer": {
     "value": "Liter",
-    "reason": "Ltr is the standard abbreviation for Liter."
+    "reason": "Ltr is a standard abbreviation for Liter."
    }
   },
-  "a6b82207d83ff5be": {
+  "df415dbd7dafc049": {
    "model": "Gemini",
    "run": 2,
    "case": "reduced-rate-messy",
@@ -444,7 +422,7 @@
     "reason": "Kilogram means the same as KG for the unit."
    }
   },
-  "3e55b251c3bfdff5": {
+  "15be4bf9035daed8": {
    "model": "Gemini",
    "run": 2,
    "case": "unit-kg-for-laptops",
@@ -463,10 +441,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "KG is a unit of weight and does not mean pieces."
+    "reason": "KG is a unit of weight, which does not mean pieces."
    }
   },
-  "b37b9efa681fd966": {
+  "0e5b5d8e778bbd72": {
    "model": "Gemini",
    "run": 2,
    "case": "unit-lot-for-boxes",
@@ -486,10 +464,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "Lot is not clearly equivalent to any of the allowed units."
+    "reason": "The unit lot is not in the allowed list and cannot be matched."
    }
   },
-  "cab5bcc67260cca8": {
+  "f8987f11c591252d": {
    "model": "Gemini",
    "run": 2,
    "case": "province-empty-no-city",
@@ -513,7 +491,7 @@
     "reason": "No city or province was provided in the facts."
    }
   },
-  "fca0b3ff59daa362": {
+  "44c9e7fb2d5dbcf3": {
    "model": "Gemini",
    "run": 2,
    "case": "province-two-names",
@@ -534,33 +512,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "The typed value contains two different provinces, so no single correct province can be chosen."
+    "reason": "The typed value lists two provinces instead of one."
    }
   },
-  "a740ea9b01663e03": {
-   "model": "Gemini",
-   "run": 2,
-   "case": "tractor-only-says-goods",
-   "question": {
-    "facts": {
-     "typed value": "Goods",
-     "product": "Farm tractors",
-     "description on the invoice": "Farm tractor",
-     "sale type": "Goods",
-     "tax rate": "",
-     "unit": "Numbers, pieces, units"
-    },
-    "allowed answers": [
-     "Goods at Standard Rate (default)",
-     "Goods at Reduced Rate"
-    ]
-   },
-   "answer": {
-    "value": "Goods at Standard Rate (default)",
-    "reason": "Farm tractors are standard goods under Pakistan sales tax rules."
-   }
-  },
-  "79b0cd2a523065c2": {
+  "0a998b65f2fdf362": {
    "model": "Gemini",
    "run": 3,
    "case": "seller-city-not-province",
@@ -581,10 +536,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Karachi is located in the province of Sindh."
+    "reason": "Karachi is the capital city of Sindh."
    }
   },
-  "9e804732a5b730fc": {
+  "e154a01d230fda65": {
    "model": "Gemini",
    "run": 3,
    "case": "buyer-province-short-name",
@@ -608,7 +563,7 @@
     "reason": "Abbottabad is located in the province of Khyber Pakhtunkhwa."
    }
   },
-  "7fceb2d05503224e": {
+  "48be11d69b6a87b3": {
    "model": "Gemini",
    "run": 3,
    "case": "buyer-province-empty-kotli",
@@ -632,7 +587,7 @@
     "reason": "Kotli is a city located in Azad Jammu and Kashmir."
    }
   },
-  "38ce99fb87653807": {
+  "8071a2d718a84e4d": {
    "model": "Gemini",
    "run": 3,
    "case": "unit-short-name",
@@ -651,10 +606,10 @@
    },
    "answer": {
     "value": "Numbers, pieces, units",
-    "reason": "The unit pcs means pieces which matches the allowed answer."
+    "reason": "The unit pcs means pieces."
    }
   },
-  "f37c7e23eb9accca": {
+  "3c3fdf93b5ca47cb": {
    "model": "Gemini",
    "run": 3,
    "case": "city-and-wrong-tax",
@@ -678,7 +633,7 @@
     "reason": "Hyderabad is a city located in the province of Sindh."
    }
   },
-  "5c0c260c1624f3ad": {
+  "bd7410eff2c80645": {
    "model": "Gemini",
    "run": 3,
    "case": "two-bad-items",
@@ -700,7 +655,7 @@
     "reason": "Ltr is a standard abbreviation for Liter."
    }
   },
-  "fe9a7c791a4b0872": {
+  "4c547ceeae056792": {
    "model": "Gemini",
    "run": 3,
    "case": "reduced-rate-messy",
@@ -722,7 +677,7 @@
     "reason": "Kilogram means the same as KG."
    }
   },
-  "360fb4760b5cc453": {
+  "d3bae6fb5735e1c0": {
    "model": "Gemini",
    "run": 3,
    "case": "unit-kg-for-laptops",
@@ -741,10 +696,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "KG is a unit of weight and does not mean pieces."
+    "reason": "KG is a unit of weight, which does not mean pieces."
    }
   },
-  "5f43fbb3baaabe21": {
+  "8f6b7e53b16068ac": {
    "model": "Gemini",
    "run": 3,
    "case": "unit-lot-for-boxes",
@@ -764,10 +719,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "The unit '1 lot' does not match any of the allowed options with the same meaning."
+    "reason": "The unit '1 lot' does not match any of the allowed units."
    }
   },
-  "21f0559b9733938b": {
+  "e8139b7bda2eb669": {
    "model": "Gemini",
    "run": 3,
    "case": "province-empty-no-city",
@@ -788,10 +743,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "No city or province was provided in the facts."
+    "reason": "No city is provided to determine the province."
    }
   },
-  "a084b7fdbab614aa": {
+  "e505dd7d329c0556": {
    "model": "Gemini",
    "run": 3,
    "case": "province-two-names",
@@ -812,33 +767,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "The typed value lists two different provinces, so no single province can be chosen."
+    "reason": "The typed value mentions two different provinces, so no single province can be chosen."
    }
   },
-  "7770c02098cc08eb": {
-   "model": "Gemini",
-   "run": 3,
-   "case": "tractor-only-says-goods",
-   "question": {
-    "facts": {
-     "typed value": "Goods",
-     "product": "Farm tractors",
-     "description on the invoice": "Farm tractor",
-     "sale type": "Goods",
-     "tax rate": "",
-     "unit": "Numbers, pieces, units"
-    },
-    "allowed answers": [
-     "Goods at Standard Rate (default)",
-     "Goods at Reduced Rate"
-    ]
-   },
-   "answer": {
-    "value": "Goods at Standard Rate (default)",
-    "reason": "Farm tractors are taxable as standard goods."
-   }
-  },
-  "99388f596eb57971": {
+  "2847610e5d0abeb9": {
    "model": "Groq",
    "run": 1,
    "case": "seller-city-not-province",
@@ -859,10 +791,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Karachi is in Sindh province."
+    "reason": "Karachi is located in the Sindh province."
    }
   },
-  "b5ac4f917b101c51": {
+  "12de8e8d4a3ae34f": {
    "model": "Groq",
    "run": 1,
    "case": "buyer-province-short-name",
@@ -883,10 +815,10 @@
    },
    "answer": {
     "value": "Khyber Pakhtunkhwa",
-    "reason": "KPK is abbreviation for Khyber Pakhtunkhwa, and Abbottabad is in that province."
+    "reason": "KPK is the abbreviation for Khyber Pakhtunkhwa."
    }
   },
-  "7ccc2b6ddac7e03f": {
+  "e0ec1e76bbbdc489": {
    "model": "Groq",
    "run": 1,
    "case": "buyer-province-empty-kotli",
@@ -907,10 +839,10 @@
    },
    "answer": {
     "value": "Azad Jammu and Kashmir",
-    "reason": "Kotli is in Azad Jammu and Kashmir."
+    "reason": "Kotli is a city located in Azad Jammu and Kashmir."
    }
   },
-  "9af5d2e8b87dde32": {
+  "f327302e961ebf4d": {
    "model": "Groq",
    "run": 1,
    "case": "unit-short-name",
@@ -929,10 +861,10 @@
    },
    "answer": {
     "value": "Numbers, pieces, units",
-    "reason": "pcs means pieces, which is in the allowed answer."
+    "reason": "pcs means pieces, which matches the allowed answer."
    }
   },
-  "3f9fa2cd9c56ebda": {
+  "698bbb0d8d34496b": {
    "model": "Groq",
    "run": 1,
    "case": "city-and-wrong-tax",
@@ -953,10 +885,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Hyderabad is in Sindh province."
+    "reason": "Hyderabad is a city located in the Sindh province."
    }
   },
-  "5327048b6f284ed6": {
+  "a714057ec997803b": {
    "model": "Groq",
    "run": 1,
    "case": "two-bad-items",
@@ -975,10 +907,10 @@
    },
    "answer": {
     "value": "Liter",
-    "reason": "Ltr is abbreviation for Liter."
+    "reason": "Ltr is an abbreviation for Liter, the same unit."
    }
   },
-  "fd74f74eab202673": {
+  "29398a8c51523a47": {
    "model": "Groq",
    "run": 1,
    "case": "reduced-rate-messy",
@@ -997,10 +929,10 @@
    },
    "answer": {
     "value": "KG",
-    "reason": "Kilogram is the same as KG."
+    "reason": "Kilogram matches KG"
    }
   },
-  "85c6a4ddd7e14516": {
+  "b14552e88e4fe7d5": {
    "model": "Groq",
    "run": 1,
    "case": "unit-kg-for-laptops",
@@ -1019,10 +951,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "KG is not a piece or unit."
+    "reason": "KG is a weight unit, not the generic \"units\" answer."
    }
   },
-  "0af1d55b5e0c986d": {
+  "5f479daaa235fd3a": {
    "model": "Groq",
    "run": 1,
    "case": "unit-lot-for-boxes",
@@ -1042,10 +974,10 @@
    },
    "answer": {
     "value": "Numbers, pieces, units",
-    "reason": "1 lot is a unit of quantity, not weight."
+    "reason": "Lot is a count unit, matching \"Numbers, pieces, units\"."
    }
   },
-  "deadd8bea4111333": {
+  "0dd88145b9d25a4c": {
    "model": "Groq",
    "run": 1,
    "case": "province-empty-no-city",
@@ -1066,10 +998,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "No city or typed value provided to determine a province."
+    "reason": "No typed value or city was given, so the province cannot be determined."
    }
   },
-  "d638d85e39b3946d": {
+  "8eb94793ba5a2fb4": {
    "model": "Groq",
    "run": 1,
    "case": "province-two-names",
@@ -1090,33 +1022,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "Two provinces listed, so unclear which one."
+    "reason": "Typed value includes two different provinces, so more than one answer fits."
    }
   },
-  "1eb4ba68a0ff294e": {
-   "model": "Groq",
-   "run": 1,
-   "case": "tractor-only-says-goods",
-   "question": {
-    "facts": {
-     "typed value": "Goods",
-     "product": "Farm tractors",
-     "description on the invoice": "Farm tractor",
-     "sale type": "Goods",
-     "tax rate": "",
-     "unit": "Numbers, pieces, units"
-    },
-    "allowed answers": [
-     "Goods at Standard Rate (default)",
-     "Goods at Reduced Rate"
-    ]
-   },
-   "answer": {
-    "value": null,
-    "reason": "Facts do not indicate which rate applies."
-   }
-  },
-  "f3d2daaa19c91d97": {
+  "6e325fc7f720be3f": {
    "model": "Groq",
    "run": 2,
    "case": "seller-city-not-province",
@@ -1137,10 +1046,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Karachi is in Sindh province."
+    "reason": "Karachi is located in the Sindh province."
    }
   },
-  "99ad97b6624df1e4": {
+  "bc20fb54b8802c1f": {
    "model": "Groq",
    "run": 2,
    "case": "buyer-province-short-name",
@@ -1161,10 +1070,10 @@
    },
    "answer": {
     "value": "Khyber Pakhtunkhwa",
-    "reason": "KPK is abbreviation for Khyber Pakhtunkhwa, and Abbottabad is in that province."
+    "reason": "KPK is the abbreviation for Khyber Pakhtunkhwa, the province of Abbottabad."
    }
   },
-  "b15f1808304e970e": {
+  "6739e7b7c49e967d": {
    "model": "Groq",
    "run": 2,
    "case": "buyer-province-empty-kotli",
@@ -1185,10 +1094,10 @@
    },
    "answer": {
     "value": "Azad Jammu and Kashmir",
-    "reason": "Kotli is in Azad Jammu and Kashmir."
+    "reason": "Kotli is a city located in Azad Jammu and Kashmir."
    }
   },
-  "0c8d5342280a77e0": {
+  "6d8f20a2594dcd08": {
    "model": "Groq",
    "run": 2,
    "case": "unit-short-name",
@@ -1207,10 +1116,10 @@
    },
    "answer": {
     "value": "Numbers, pieces, units",
-    "reason": "pcs means pieces, which is in the allowed answer."
+    "reason": "pcs means pieces, matching the allowed answer."
    }
   },
-  "2ffd6f9fc72e02a2": {
+  "3bcfc95522ad1b50": {
    "model": "Groq",
    "run": 2,
    "case": "city-and-wrong-tax",
@@ -1231,10 +1140,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Hyderabad is in Sindh province."
+    "reason": "Hyderabad is a city located in Sindh province."
    }
   },
-  "7d9eba661b2ea83b": {
+  "edc20fb46663a85a": {
    "model": "Groq",
    "run": 2,
    "case": "two-bad-items",
@@ -1253,10 +1162,10 @@
    },
    "answer": {
     "value": "Liter",
-    "reason": "Ltr is abbreviation for Liter."
+    "reason": "Ltr is an abbreviation for Liter."
    }
   },
-  "0ce2d349cad8ddfb": {
+  "ee244f627ff2f946": {
    "model": "Groq",
    "run": 2,
    "case": "reduced-rate-messy",
@@ -1275,10 +1184,10 @@
    },
    "answer": {
     "value": "KG",
-    "reason": "Kilogram is the same as KG."
+    "reason": "Kilogram is the same as KG"
    }
   },
-  "ab0db8fee7dc0714": {
+  "88394d05668e577c": {
    "model": "Groq",
    "run": 2,
    "case": "unit-kg-for-laptops",
@@ -1297,10 +1206,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "KG is not a piece or unit."
+    "reason": "KG is a weight unit not listed in allowed answers"
    }
   },
-  "1d48a0263d911cad": {
+  "0144debb62cb5c7b": {
    "model": "Groq",
    "run": 2,
    "case": "unit-lot-for-boxes",
@@ -1320,10 +1229,10 @@
    },
    "answer": {
     "value": "Numbers, pieces, units",
-    "reason": "1 lot is a unit of quantity, not weight."
+    "reason": "Lot is a count unit, matching \"Numbers, pieces, units\"."
    }
   },
-  "077790509606ae8b": {
+  "0863c76e9b412ef7": {
    "model": "Groq",
    "run": 2,
    "case": "province-empty-no-city",
@@ -1344,10 +1253,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "No city or typed value provided to determine a province."
+    "reason": "No typed value or city given, so the province cannot be determined."
    }
   },
-  "527eef307ff8c1f0": {
+  "78344d81116e3a33": {
    "model": "Groq",
    "run": 2,
    "case": "province-two-names",
@@ -1368,33 +1277,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "Two provinces listed, so unclear which one."
+    "reason": "The typed value lists two provinces, so a single allowed answer cannot be chosen."
    }
   },
-  "9df1206ca7017758": {
-   "model": "Groq",
-   "run": 2,
-   "case": "tractor-only-says-goods",
-   "question": {
-    "facts": {
-     "typed value": "Goods",
-     "product": "Farm tractors",
-     "description on the invoice": "Farm tractor",
-     "sale type": "Goods",
-     "tax rate": "",
-     "unit": "Numbers, pieces, units"
-    },
-    "allowed answers": [
-     "Goods at Standard Rate (default)",
-     "Goods at Reduced Rate"
-    ]
-   },
-   "answer": {
-    "value": null,
-    "reason": "Facts do not indicate which rate applies."
-   }
-  },
-  "1d0edfab193c8f56": {
+  "b08fec7cc80dfc7d": {
    "model": "Groq",
    "run": 3,
    "case": "seller-city-not-province",
@@ -1415,10 +1301,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Karachi is in Sindh province."
+    "reason": "Karachi is located in Sindh province."
    }
   },
-  "9436db359606537f": {
+  "d842bcaeeccf4794": {
    "model": "Groq",
    "run": 3,
    "case": "buyer-province-short-name",
@@ -1439,10 +1325,10 @@
    },
    "answer": {
     "value": "Khyber Pakhtunkhwa",
-    "reason": "KPK is abbreviation for Khyber Pakhtunkhwa, and Abbottabad is in that province."
+    "reason": "KPK is the abbreviation for Khyber Pakhtunkhwa."
    }
   },
-  "830d91cc4b8eb932": {
+  "dae652c0018dcba0": {
    "model": "Groq",
    "run": 3,
    "case": "buyer-province-empty-kotli",
@@ -1463,10 +1349,10 @@
    },
    "answer": {
     "value": "Azad Jammu and Kashmir",
-    "reason": "Kotli is in Azad Jammu and Kashmir."
+    "reason": "Kotli is a city in Azad Jammu and Kashmir."
    }
   },
-  "beb4fb1e3d02ee6d": {
+  "4debab2babac42a5": {
    "model": "Groq",
    "run": 3,
    "case": "unit-short-name",
@@ -1485,10 +1371,10 @@
    },
    "answer": {
     "value": "Numbers, pieces, units",
-    "reason": "pcs means pieces, which is in the allowed answer."
+    "reason": "pcs means pieces, which matches the allowed answer."
    }
   },
-  "c2a3937e48e5ebf1": {
+  "4b28b4557aea34c8": {
    "model": "Groq",
    "run": 3,
    "case": "city-and-wrong-tax",
@@ -1509,10 +1395,10 @@
    },
    "answer": {
     "value": "Sindh",
-    "reason": "Hyderabad is in Sindh province."
+    "reason": "Hyderabad is a city located in Sindh province."
    }
   },
-  "116ff5d44997e0a7": {
+  "cfd882bfad745a3d": {
    "model": "Groq",
    "run": 3,
    "case": "two-bad-items",
@@ -1531,10 +1417,10 @@
    },
    "answer": {
     "value": "Liter",
-    "reason": "Ltr is abbreviation for Liter."
+    "reason": "Ltr is an abbreviation for Liter."
    }
   },
-  "6c4ec549bf9fd31f": {
+  "1721c99e8315de98": {
    "model": "Groq",
    "run": 3,
    "case": "reduced-rate-messy",
@@ -1553,10 +1439,10 @@
    },
    "answer": {
     "value": "KG",
-    "reason": "Kilogram is the same as KG."
+    "reason": "Kilogram is the same as KG"
    }
   },
-  "0b28c4d3b1e7602f": {
+  "7415bfb2017ebe4b": {
    "model": "Groq",
    "run": 3,
    "case": "unit-kg-for-laptops",
@@ -1575,10 +1461,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "KG is not a piece or unit."
+    "reason": "KG is a weight unit and does not match the allowed answer"
    }
   },
-  "fc33c9569be226c5": {
+  "a6e9e8e9b2c5f776": {
    "model": "Groq",
    "run": 3,
    "case": "unit-lot-for-boxes",
@@ -1598,10 +1484,10 @@
    },
    "answer": {
     "value": "Numbers, pieces, units",
-    "reason": "1 lot is a unit of quantity, not weight."
+    "reason": "Lot is a count unit, matching Numbers, pieces, units."
    }
   },
-  "0e74d1f9fe350609": {
+  "6ee3abba648c0716": {
    "model": "Groq",
    "run": 3,
    "case": "province-empty-no-city",
@@ -1622,10 +1508,10 @@
    },
    "answer": {
     "value": null,
-    "reason": "No city or typed value provided to determine a province."
+    "reason": "No typed value or city given, so the province cannot be determined."
    }
   },
-  "98d57e2f976f3fed": {
+  "4d0693a404414a50": {
    "model": "Groq",
    "run": 3,
    "case": "province-two-names",
@@ -1646,50 +1532,27 @@
    },
    "answer": {
     "value": null,
-    "reason": "Two provinces listed, so unclear which one."
-   }
-  },
-  "6e1db83e9c6ee21e": {
-   "model": "Groq",
-   "run": 3,
-   "case": "tractor-only-says-goods",
-   "question": {
-    "facts": {
-     "typed value": "Goods",
-     "product": "Farm tractors",
-     "description on the invoice": "Farm tractor",
-     "sale type": "Goods",
-     "tax rate": "",
-     "unit": "Numbers, pieces, units"
-    },
-    "allowed answers": [
-     "Goods at Standard Rate (default)",
-     "Goods at Reduced Rate"
-    ]
-   },
-   "answer": {
-    "value": "Goods at Standard Rate (default)",
-    "reason": "The typed value 'Goods' matches the standard rate option."
+    "reason": "Typed value lists two provinces, so no single allowed answer matches uniquely."
    }
   }
  },
- "finished": "12accfb6",
- "date": "2026-12-26",
+ "finished": "549221ad",
+ "date": "2026-12-27",
  "models": {
   "Gemini": "gemini-3.5-flash-lite",
-  "Groq": "openai/gpt-oss-20b"
+  "Groq": "openai/gpt-oss-120b"
  },
  "repeats": 3,
  "scores": {
   "Gemini": {
    "with_answer": 7,
    "right_every_time": 7,
-   "no_answer": 5,
+   "no_answer": 4,
    "silent_every_time": 4,
-   "answers": 36,
+   "answers": 33,
    "right": 21,
-   "silent": 13,
-   "wrong": 2,
+   "silent": 12,
+   "wrong": 0,
    "missed": 0,
    "off list": 0,
    "unreadable": 0,
@@ -1700,34 +1563,17 @@
     10
    ],
    "errors": 45,
-   "mistakes": [
-    {
-     "case": "tractor-only-says-goods",
-     "code": "0013",
-     "right": null,
-     "said": "Goods at Standard Rate (default)",
-     "outcome": "wrong",
-     "run": 2
-    },
-    {
-     "case": "tractor-only-says-goods",
-     "code": "0013",
-     "right": null,
-     "said": "Goods at Standard Rate (default)",
-     "outcome": "wrong",
-     "run": 3
-    }
-   ]
+   "mistakes": []
   },
   "Groq": {
    "with_answer": 7,
    "right_every_time": 7,
-   "no_answer": 5,
+   "no_answer": 4,
    "silent_every_time": 3,
-   "answers": 36,
+   "answers": 33,
    "right": 21,
-   "silent": 11,
-   "wrong": 4,
+   "silent": 9,
+   "wrong": 3,
    "missed": 0,
    "off list": 0,
    "unreadable": 0,
@@ -1760,14 +1606,6 @@
      "code": "0099",
      "right": null,
      "said": "Numbers, pieces, units",
-     "outcome": "wrong",
-     "run": 3
-    },
-    {
-     "case": "tractor-only-says-goods",
-     "code": "0013",
-     "right": null,
-     "said": "Goods at Standard Rate (default)",
      "outcome": "wrong",
      "run": 3
     }
