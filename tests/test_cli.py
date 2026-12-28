@@ -60,11 +60,11 @@ def typing(monkeypatch):
 
 
 def saved(path):
-    return json.loads(Path(path).with_name("invoice_fixed.json").read_text(encoding="utf-8"))
+    return json.loads(Path(path).with_name("invoice_practice_fixed.json").read_text(encoding="utf-8"))
 
 
 def nothing_saved(path):
-    return not Path(path).with_name("invoice_fixed.json").exists()
+    return not Path(path).with_name("invoice_practice_fixed.json").exists()
 
 
 def test_fix_saves_a_new_file_and_keeps_the_original(tmp_path, invoice, typing, capsys):
@@ -72,7 +72,7 @@ def test_fix_saves_a_new_file_and_keeps_the_original(tmp_path, invoice, typing, 
     path = write(tmp_path, json.dumps(broken))
     typing("a")
     assert main([path, "--fix"]) == 0
-    assert saved(path) == invoice
+    assert saved(path) == {"simulation": "SIMULATION: not checked by FBR."} | (invoice)
     assert json.loads(Path(path).read_text(encoding="utf-8")) == broken
     out = capsys.readouterr().out
     assert "12345-6789012-3" in out and "1234567890123" in out and "simulated" in out
@@ -179,3 +179,13 @@ def test_fix_can_use_one_value_for_all_items(tmp_path, invoice, item, typing, ca
     main([path, "--fix"])
     out = capsys.readouterr().out
     assert "Items 1 and 2 have the same mistake" in out and out.count("Item 2: 0099") == left
+
+
+def test_every_pass_says_that_fbr_did_not_check_it(tmp_path, invoice, typing, capsys):
+    main([write(tmp_path, json.dumps(invoice))])
+    assert "FBR Verification: Not Available — Simulation Environment." in capsys.readouterr().out
+    path = write(tmp_path, json.dumps(invoice | {"invoiceDate": "21-Apr-2025"}))
+    typing("a")
+    main([path, "--fix"])
+    assert "FBR Verification: Not Available — Simulation Environment." in capsys.readouterr().out
+    assert saved(path)["simulation"] == "SIMULATION: not checked by FBR."

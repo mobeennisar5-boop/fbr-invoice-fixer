@@ -15,6 +15,7 @@ from .ai import ai_propose, choices_for
 from .checker import UnsupportedInvoice, validate
 from .fixes import typed_value
 from .graph import build_graph, question
+from .notice import NOT_VERIFIED, fixed_name, to_json
 from .rulebook import load_rulebook
 from .screen import item_numbers
 
@@ -51,6 +52,7 @@ def _check(invoice) -> int:
 
     if reply["status"] == "Valid":
         print("The invoice passes the simulated FBR check.")
+        print(NOT_VERIFIED)
         return 0
 
     print("The invoice has errors (simulated FBR check):")
@@ -88,9 +90,10 @@ def _fix(invoice, path: Path) -> int:
     if result["status"] != "passed":
         print("No file was saved, because the invoice still has errors.")
         return 1
+    print(NOT_VERIFIED)
     if result["history"]:
-        new_path = path.with_name(f"{path.stem}_fixed.json")
-        new_path.write_text(json.dumps(result["invoice"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        new_path = path.with_name(f"{fixed_name(path.stem)}.json")
+        new_path.write_text(to_json(result["invoice"]), encoding="utf-8")
         print(f"Saved as {new_path}. Your original file is not changed.")
     return 0
 

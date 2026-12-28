@@ -20,6 +20,7 @@ from fbr_fixer.checker import MAX_TEXT, match_allowed
 from fbr_fixer.excel import ExcelProblem, read_excel, template, to_excel
 from fbr_fixer.fixes import typed_value
 from fbr_fixer.graph import build_graph, question
+from fbr_fixer.notice import NOT_VERIFIED, fixed_name, to_json
 from fbr_fixer.screen import Change
 
 HERE = Path(__file__).parent
@@ -189,7 +190,7 @@ def start_panel() -> None:
                     st.download_button("Sample JSON", sample_file(), file_name="sample_invoice.json", mime="application/json", key="sample",
                                        icon=":material/download:", on_click="ignore", disabled=busy)
                 st.html('<p class="soft">No file yet? The template has a correct invoice to type over. The sample has three mistakes to fix.</p>')
-                goes_to = f"Parts of it may go to {ai.services()}, so " if ai.services() else ""
+                goes_to = "Parts of it may go to an outside AI service, so " if ai.is_on() else ""
                 fake = st.toggle(f"**This is a fake invoice.** {goes_to}I will not use a real one.",
                                  key="fake", disabled=busy)
             ready = bool(file and fake)
@@ -274,19 +275,20 @@ def done_panel() -> None:
     changes = changes_now()
     if not changes:
         st.html(screen.headline("This invoice already passes the practice check", "There was nothing to fix."))
+        st.html(screen_note(NOT_VERIFIED, "This is only a practice check."))
         st.button("Check another invoice", key="restart", type="primary", on_click=restart)
         return
     decided = "the change" if len(changes) == 1 else f"all {len(changes)} changes"
     st.html(screen.headline("This invoice now passes the practice check", f"You decided {decided}. Your original file is not changed."))
+    st.html(screen_note(NOT_VERIFIED, "Do not send this file to the real FBR."))
     with st.container(key="buttons", horizontal=True, gap="small"):
         if S.from_excel:
-            st.download_button("Download fixed Excel", to_excel(S.result["invoice"], changes), file_name=f"{S.file_name}_fixed.xlsx",
+            st.download_button("Download fixed Excel", to_excel(S.result["invoice"], changes), file_name=f"{fixed_name(S.file_name)}.xlsx",
                                mime=EXCEL, key="download_excel", type="primary", on_click="ignore")
-        st.download_button("Download as JSON" if S.from_excel else "Download fixed invoice", json.dumps(S.result["invoice"], indent=2, ensure_ascii=False) + "\n",
-                           file_name=f"{S.file_name}_fixed.json", mime="application/json", key="download", type="secondary" if S.from_excel else "primary", on_click="ignore")
+        st.download_button("Download as JSON" if S.from_excel else "Download fixed invoice", to_json(S.result["invoice"]),
+                           file_name=f"{fixed_name(S.file_name)}.json", mime="application/json", key="download", type="secondary" if S.from_excel else "primary", on_click="ignore")
         st.button("Check another invoice", key="restart", on_click=restart)
     st.html(screen.changes_table(changes))
-    st.html('<p class="soft">This is a practice result. Do not send this file to the real FBR.</p>')
 
 
 def stopped_panel() -> None:

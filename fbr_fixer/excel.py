@@ -19,6 +19,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 from .checker import MAX_ITEMS, OPTIONAL_NUMBERS, REQUIRED_NUMBERS
+from .notice import FILE_NOTE
 from .rulebook import load_reference
 from .screen import LABELS, Change
 
@@ -156,7 +157,9 @@ def to_excel(invoice: dict, changes: Iterable[Change] = ()) -> bytes:
     page.title = "Invoice"
     ranges = _fill_lists(lists, ref)
 
-    for row, (field, (heading, tip)) in enumerate(INVOICE.items(), start=1):
+    page["A1"] = FILE_NOTE
+    page["A1"].font = Font(bold=True, color="B3261E")
+    for row, (field, (heading, tip)) in enumerate(INVOICE.items(), start=2):
         page.cell(row, 1, heading).font = Font(bold=True)
         _write(page.cell(row, 2), field, invoice.get(field), (None, field) in changed)
         page.cell(row, 3, tip).font = Font(color="4C5878")

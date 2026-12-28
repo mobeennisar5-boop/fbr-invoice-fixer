@@ -17,7 +17,7 @@ streamlit run app.py
 
 The screen opens in your browser. Choose "Three mistakes" and press "Check this invoice". A red circle shows what is wrong, and blue shows what is fixed.
 
-To use your own file, press "Use my own file" and download the Excel template. Type a made-up invoice over the example, save it, and upload it. The "Lists" page in the template shows the sellers, products and units that the practice checker knows. The fixed invoice comes back as Excel and as JSON.
+To use your own file, press "Use my own file" and download the Excel template. Type a made-up invoice over the example, save it, and upload it. The "Lists" page in the template shows the sellers, products and units that the practice checker knows. The fixed invoice comes back as Excel and as JSON. Both files start with "SIMULATION: not checked by FBR."
 
 You can also work without the screen (JSON files only):
 
@@ -25,7 +25,7 @@ You can also work without the screen (JSON files only):
 python -m fbr_fixer examples/0002_dashes_in_buyer_number.json
 ```
 
-To fix the invoice too, add `--fix`. You approve, reject or change every suggestion. The result goes into a new file ending in `_fixed.json`, and your original file stays the same:
+To fix the invoice too, add `--fix`. You approve, reject or change every suggestion. The result goes into a new file ending in `_practice_fixed.json`, and your original file stays the same:
 
 ```
 python -m fbr_fixer examples/0002_dashes_in_buyer_number.json --fix
@@ -104,6 +104,7 @@ The hidden test had 15 questions for the AI. When sale types moved to normal cod
 - `app.py` is the Streamlit screen. `style.css` and `.streamlit/config.toml` hold its look.
 - `fbr_fixer/screen.py` draws the invoice and writes the words on the screen.
 - `fbr_fixer/excel.py` makes the Excel template, and reads and writes invoices in it. No AI is used for this.
+- `fbr_fixer/notice.py` writes on every result and file that FBR did not check it.
 - `fbr_fixer/checker.py` checks an invoice and replies in FBR's format.
 - `fbr_fixer/fixes.py` suggests sure fixes for 10 error codes. If there is any doubt, it leaves the choice to a person.
 - `fbr_fixer/ai.py` asks the AI to choose from a list, for 3 more error codes.

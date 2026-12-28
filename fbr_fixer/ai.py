@@ -119,10 +119,9 @@ def load_keys(env_file: Path) -> None:
         os.environ.pop("GEMINI_API_KEY", None)
 
 
-def services() -> str:
-    """The names of the AI services that can get a question, to tell the visitor. Empty when there is no key."""
-    names = {"GEMINI_API_KEY": "Google Gemini", "GROQ_API_KEY": "Groq"}
-    return " or ".join(name for key, name in names.items() if os.environ.get(key))
+def is_on() -> bool:
+    """True when there is a key, so parts of an invoice can go to an outside AI service."""
+    return any(os.environ.get(key) for key in ("GEMINI_API_KEY", "GROQ_API_KEY"))
 
 
 def get_models() -> list[tuple[str, Any]]:

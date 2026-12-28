@@ -371,13 +371,25 @@ def test_single_mistake_has_no_button_for_all(app):
     assert not [b for b in at.button if b.key in ("save_all", "approve_all")] and at.button(key="save").label == "Use this value"
 
 
-@pytest.mark.parametrize("name, told", [("Groq", "Parts of it may go to Groq, so"), ("", "I will not use a real one")])
-def test_fake_switch_names_the_ai(app, monkeypatch, name, told):
-    monkeypatch.setattr(ai, "services", lambda: name)
+@pytest.mark.parametrize("on", [True, False])
+def test_fake_switch_tells_when_data_goes_to_an_ai(app, monkeypatch, on):
+    monkeypatch.setattr(ai, "is_on", lambda: on)
     app.run()
     app.radio(key="source").set_value("Use my own file").run()
     label = app.toggle(key="fake").label
-    assert told in label and ("may go to" in label) == bool(name)
+    assert ("may go to an outside AI service, so I will not use a real one" in label) == on
+    assert "I will not use a real one" in label
+
+
+@pytest.mark.parametrize("broken", [True, False])
+def test_result_says_that_fbr_did_not_check_it(app, invoice, broken):
+    content = json.dumps(invoice | ({"invoiceDate": "21-Apr-2025"} if broken else {})).encode()
+    at = press(own_file(app, content), "check")
+    if broken:
+        assert "FBR Verification" not in text(at)
+        press(at, "approve")
+    assert at.session_state.phase == "done"
+    assert "FBR Verification: Not Available — Simulation Environment." in text(at)
 
 
 def test_the_app_checks_the_keys_before_every_step(app, monkeypatch):

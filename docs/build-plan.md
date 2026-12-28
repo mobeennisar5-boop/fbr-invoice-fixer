@@ -116,7 +116,7 @@ Before the public link, the five problems from the security audit are fixed one 
 - [x] 10.1: the same item limit for JSON as for Excel, and a limit on text length
 - [x] 10.2: remember AI answers, and limit new AI questions for each visitor. One answer can also fix the same mistake in many items
 - [x] 10.3: only Groq online
-- [ ] 10.4: say "simulation" on the result and in the fixed files
+- [x] 10.4: say "simulation" on the result and in the fixed files
 - [ ] 10.5: lock the package versions
 
 Then:

@@ -8,6 +8,7 @@ import pytest
 from openpyxl import Workbook, load_workbook
 
 from fbr_fixer.checker import validate
+from fbr_fixer.notice import FILE_NOTE
 from fbr_fixer.excel import ExcelProblem, read_excel, template, to_excel
 from fbr_fixer.rulebook import load_reference
 from fbr_fixer.screen import Change
@@ -187,3 +188,14 @@ def test_an_empty_workbook_is_refused():
     Workbook().save(out)
     with pytest.raises(ExcelProblem):
         read_excel(out.getvalue())
+
+
+@pytest.mark.parametrize("data", [template(), to_excel(json.loads(next(EXAMPLES.glob("valid*.json")).read_text(encoding="utf-8")))])
+def test_first_line_says_it_is_a_simulation(data):
+    cell = load_workbook(BytesIO(data))["Invoice"]["A1"]
+    assert cell.value == FILE_NOTE and cell.font.bold and cell.font.color.rgb == "00B3261E"
+
+
+def test_an_older_template_without_the_note_still_works():
+    data = edited(lambda book: book["Invoice"].delete_rows(1))
+    assert read_excel(data) == read_excel(template())
