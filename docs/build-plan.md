@@ -109,7 +109,7 @@ Files: `evals/cases_hidden.json`, `evals/run.py`, `evals/score.py`
 - The practice set grew from 30 to 37 invoices, with 4 where the AI must say it is not sure. The README says what each practice run found.
 - After update 9.2: one practice run, then the hidden test, even if a few practice mistakes are left. More changes would only fit these few questions.
 - [x] Test: the scorer gives known scores on a tiny made-up set.
-- [ ] Run both sets with the real models, and put the hidden scores in the README.
+- [x] Run both sets with the real models, and put the hidden scores in the README.
 
 ### Task 10: Go live
 Before the public link, the five problems from the security audit are fixed one by one:
@@ -123,5 +123,5 @@ Before the public link, the five problems from the security audit are fixed one 
 - [x] 10.8: tell the person when the total is wrong, and never send a house number to the AI
 
 Then:
-- [ ] Needs from Been: a GitHub repository and a Streamlit account.
-- [ ] README with the flow picture, scores, limits and a short demo video.
+- [x] Needs from Been: a GitHub repository and a Streamlit account. Online since 28 December 2026.
+- [x] README with the flow picture, scores, limits and a short demo video.

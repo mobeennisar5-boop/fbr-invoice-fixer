@@ -4,13 +4,69 @@
 
 An AI agent that finds and fixes errors in tax invoices rejected by FBR (Pakistan). A person approves every fix.
 
-**Status:** the practice checker, the LangGraph flow with approval, the fixes by normal code and AI, the screen and the scoring are ready. The online version comes next. See [docs/build-plan.md](docs/build-plan.md).
+**[Open the app](https://fbr-invoice-fixer.streamlit.app)** · **[Watch the demo (78 seconds, no sound)](docs/demo.mp4)**
+
+[![The app suggests a province for an invoice where it is missing, gives the reason, and waits for approval](docs/screen.png)](docs/demo.mp4)
 
 > This project uses a **simulated** FBR checker. It never connects to the real FBR system, and all invoices are fake. Do not use it for real tax work.
 
+The app sleeps when nobody has used it for 12 hours. Then press the button to wake it up, and wait a little.
+
+## The problem
+
+FBR refuses a tax invoice with a short code, such as 0099. The seller has to find out what it means, which field is wrong and what to write there. This app explains the code, suggests a fix, and changes nothing before a person approves it.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Invoice] --> B[Check<br>simulated FBR checker]
+    B -->|error code| C[Find the field]
+    C --> D{Who can know<br>the answer?}
+    D -->|one sure answer| E[Normal code]
+    D -->|a word from a list| F[AI chooses,<br>or is not sure]
+    D -->|nobody else| G[Ask the person]
+    E --> H[Person decides]
+    F --> H
+    G --> H
+    H -->|approve or type| B
+    H -->|reject| I[Stop, nothing saved]
+    B -->|no errors| J[Fixed file]
+```
+
+- **LangGraph** runs these steps and pauses at "Person decides". After every fix the whole invoice is checked again.
+- **Normal code** suggests fixes for 10 codes. The **AI** is asked for only 3, and it can only choose from a list. For the other 5, only a person can know the answer.
+- The app stops when the same error is still there after 3 tries.
+
+## Does the AI get it right?
+
+The final test had 20 invoices that were kept apart while the prompt was made. The AI got 14 questions, and each was asked 3 times (27 December 2026):
+
+| | Gemini (own computer) | Groq (online app) |
+|---|---|---|
+| Right, when there was one right answer | 27 of 27 | 27 of 27 |
+| "Not sure", when nobody could know | 15 of 15 | 13 of 15 |
+| **Wrong suggestions** (target 0) | **0 of 42** | **2 of 42** |
+
+- **The 2 wrong ones** were the same question: boxes sold by the "bundle". Groq changed the unit to pieces, but nobody knows how many pieces are in a bundle. The prompt was not changed after this, because then the test would no longer be hidden.
+- **Does the AI help?** The invoices had 23 errors. With normal code alone the person has to solve 16 of them. With the AI it is 7, and those 7 need a person anyway.
+- **It is a small test.** Read it as a check, not as proof.
+
+## Demo and real use
+
+This is a demo. A company that wants to use it for real work needs more:
+
+| | This demo | Real use |
+|---|---|---|
+| Checker | Simulated, with 18 of the 108 codes | FBR's own test system first, with a token from FBR |
+| Products, units and rates | 11 sample products | FBR's full lists, updated often |
+| AI | Free plan, fake data only | A paid plan with a data agreement, or a model on the company's own computer |
+| Access | Public page without login | Company login, and a record of who approved what |
+| Tax rules | Standard rate, reduced rate and 3rd schedule | All sale types, checked by a tax adviser |
+
 ## Try it
 
-You need Python 3.11 or newer. Open a terminal in this folder:
+The quickest way is the [online app](https://fbr-invoice-fixer.streamlit.app). To run it on your own computer, you need Python 3.11 or newer. Open a terminal in this folder:
 
 ```
 pip install -r requirements.txt
@@ -120,6 +176,7 @@ The hidden test had 15 questions for the AI. When sale types moved to normal cod
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
 - `fbr_fixer/data/help.json` and `more_help.json` have the steps for all 108 codes, for people who only have the code. When FBR adds a code, it must be added there.
 - `fbr_fixer/data/reference.json` holds small sample lists of products, units and rates.
+- `docs/` has the demo video and the build plan.
 - `examples/` has one good invoice and eight broken ones. The file name shows the first error.
 - `evals/` has 57 fake broken invoices with known answers, and the code that scores the AI with them.
 
@@ -138,5 +195,4 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 - `pillow` 13.0.0, which Streamlit installs, has a known problem (CVE-2026-137940) in a function for doing arithmetic with pictures. The app does not use that function and accepts no pictures. Update it when 13.1.0 is out.
 - At most 200 items in one invoice, and 500 characters in one field. A bigger invoice is refused, never shortened.
 - Excel files must use our template. PDF files and photos cannot be read.
-- The hidden test is small (13 questions for the AI), so its scores are a check, not proof.
 - Product, unit and rate lists are samples, not FBR's full lists.
