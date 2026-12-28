@@ -26,11 +26,17 @@ class Rule:
 class Help:
     """What a person can do about one error code, without giving us the invoice."""
 
+    title: str
+    meaning: str
+    page: int
     steps: list[str]
-    wrong: str  # an example; empty means the field is empty
-    right: str
-    tip: str  # where FBR's document is not clear
-    also: list[str]  # other codes with the same fix
+    field: str = ""  # its name in FBR's format, when there is one
+    where: str = ""  # the place in easy words; empty means the label of the field
+    item: bool = False
+    wrong: str = ""  # an example; empty means the field is empty, and two empty ones mean no example
+    right: str = ""
+    tip: str = ""  # where FBR's document is not clear
+    outside: bool = False  # the problem is often not in the invoice itself
 
 
 def _read(name: str) -> dict:
@@ -44,7 +50,13 @@ def load_rulebook() -> dict[str, Rule]:
 
 @cache
 def load_help() -> dict[str, Help]:
-    return {code: Help(**row) for code, row in _read("help.json")["help"].items()}
+    """Every code in FBR's document. The rule book has the codes that our checker knows, more_help.json has the rest."""
+    steps = _read("help.json")["help"]
+    rows = {code: {"title": r.title, "meaning": r.meaning, "page": r.page, "field": r.field, "item": r.level == "item"} | steps[code]
+            for code, r in load_rulebook().items()}
+    for code, row in _read("more_help.json")["help"].items():
+        rows[code] = rows[row["same"]] | {k: v for k, v in row.items() if k != "same"} if "same" in row else row
+    return {code: Help(**rows[code]) for code in sorted(rows)}
 
 
 @cache
@@ -60,9 +72,9 @@ def read_code(text: str) -> str:
     return found[0].zfill(4) if found else ""
 
 
-def help_code(code: str) -> str | None:
-    """The code whose help fits: itself, or the one with the same fix. None when we do not know the code."""
-    return next((known for known, help_ in load_help().items() if code == known or code in help_.also), None)
+def for_purchases(code: str) -> bool:
+    """FBR has its own list of codes for purchase invoices."""
+    return "0156" <= code <= "0177"
 
 
 @cache

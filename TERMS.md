@@ -5,7 +5,7 @@
 - Use only made-up invoices. Do not upload a real invoice, or the details of a real person or business.
 - The checker is a simulation with small sample lists. An invoice that passes here can still be refused by FBR.
 - Do not send a file from this app to FBR, and do not use it for real tax work. For that, ask a tax adviser.
-- The help for error codes explains FBR's published document in easy words. It covers only some codes, and it can be incomplete or out of date. Check with FBR or a tax adviser before you act.
+- The help for error codes explains FBR's published document in easy words. The steps are our own advice, not FBR's. It covers version 1.12 of that document, so it can be incomplete or out of date. Check with FBR or a tax adviser before you act.
 - The AI can be wrong. You decide about every change.
 - Please do not try to break the app or use up its limits. It can change or stop at any time.
 - The app is free and comes without any guarantee.

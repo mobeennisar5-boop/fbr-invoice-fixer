@@ -83,8 +83,23 @@ def test_the_same_fix_in_many_items_is_one_row():
         assert "Unit, items 1 to 50" in html and html.count("box") == 1
 
 
-@pytest.mark.parametrize("typed, words", [("52", "FBR error 0052"), ("0012", "0012 has the same fix as 0053"), ("0402", "no help for code 0402"),
+@pytest.mark.parametrize("typed, words", [("52", "FBR error 0052"), ("0012", "FBR error 0012"), ("0403", "no help for code 0403"), ("0403", "108 codes"),
+                                          ("0401", "often not in the invoice itself"), ("0160", "for purchase invoices"),
                                           ("abc", "not an error code"), ("<b>x</b>", "not an error code"), ("0091", "Leave it empty"), ("0009", "Empty")])
 def test_help_for_typed_codes(typed, words):
     html = screen.code_help(typed)
     assert words in html and "<b>x" not in html
+
+
+def test_help_page_of_every_code():
+    choices = screen.code_choices()
+    assert len(choices) == len(set(choices)) == 108
+    for choice in choices:
+        html = screen.code_help(choice)
+        assert f"FBR error {choice[:4]}" in html and "Where to look" in html, choice
+        assert ("field that FBR’s message names" in html) == (choice[:4] == "0300"), choice
+        assert "'" not in choice and "&#x27;" not in html, choice
+
+
+def test_an_example_only_when_there_is_one():
+    assert "Wrong" in screen.code_help("0088") and "Wrong" not in screen.code_help("0034")

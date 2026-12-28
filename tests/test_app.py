@@ -420,10 +420,10 @@ def test_code_help_needs_no_file_and_no_button(app):
 
 def test_every_code_in_the_list_shows_its_help(app):
     at = with_code(app, None)
-    assert len(at.selectbox(key="code").options) == 18
-    for option in at.selectbox(key="code").options:
+    assert len(at.selectbox(key="code").options) == 108
+    for option in at.selectbox(key="code").options[::9]:  # test_screen.py looks at all of them
         page = text(at.selectbox(key="code").set_value(option).run())
-        assert "How to fix it" in page and f"FBR error {option[:4]}" in page
+        assert "Where to look" in page and f"FBR error {option[:4]}" in page
 
 
 def test_going_back_from_the_code_help(app):

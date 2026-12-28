@@ -113,6 +113,7 @@ button[kind="secondary"] { color: #1D3FB8; border-color: #1D3FB8; }
 .sheet.help { gap: 18px; font-size: 17px; }
 .stHtml .sheet.help h3 { font-size: 17px; margin: 0 0 4px; }
 .sheet.help ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.sheet.help h3 + p + ol { margin-top: 6px; }
 .sheet.help a { color: #1D3FB8; }
 .sheet.help code { font-size: .9em; color: #35405F; overflow-wrap: anywhere; }
 .stHtml .sheet.help dl.facts { padding: 14px 0; border-top: 1px solid #C5CEDF; border-bottom: 1px solid #C5CEDF; }

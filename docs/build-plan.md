@@ -119,6 +119,8 @@ Before the public link, the five problems from the security audit are fixed one 
 - [x] 10.4: say "simulation" on the result and in the fixed files
 - [x] 10.5: lock the package versions, run the tests on GitHub, and show terms and privacy in the app
 - [x] 10.6: "I have an error code": the meaning and the fix for a code, without an invoice
+- [x] 10.7: the same help for all 108 codes in FBR's document, not only our 18
+- [ ] 10.8: tell the person when the total is wrong, and never send a house number to the AI
 
 Then:
 - [ ] Needs from Been: a GitHub repository and a Streamlit account.

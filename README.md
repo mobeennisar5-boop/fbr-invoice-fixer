@@ -19,7 +19,7 @@ streamlit run app.py
 
 The screen opens in your browser. Choose "Three mistakes" and press "Check this invoice". A red circle shows what is wrong, and blue shows what is fixed.
 
-If you already have an error code from FBR, press "I have an error code". The app shows what the code means, where to look and how to fix it, for 18 codes and 3 more with the same fix. It needs no invoice and no AI.
+If you already have an error code from FBR, press "I have an error code". The app shows what the code means, where to look and how to fix it, for all 108 codes in version 1.12 of FBR's document: 86 for sales and 22 for purchases. It needs no invoice and no AI. The app itself only fixes 18 of them.
 
 To use your own file, press "Use my own file" and download the Excel template. Type a made-up invoice over the example, save it, and upload it. The "Lists" page in the template shows the sellers, products and units that the practice checker knows. The fixed invoice comes back as Excel and as JSON. Both files start with "SIMULATION: not checked by FBR."
 
@@ -117,7 +117,7 @@ The hidden test had 15 questions for the AI. When sale types moved to normal cod
 - `fbr_fixer/ai.py` asks the AI to choose from a list, for 3 more error codes.
 - `fbr_fixer/graph.py` runs the steps with LangGraph. It pauses and asks a person before every change.
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
-- `fbr_fixer/data/help.json` has the steps to fix each code, for people who only have the code.
+- `fbr_fixer/data/help.json` and `more_help.json` have the steps for all 108 codes, for people who only have the code. When FBR adds a code, it must be added there.
 - `fbr_fixer/data/reference.json` holds small sample lists of products, units and rates.
 - `examples/` has one good invoice and eight broken ones. The file name shows the first error.
 - `evals/` has 57 fake broken invoices with known answers, and the code that scores the AI with them.

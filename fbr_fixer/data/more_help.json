@@ -1,0 +1,1007 @@
+{
+  "about": "Help for the 90 error codes in FBR's document (sections 7 and 8) that our checker does not know. The meaning is from the document, in our own words. The steps are our own advice. same: takes everything that is not given here from the help of another code. outside: the problem is often not in the invoice itself.",
+  "help": {
+    "0003": {
+      "page": 36,
+      "title": "The invoice type is missing or wrong",
+      "meaning": "The invoice type is empty, or it is not a type that FBR knows.",
+      "where": "Invoice type",
+      "field": "invoiceType",
+      "steps": [
+        "For a normal sale, type Sale Invoice.",
+        "To correct an earlier invoice, FBR's document allows Debit Note.",
+        "Copy the words exactly, and do not shorten them."
+      ],
+      "wrong": "Sale",
+      "right": "Sale Invoice",
+      "tip": "FBR's document speaks of credit notes in its error codes, but its list of invoice types only has Sale Invoice and Debit Note."
+    },
+    "0006": {
+      "page": 36,
+      "title": "FBR does not have the sale invoice",
+      "meaning": "You are adding tax withheld, but FBR did not find the sale invoice for it.",
+      "where": "The number of the sale invoice",
+      "steps": [
+        "Check the number of the sale invoice.",
+        "Check that FBR really accepted that sale invoice.",
+        "If it was never sent, send the sale invoice first."
+      ]
+    },
+    "0007": {
+      "page": 36,
+      "title": "The invoice type does not fit the registration number",
+      "meaning": "The type of this invoice does not agree with the registration number on it.",
+      "where": "Invoice type",
+      "field": "invoiceType",
+      "steps": [
+        "Check the invoice type. Is this a sale, or a note that corrects an earlier invoice?",
+        "Check the seller's and the buyer's number too.",
+        "Choose the type that this invoice really is, and send it again."
+      ],
+      "tip": "FBR's document is not clear here. Its short message says sale type, but its explanation says invoice type. So check both."
+    },
+    "0008": {
+      "page": 36,
+      "title": "The tax withheld is not a possible amount",
+      "meaning": "The tax withheld must be zero, or the same as the sales tax. Nothing in between is accepted.",
+      "where": "Tax withheld",
+      "field": "salesTaxWithheldAtSource",
+      "item": true,
+      "steps": [
+        "Compare the tax withheld with the sales tax of the same item.",
+        "If the buyer withheld nothing, type 0.",
+        "If the buyer withheld all of it, type the same amount as the sales tax. If it was only a part, ask your tax adviser."
+      ],
+      "wrong": "50, when the sales tax is 180",
+      "right": "0 or 180"
+    },
+    "0010": {
+      "page": 36,
+      "title": "The buyer's name is missing",
+      "meaning": "The name of the buyer is empty.",
+      "where": "Buyer's name",
+      "field": "buyerBusinessName",
+      "steps": [
+        "Ask the buyer for the name that is on the sales tax registration or CNIC.",
+        "Type it in the buyer's name field.",
+        "If the buyer did not give a name, ask your tax adviser what to type. Do not make up a name."
+      ]
+    },
+    "0011": {
+      "page": 36,
+      "same": "0003",
+      "title": "The invoice type is missing",
+      "meaning": "The invoice type is empty.",
+      "wrong": ""
+    },
+    "0012": {
+      "page": 36,
+      "same": "0053",
+      "title": "The buyer type is missing",
+      "meaning": "The buyer type is empty. It must be Registered or Unregistered.",
+      "wrong": ""
+    },
+    "0018": {
+      "page": 36,
+      "title": "The sales tax or FED amount is missing",
+      "meaning": "The field for sales tax, or for federal excise duty (FED) that is collected like sales tax, is empty.",
+      "where": "Sales tax",
+      "field": "salesTaxApplicable",
+      "item": true,
+      "steps": [
+        "Calculate the tax for this item from its rate.",
+        "Type it as a plain number.",
+        "If the tax is really zero, type 0. Do not leave the field empty."
+      ],
+      "right": "180",
+      "tip": "The example is for a sale of 1,000 at 18%."
+    },
+    "0020": {
+      "page": 36,
+      "same": "0046",
+      "title": "The tax rate is missing",
+      "meaning": "The tax rate is empty.",
+      "wrong": ""
+    },
+    "0021": {
+      "page": 36,
+      "title": "The sales value or the quantity is missing",
+      "meaning": "The sales value without tax, or the quantity, is empty.",
+      "where": "Sales value and quantity",
+      "item": true,
+      "steps": [
+        "Check both fields. This one code is for both.",
+        "Take the missing number from your bill or your stock record.",
+        "Type a plain number. The sales value is the price without sales tax."
+      ],
+      "right": "1000"
+    },
+    "0022": {
+      "page": 37,
+      "title": "The tax withheld is missing",
+      "meaning": "The field for sales tax withheld at source is empty. This is tax that the buyer keeps back and pays to FBR.",
+      "where": "Tax withheld",
+      "field": "salesTaxWithheldAtSource",
+      "item": true,
+      "steps": [
+        "Ask the buyer if sales tax was withheld on this sale.",
+        "If yes, type the amount.",
+        "If nothing was withheld, type 0. Do not leave the field empty."
+      ],
+      "right": "0"
+    },
+    "0023": {
+      "page": 37,
+      "title": "The sales tax is missing",
+      "meaning": "The sales tax field is empty.",
+      "where": "Sales tax",
+      "field": "salesTaxApplicable",
+      "item": true,
+      "steps": [
+        "Calculate the tax. For most goods it is: sales value without tax x tax rate.",
+        "Type it as a plain number, without Rs and commas.",
+        "If the tax is really zero, type 0. Do not leave the field empty."
+      ],
+      "right": "180",
+      "tip": "The example is for a sale of 1,000 at 18%."
+    },
+    "0024": {
+      "page": 37,
+      "same": "0022"
+    },
+    "0026": {
+      "page": 37,
+      "title": "The number of the original invoice is missing",
+      "meaning": "This is a debit or credit note, so FBR needs the number of the invoice that it corrects.",
+      "where": "Original invoice number",
+      "field": "invoiceRefNo",
+      "steps": [
+        "Find the original invoice, and the number that FBR gave it.",
+        "Copy the whole number: 22 digits if the seller uses an NTN, 28 if the seller uses a CNIC.",
+        "If this is a normal sale and not a note, correct the invoice type."
+      ],
+      "tip": "FBR's document asks for this number only for a debit note in its list of fields, but this code names credit notes too."
+    },
+    "0027": {
+      "page": 37,
+      "title": "The reason for the note is missing",
+      "meaning": "A debit or credit note needs a reason.",
+      "where": "Reason of the note",
+      "steps": [
+        "Find the reason field in your invoice software.",
+        "Choose the real reason, such as goods returned or a wrong price.",
+        "If you choose Others, write a remark too. See code 0028."
+      ],
+      "tip": "FBR's document has no field for this in its sale invoice format. Look for it in your invoice software or on FBR's website."
+    },
+    "0028": {
+      "page": 37,
+      "title": "The remark is missing",
+      "meaning": "The reason of the note is Others, so FBR needs a remark that explains it.",
+      "where": "Remarks of the note",
+      "steps": [
+        "Write in one short sentence why the note was made.",
+        "Or choose a reason from the list, if one fits better.",
+        "Send the note again."
+      ],
+      "tip": "FBR's document has no field for this in its sale invoice format. Look for it in your invoice software or on FBR's website."
+    },
+    "0029": {
+      "page": 37,
+      "title": "The note is older than the invoice",
+      "meaning": "A debit or credit note cannot have a date before the invoice that it corrects.",
+      "where": "Invoice date",
+      "field": "invoiceDate",
+      "steps": [
+        "Compare the date of the note with the date of the original invoice.",
+        "Correct the date that is wrong. The same day is allowed.",
+        "Check that the number of the original invoice is right too."
+      ],
+      "wrong": "2025-04-20, for an invoice of 2025-04-21",
+      "right": "2025-04-21 or later"
+    },
+    "0030": {
+      "page": 37,
+      "title": "This buyer type is not allowed for this date",
+      "meaning": "The type Unregistered Distributor is not allowed before a date that is set in FBR's system.",
+      "where": "Buyer type and invoice date",
+      "steps": [
+        "Check the invoice date.",
+        "Check that the buyer is really an unregistered distributor.",
+        "If both are right, ask FBR from which date this type is allowed. Do not change the date only to avoid the error."
+      ],
+      "tip": "FBR's document does not say which date it is.",
+      "outside": true
+    },
+    "0031": {
+      "page": 37,
+      "same": "0023"
+    },
+    "0032": {
+      "page": 37,
+      "title": "Only government offices can do this",
+      "meaning": "Without a sale invoice, tax withheld can only be added by a government office or a holder of an FTN (Free Tax Number).",
+      "where": "Your FBR account",
+      "steps": [
+        "If there is a sale invoice, add the tax withheld to that invoice.",
+        "Check that you are signed in with the right registration.",
+        "If you have an FTN and still see this code, ask FBR."
+      ],
+      "outside": true
+    },
+    "0034": {
+      "page": 37,
+      "title": "The note is too late",
+      "meaning": "FBR accepts a debit or credit note only within 180 days of the original invoice.",
+      "where": "The date of the note and of the original invoice",
+      "steps": [
+        "Check both dates. A typing mistake can make the time look longer.",
+        "Check that the number of the original invoice is right.",
+        "If more than 180 days have really passed, ask FBR or your tax adviser what you can do. Do not change a date only to get the note accepted."
+      ],
+      "outside": true
+    },
+    "0035": {
+      "page": 37,
+      "same": "0029"
+    },
+    "0036": {
+      "page": 37,
+      "title": "The credit note is bigger than the invoice",
+      "meaning": "The sales value of the credit notes is more than the sales value of the original invoice.",
+      "where": "Sales value",
+      "field": "valueSalesExcludingST",
+      "item": true,
+      "steps": [
+        "Add up all credit notes for this invoice, not only this one.",
+        "Compare the sum with the sales value of the original invoice.",
+        "Correct the value of this note, or the number of the original invoice."
+      ],
+      "wrong": "1200, for an invoice of 1000",
+      "right": "1000 or less",
+      "tip": "That earlier credit notes count too is our own reading of FBR's message."
+    },
+    "0037": {
+      "page": 37,
+      "title": "The credit note has too much tax withheld",
+      "meaning": "The tax withheld on the credit note is more than on the original invoice.",
+      "where": "Tax withheld",
+      "field": "salesTaxWithheldAtSource",
+      "item": true,
+      "steps": [
+        "Find the tax withheld on the original invoice.",
+        "Compare it with this note, together with any earlier notes.",
+        "Correct the amount. It cannot be more than on the original invoice."
+      ],
+      "wrong": "200, for an invoice with 180",
+      "right": "180 or less"
+    },
+    "0039": {
+      "page": 37,
+      "title": "The tax withheld does not match the sale invoice",
+      "meaning": "For registered users, the details of the tax withheld must be the same as on the sale invoice.",
+      "where": "The sale invoice, and your entry for the tax withheld",
+      "steps": [
+        "Open the sale invoice next to your entry.",
+        "Compare the invoice number, the date, both registration numbers and the amounts.",
+        "Correct what is different."
+      ],
+      "tip": "FBR's document is not clear here. Its message says that the sale invoice does not exist, but its explanation says that the details must match."
+    },
+    "0041": {
+      "page": 37,
+      "title": "The invoice number is missing",
+      "meaning": "The invoice number is empty.",
+      "where": "Invoice number",
+      "steps": [
+        "Find the invoice number on your bill or in your software.",
+        "Type it exactly as it is.",
+        "Use letters, digits and dashes only, such as Inv-001."
+      ],
+      "right": "Inv-001",
+      "tip": "FBR's document has no field for this in its sale invoice format. Look for it in your invoice software or on FBR's website."
+    },
+    "0042": {
+      "page": 38,
+      "title": "The invoice date is missing",
+      "meaning": "The invoice date is empty.",
+      "where": "Invoice date",
+      "field": "invoiceDate",
+      "steps": [
+        "Type the date of the sale.",
+        "Write the year first, then the month, then the day, such as 2025-04-21.",
+        "Do not use today's date if the sale was on another day."
+      ],
+      "right": "2025-04-21"
+    },
+    "0043": {
+      "page": 38,
+      "same": "0005",
+      "title": "The invoice date is not valid",
+      "meaning": "FBR cannot accept this date. It may not exist, or it is written the wrong way.",
+      "wrong": "2025-02-30",
+      "right": "2025-02-28",
+      "steps": [
+        "Check that the day exists. For example, 30 February does not.",
+        "Write the year first, then the month, then the day, with dashes between them.",
+        "Take the right date from the original bill. Do not guess it."
+      ],
+      "tip": ""
+    },
+    "0044": {
+      "page": 38,
+      "same": "0019"
+    },
+    "0050": {
+      "page": 38,
+      "same": "0008",
+      "title": "The tax withheld is wrong for a cotton ginner",
+      "meaning": "For the sale type Cotton Ginners, the tax withheld must be zero, or the same as the sales tax."
+    },
+    "0055": {
+      "page": 38,
+      "same": "0022",
+      "title": "The tax withheld is missing or not a proper number",
+      "meaning": "The amount that a withholding agent kept back is empty, or it is not written as a number.",
+      "wrong": "Rs 180",
+      "right": "180"
+    },
+    "0056": {
+      "page": 38,
+      "title": "The buyer is not in the steel sector",
+      "meaning": "This sale is for the steel sector, but FBR does not have the buyer in that sector.",
+      "where": "Buyer's number and sale type",
+      "steps": [
+        "Check the buyer's number.",
+        "Check the sale type. If this is not a steel sale, choose the right one.",
+        "If both are right, the buyer has to ask FBR about the steel sector registration."
+      ],
+      "outside": true
+    },
+    "0057": {
+      "page": 38,
+      "title": "FBR does not have the original invoice",
+      "meaning": "The note names an original invoice, but FBR did not find an invoice with that number.",
+      "where": "Original invoice number",
+      "field": "invoiceRefNo",
+      "steps": [
+        "Copy the number again from the original invoice. Do not type it by hand.",
+        "Use the number that FBR gave, not your own bill number.",
+        "Check that FBR really accepted the original invoice."
+      ]
+    },
+    "0064": {
+      "page": 39,
+      "title": "This invoice already has a credit note",
+      "meaning": "A credit note is already linked to this invoice, and FBR does not accept a second one.",
+      "where": "Original invoice number",
+      "field": "invoiceRefNo",
+      "steps": [
+        "Look for the earlier credit note in your software. Maybe this note was sent before.",
+        "If the number of the original invoice is wrong, correct it.",
+        "If you really need another correction, ask FBR or your tax adviser how to do it."
+      ],
+      "outside": true
+    },
+    "0067": {
+      "page": 39,
+      "title": "The debit note has too much sales tax",
+      "meaning": "The sales tax on the debit note is more than the sales tax on the original invoice.",
+      "where": "Sales tax",
+      "field": "salesTaxApplicable",
+      "item": true,
+      "steps": [
+        "Find the sales tax of the original invoice.",
+        "Calculate the tax of the note again: value of the note x tax rate.",
+        "Correct the amount, or the number of the original invoice."
+      ],
+      "wrong": "200, for an invoice with 180",
+      "right": "180 or less"
+    },
+    "0068": {
+      "page": 39,
+      "title": "The credit note has too little sales tax",
+      "meaning": "The sales tax on the credit note is less than the rate of the original invoice gives.",
+      "where": "Sales tax",
+      "field": "salesTaxApplicable",
+      "item": true,
+      "steps": [
+        "Use the same tax rate as on the original invoice.",
+        "Calculate: value of the note x that rate. For 500 at 18% the tax is 90.",
+        "Correct the sales tax of the note."
+      ],
+      "wrong": "50",
+      "right": "90",
+      "tip": "FBR's document does not show how it compares the two. This is our own reading."
+    },
+    "0070": {
+      "page": 39,
+      "title": "Tax withheld needs a registered user",
+      "meaning": "Tax withheld is only allowed when the user is registered for sales tax.",
+      "where": "Buyer's number and buyer type",
+      "steps": [
+        "Check the buyer type and the buyer's number.",
+        "If the buyer is registered, correct them.",
+        "If the buyer is really not registered, ask your tax adviser. Do not change the buyer type only to avoid the error."
+      ],
+      "tip": "FBR's document is not clear here. Its message speaks of the buyer, but its explanation speaks of the user."
+    },
+    "0071": {
+      "page": 39,
+      "title": "You may not add this note",
+      "meaning": "FBR allows credit notes only for certain users, and this account is not one of them.",
+      "where": "Your FBR account",
+      "steps": [
+        "Check that you chose the right invoice type.",
+        "Ask FBR or PRAL if your account may add credit notes.",
+        "Ask your tax adviser how to correct the invoice in another way."
+      ],
+      "tip": "FBR's document does not say which users are allowed.",
+      "outside": true
+    },
+    "0077": {
+      "page": 39,
+      "title": "The SRO or schedule number is missing",
+      "meaning": "FBR needs the number of the SRO (a government notice) or of the schedule that gives this item its tax rate.",
+      "where": "SRO or schedule number",
+      "field": "sroScheduleNo",
+      "item": true,
+      "steps": [
+        "Check the rate and the sale type first. Rates other than the standard rate often need this number.",
+        "Choose the SRO or schedule from the list in your invoice software.",
+        "If you are not sure, ask your tax adviser. Do not type a guess."
+      ]
+    },
+    "0078": {
+      "page": 39,
+      "title": "The item number of the SRO is missing",
+      "meaning": "FBR needs the serial number that your product has inside the SRO or schedule.",
+      "where": "SRO item number",
+      "field": "sroItemSerialNo",
+      "item": true,
+      "steps": [
+        "Check that the SRO or schedule number is right, because the serial number belongs to it.",
+        "Find your product in that SRO or schedule, and take its serial number from there.",
+        "It is not the line number of the item on your invoice."
+      ]
+    },
+    "0079": {
+      "page": 39,
+      "title": "The 5% rate is not allowed for this value",
+      "meaning": "When the sales value without tax is more than 20,000, FBR does not accept the 5% rate.",
+      "where": "Tax rate and sales value",
+      "item": true,
+      "steps": [
+        "Check the sales value. Is there a zero too many?",
+        "If the value is right, find the rate that applies above 20,000. If you are not sure, ask your tax adviser. Do not type a guess.",
+        "Do not split one sale into smaller ones to stay under the limit."
+      ],
+      "tip": "FBR's document does not say for which sale types this is."
+    },
+    "0080": {
+      "page": 39,
+      "title": "The further tax is missing",
+      "meaning": "The further tax field is empty, but FBR needs it here.",
+      "where": "Further tax",
+      "field": "furtherTax",
+      "item": true,
+      "steps": [
+        "Check the buyer type first. Further tax is usually for sales to buyers who are not registered.",
+        "Ask your tax adviser if it applies to this sale, and at which rate.",
+        "Type the amount. If no further tax applies, type 0."
+      ],
+      "tip": "FBR's document does not say when this field is needed, or how to calculate it."
+    },
+    "0081": {
+      "page": 39,
+      "title": "\"Input credit not allowed\" is missing",
+      "meaning": "The field \"Input credit not allowed\" is empty. It is about tax on your purchases that you may not take back.",
+      "where": "Input credit not allowed",
+      "steps": [
+        "Find this field in your software or on FBR's website.",
+        "If you are not sure, ask your tax adviser. Do not type a guess.",
+        "Fill the field, and send the invoice again."
+      ],
+      "tip": "FBR's document has no field for this in its sale invoice format. Look for it in your invoice software or on FBR's website."
+    },
+    "0082": {
+      "page": 39,
+      "title": "The seller is not registered for sales tax",
+      "meaning": "FBR did not find a sales tax registration for the seller's number.",
+      "where": "Seller's number",
+      "field": "sellerNTNCNIC",
+      "steps": [
+        "Compare every digit with the seller's own sales tax registration.",
+        "Correct the number if a digit is wrong.",
+        "If the number is right, the registration itself is the problem. Ask FBR or your tax adviser."
+      ]
+    },
+    "0083": {
+      "page": 39,
+      "title": "The seller's number does not match",
+      "meaning": "The seller's number on the invoice is not the same as the number FBR has.",
+      "where": "Seller's number",
+      "field": "sellerNTNCNIC",
+      "steps": [
+        "Compare the number with the seller's sales tax registration.",
+        "Check that your software is set up with the same number that you send.",
+        "Correct the number that is wrong."
+      ],
+      "tip": "FBR's document does not say what it compares the number with."
+    },
+    "0085": {
+      "page": 39,
+      "title": "The total value of sales is missing",
+      "meaning": "The total value is empty. FBR's document says it is needed only for PFAD, a product of palm oil.",
+      "where": "Total with tax",
+      "field": "totalValues",
+      "item": true,
+      "steps": [
+        "Check that this sale is really PFAD. If not, check the product code and the sale type.",
+        "Add the values and the taxes of the item.",
+        "Type the total as a plain number."
+      ]
+    },
+    "0086": {
+      "page": 39,
+      "title": "Your account has no licence for this",
+      "meaning": "This is only for holders of a licence under the Export Facilitation Scheme (EFS) who imported compressor scrap in the last 12 months.",
+      "where": "Sale type and product code",
+      "steps": [
+        "Check the sale type and the product code. Maybe they were chosen by mistake.",
+        "Check that you are signed in with the registration that has the licence.",
+        "If you have the licence and imported in the last 12 months, ask FBR."
+      ],
+      "outside": true
+    },
+    "0087": {
+      "page": 39,
+      "title": "The petroleum levy rates are not set up",
+      "meaning": "The rates for the petroleum levy are missing or wrong in the system.",
+      "where": "The settings of your invoice software",
+      "steps": [
+        "Check the petroleum levy rates in the settings of your software.",
+        "Correct them with the rates that apply on the date of the sale.",
+        "Contact FBR, PRAL or the company that made your invoice software, and give them this code."
+      ],
+      "tip": "FBR's document does not say if these are the rates in your software or in FBR's own system.",
+      "outside": true
+    },
+    "0088": {
+      "page": 39,
+      "title": "The invoice number has a sign that is not allowed",
+      "meaning": "An invoice number may only have letters, digits and dashes. A dash must be between letters or digits.",
+      "where": "Invoice number",
+      "steps": [
+        "Remove spaces, slashes, dots and other signs.",
+        "Do not start or end with a dash.",
+        "Check that the new number is not used by another invoice."
+      ],
+      "wrong": "Inv/001",
+      "right": "Inv-001",
+      "tip": "FBR's document has no field for this in its sale invoice format. Look for it in your invoice software or on FBR's website."
+    },
+    "0089": {
+      "page": 39,
+      "title": "The excise duty (FED) is missing",
+      "meaning": "The field for federal excise duty (FED) is empty, but FBR needs it here.",
+      "where": "FED",
+      "field": "fedPayable",
+      "item": true,
+      "steps": [
+        "Find out if excise duty applies to this product. Most goods do not have it.",
+        "If it applies, type the amount as a plain number.",
+        "If it does not apply, check that the product code and the sale type are right, and type 0."
+      ],
+      "tip": "FBR's document does not say for which products this field is needed."
+    },
+    "0092": {
+      "page": 39,
+      "same": "0013",
+      "title": "The sale type is missing or not known",
+      "tip": "FBR's explanation says purchase type here, but its message says sale type."
+    },
+    "0093": {
+      "page": 39,
+      "title": "Manufacturers may not use this sale type",
+      "meaning": "FBR does not allow this sale type for a business that is registered as a manufacturer.",
+      "where": "Sale type",
+      "field": "saleType",
+      "item": true,
+      "steps": [
+        "Check that the sale type is really right for this product.",
+        "Choose a sale type that a manufacturer may use. Your invoice software may show them in a list.",
+        "If you are not a manufacturer, ask FBR to check the business type in your registration."
+      ],
+      "tip": "FBR's document does not list which sale types manufacturers may not use."
+    },
+    "0095": {
+      "page": 39,
+      "title": "The extra tax is missing",
+      "meaning": "The extra tax field is empty, but FBR needs it for this sale.",
+      "where": "Extra tax",
+      "field": "extraTax",
+      "item": true,
+      "steps": [
+        "Check the sale type first. Most sale types do not have extra tax.",
+        "Ask your tax adviser if extra tax applies to this product, and how much.",
+        "Type the amount as a plain number."
+      ],
+      "tip": "FBR's document does not say when extra tax is needed. Code 0091 is the opposite: there the field must be empty."
+    },
+    "0096": {
+      "page": 40,
+      "title": "The unit must be KWH",
+      "meaning": "For this product code, FBR only accepts KWH, the unit for electricity.",
+      "where": "Unit",
+      "field": "uoM",
+      "item": true,
+      "steps": [
+        "Check the product code. Is this really electricity?",
+        "If yes, choose KWH as the unit, and type the electricity units as the quantity.",
+        "If no, correct the product code."
+      ],
+      "wrong": "KG",
+      "right": "KWH"
+    },
+    "0097": {
+      "page": 40,
+      "title": "The unit must be KG",
+      "meaning": "For this item, FBR only accepts KG as the unit.",
+      "where": "Unit",
+      "field": "uoM",
+      "item": true,
+      "steps": [
+        "Check that the product code and the sale type are right.",
+        "Change the unit to KG.",
+        "Change the quantity too, to the real weight in KG. 5 bags are not 5 KG."
+      ],
+      "wrong": "Bag",
+      "right": "KG",
+      "tip": "FBR's document does not say for which products this is."
+    },
+    "0098": {
+      "page": 40,
+      "title": "The quantity is missing",
+      "meaning": "The quantity, or the number of electricity units, is empty.",
+      "where": "Quantity",
+      "field": "quantity",
+      "item": true,
+      "steps": [
+        "Take the quantity from your bill, or the units from the electricity meter.",
+        "Type a plain number, and put the unit in its own field.",
+        "Check that the quantity belongs to this unit."
+      ],
+      "wrong": "10 KG",
+      "right": "10"
+    },
+    "0100": {
+      "page": 40,
+      "title": "The sale type does not fit a cotton ginner sale",
+      "meaning": "The sale type Cotton Ginners is only for registered buyers.",
+      "where": "Sale type and buyer type",
+      "item": true,
+      "steps": [
+        "Check the sale type. Is this really a sale by a cotton ginner?",
+        "If yes, check that the buyer is registered and that the number is right.",
+        "If no, choose the right sale type."
+      ],
+      "tip": "FBR's document is not clear here. Its message speaks of the buyer, but its explanation says that registered users can only add sales of the type Cotton Ginners."
+    },
+    "0101": {
+      "page": 40,
+      "title": "A steel sale needs another sale type",
+      "meaning": "For the steel sector, FBR wants the sale type for toll manufacturing. That means work on goods that belong to someone else.",
+      "where": "Sale type",
+      "field": "saleType",
+      "item": true,
+      "steps": [
+        "Check that this sale is really for the steel sector.",
+        "If yes, choose the sale type for toll manufacturing from the list in your software.",
+        "If no, check the product code and the buyer's number."
+      ]
+    },
+    "0103": {
+      "page": 40,
+      "title": "The tax for potassium chlorate does not match",
+      "meaning": "Potassium chlorate has its own way to calculate the tax, and the amount does not agree with it.",
+      "where": "Sales tax",
+      "field": "salesTaxApplicable",
+      "item": true,
+      "steps": [
+        "Look at the rate. FBR's document has an example of a rate with two parts: 18% and also 60 rupees per kilogram.",
+        "For a rate like that, calculate both parts and add them. For 1,000 and 10 KG: 180 + 600 = 780.",
+        "Check that the quantity is in KG, and check today's rate with your tax adviser."
+      ],
+      "wrong": "180",
+      "right": "780",
+      "tip": "FBR's document does not print the formula for this code. That it uses the two-part rate is our own reading."
+    },
+    "0105": {
+      "page": 40,
+      "title": "The sales tax does not match the quantity",
+      "meaning": "This rate is an amount for each unit, and the sales tax does not agree with the quantity.",
+      "where": "Sales tax and quantity",
+      "item": true,
+      "steps": [
+        "Calculate: quantity x tax for one unit. For 10 KG at 60 rupees per KG the tax is 600.",
+        "Check that the unit is the same one that the rate is for.",
+        "Type the result in the sales tax field, and check the total."
+      ],
+      "wrong": "180",
+      "right": "600",
+      "tip": "FBR's document does not print the formula. 60 rupees per KG is only an example."
+    },
+    "0106": {
+      "page": 40,
+      "title": "The buyer is not registered for sales tax",
+      "meaning": "FBR did not find a sales tax registration for the buyer's number.",
+      "where": "Buyer's number and buyer type",
+      "steps": [
+        "Ask the buyer to confirm the NTN, and compare every digit.",
+        "If the buyer is really not registered for sales tax, set the buyer type to Unregistered.",
+        "The buyer type can change the tax, so check the tax again. Do not change the type only to avoid the error."
+      ]
+    },
+    "0107": {
+      "page": 40,
+      "title": "The buyer's number does not match",
+      "meaning": "The buyer's number on the invoice is not the same as the number FBR has.",
+      "where": "Buyer's number",
+      "field": "buyerNTNCNIC",
+      "steps": [
+        "Ask the buyer for the NTN or CNIC again.",
+        "Compare every digit, and correct the wrong one.",
+        "Check that the name and the number belong to the same buyer."
+      ],
+      "tip": "FBR's document does not say what it compares the number with."
+    },
+    "0108": {
+      "page": 40,
+      "same": "0001",
+      "title": "The seller's number is not valid",
+      "meaning": "The seller's NTN or registration number is not valid."
+    },
+    "0109": {
+      "page": 40,
+      "title": "The invoice type does not fit this invoice",
+      "meaning": "The type that was chosen is not the right one for this invoice number.",
+      "where": "Invoice type",
+      "field": "invoiceType",
+      "steps": [
+        "Check if this is a sale or a note that corrects an earlier invoice.",
+        "Choose the type that it really is.",
+        "For a note, check the number of the original invoice too."
+      ],
+      "tip": "FBR's document does not say which types do not go together."
+    },
+    "0111": {
+      "page": 40,
+      "title": "The purchase type does not fit this invoice",
+      "meaning": "The purchase type that was chosen is not the right one for this invoice number.",
+      "where": "Purchase type",
+      "steps": [
+        "Open the invoice in your software and find the purchase type.",
+        "Compare it with what the seller wrote as the sale type.",
+        "Choose the type that really fits, and send it again."
+      ],
+      "tip": "FBR's document has no field for this in its sale invoice format. Look for it in your invoice software or on FBR's website."
+    },
+    "0113": {
+      "page": 40,
+      "same": "0005",
+      "title": "FBR cannot read the date",
+      "tip": "FBR's short message asks for a date like 21-Apr-25, but its explanation asks for 2025-04-21. All its examples use 2025-04-21."
+    },
+    "0156": {
+      "page": 42,
+      "same": "0002",
+      "title": "The registration number is not accepted",
+      "meaning": "The NTN or registration number is empty or not valid.",
+      "where": "The registration number (NTN or CNIC)",
+      "field": "",
+      "steps": [
+        "Check which number is meant. On a purchase it can be the seller's or your own.",
+        "Remove dashes, spaces and letters, and count the digits: 13 for a CNIC, 7 or 9 for an NTN.",
+        "If the count is wrong, ask the owner of the number. Do not add or remove a digit yourself."
+      ],
+      "tip": "FBR's document does not say whose number this is."
+    },
+    "0157": {
+      "page": 42,
+      "title": "The buyer is not registered for sales tax",
+      "meaning": "FBR did not find a sales tax registration for the buyer's number. On a purchase, the buyer is you.",
+      "where": "Buyer's number",
+      "steps": [
+        "Compare your own number on the invoice with your sales tax registration.",
+        "If a digit is wrong, ask the seller to correct it.",
+        "If the number is right, ask FBR or your tax adviser about your registration."
+      ]
+    },
+    "0158": {
+      "page": 42,
+      "same": "0107",
+      "steps": [
+        "On a purchase, the buyer is you. Compare the number with your own registration.",
+        "If a digit is wrong, ask the seller to correct it.",
+        "Check that you are signed in with the same registration."
+      ],
+      "field": ""
+    },
+    "0159": {
+      "page": 42,
+      "title": "A seller with an FTN is not allowed here",
+      "meaning": "The seller has an FTN (Free Tax Number, mostly for government offices), and FBR does not allow such a seller on a purchase.",
+      "where": "Seller's number",
+      "steps": [
+        "Check the seller's number. Maybe an FTN was typed in place of an NTN.",
+        "Ask the seller for the right number.",
+        "If the seller only has an FTN, ask your tax adviser how to record this purchase."
+      ],
+      "outside": true
+    },
+    "0160": {
+      "page": 42,
+      "same": "0010",
+      "field": "",
+      "steps": [
+        "On a purchase, the buyer is you. Use the name on your own sales tax registration.",
+        "Type it in the buyer's name field.",
+        "If the seller left it out, ask the seller to correct the invoice."
+      ]
+    },
+    "0161": {
+      "page": 42,
+      "same": "0029",
+      "title": "The date is before the sale invoice",
+      "meaning": "The date cannot be before the date of the original sale invoice.",
+      "field": "",
+      "steps": [
+        "Compare your date with the date on the seller's invoice.",
+        "Correct the date that is wrong. The same day is allowed.",
+        "If the seller's date is wrong, ask the seller to correct it."
+      ]
+    },
+    "0162": {
+      "page": 42,
+      "same": "0013",
+      "where": "Sale type",
+      "field": ""
+    },
+    "0163": {
+      "page": 42,
+      "same": "0093",
+      "field": ""
+    },
+    "0164": {
+      "page": 42,
+      "same": "0096",
+      "field": ""
+    },
+    "0165": {
+      "page": 42,
+      "same": "0097",
+      "field": ""
+    },
+    "0166": {
+      "page": 42,
+      "same": "0098",
+      "field": ""
+    },
+    "0167": {
+      "page": 42,
+      "title": "The sales value is missing or not valid",
+      "meaning": "The sales value without tax is empty, or it is not a proper number.",
+      "where": "Sales value",
+      "item": true,
+      "steps": [
+        "Take the value without sales tax from the seller's invoice.",
+        "Type a plain number, without Rs and commas.",
+        "Do not type the total with tax here."
+      ],
+      "wrong": "Rs 1,000",
+      "right": "1000"
+    },
+    "0168": {
+      "page": 42,
+      "title": "The purchase type does not fit a cotton ginner",
+      "meaning": "For this entry FBR only allows the purchase type Cotton Ginners, and only for registered users.",
+      "where": "Purchase type",
+      "steps": [
+        "Check the purchase type. Did you really buy from a cotton ginner?",
+        "If yes, check that your own number is right and registered.",
+        "If no, choose the right purchase type."
+      ]
+    },
+    "0169": {
+      "page": 42,
+      "same": "0032",
+      "title": "Only government offices can do this",
+      "meaning": "Without a purchase invoice, tax withheld can only be added by a government office or a holder of an FTN (Free Tax Number).",
+      "steps": [
+        "If there is a purchase invoice, add the tax withheld to that invoice.",
+        "Check that you are signed in with the right registration.",
+        "If you have an FTN and still see this code, ask FBR."
+      ]
+    },
+    "0170": {
+      "page": 42,
+      "same": "0079",
+      "field": ""
+    },
+    "0171": {
+      "page": 42,
+      "same": "0086"
+    },
+    "0172": {
+      "page": 43,
+      "same": "0087"
+    },
+    "0173": {
+      "page": 43,
+      "same": "0088",
+      "tip": "",
+      "steps": [
+        "Look at the number on the seller's invoice.",
+        "Type it with letters, digits and dashes only. Do not start or end with a dash.",
+        "If the seller's number has other signs, ask the seller which number was sent to FBR."
+      ]
+    },
+    "0174": {
+      "page": 43,
+      "same": "0023",
+      "field": "",
+      "steps": [
+        "Take the sales tax from the seller's invoice.",
+        "Type it as a plain number, without Rs and commas.",
+        "If the tax is really zero, type 0. Do not leave the field empty."
+      ]
+    },
+    "0175": {
+      "page": 43,
+      "same": "0090",
+      "where": "Retail price",
+      "field": ""
+    },
+    "0176": {
+      "page": 43,
+      "same": "0022",
+      "field": "",
+      "steps": [
+        "Check if you withheld sales tax on this purchase.",
+        "If yes, type the amount.",
+        "If nothing was withheld, type 0. Do not leave the field empty."
+      ]
+    },
+    "0177": {
+      "page": 43,
+      "same": "0080",
+      "field": ""
+    },
+    "0401": {
+      "page": 41,
+      "title": "FBR has no permission for this seller's number",
+      "meaning": "FBR needs a valid access token (a digital key) for the seller's number, and it did not find one.",
+      "where": "Seller's number, and the token in your invoice software",
+      "steps": [
+        "Check the number first: 13 digits for a CNIC or 7 digits for an NTN, without dashes.",
+        "If the number is right, check that your software uses the token that was given for this business, and that it has not expired.",
+        "Contact FBR, PRAL or the company that made your invoice software, and give them this code. Never send the token itself in a chat or email."
+      ],
+      "outside": true
+    },
+    "0402": {
+      "page": 41,
+      "title": "FBR has no permission for this buyer's number",
+      "meaning": "FBR needs a valid access token (a digital key) for the buyer's number, and it did not find one.",
+      "where": "Buyer's number, and the token in your invoice software",
+      "steps": [
+        "Check the number first: 13 digits for a CNIC or 7 digits for an NTN, without dashes.",
+        "If the number is right, check that your software uses the token that was given for this business, and that it has not expired.",
+        "Contact FBR, PRAL or the company that made your invoice software, and give them this code. Never send the token itself in a chat or email."
+      ],
+      "tip": "FBR's document asks for a token for the buyer too, but does not explain why.",
+      "outside": true
+    }
+  }
+}

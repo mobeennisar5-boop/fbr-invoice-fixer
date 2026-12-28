@@ -8,7 +8,7 @@ from html import escape
 from typing import Any
 
 from .ai import MAX_NEW_QUESTIONS
-from .rulebook import help_code, load_help, load_rulebook, load_source, read_code
+from .rulebook import for_purchases, load_help, load_rulebook, load_source, read_code
 
 PAUSE = 1.1  # seconds, so the person can see what was approved before the next question comes
 PIECES = "Numbers, pieces, units"
@@ -203,38 +203,47 @@ def _fixed(change: Change, fresh: bool, short: bool = False) -> str:
 
 
 def code_choices() -> list[str]:
-    return [f"{code}: {rule.title}" for code, rule in load_rulebook().items()]
+    return [f"{code}: {_curly(h.title)}{' (purchase)' if for_purchases(code) else ''}" for code, h in load_help().items()]
 
 
 def code_help(text: str) -> str:
     """The page for one error code. text is what the person chose or typed."""
-    typed = read_code(text)
-    code = help_code(typed)
+    code = read_code(text)
     source, url = load_source()
     document = f'<a href="{url}" target="_blank" rel="noopener">{escape(source)}</a>'
-    if code is None:
-        what = f"We have no help for code {typed}" if typed else "That is not an error code"
-        why = f"We know {len(load_rulebook())} codes, and we do not guess about others." if typed else "A code has four digits, such as 0052."
-        return f'<section class="sheet help"><h2>{what}</h2><p>{why} All codes are in {document}.</p></section>'
+    help_ = load_help().get(code)
+    if help_ is None:
+        what = f"We have no help for code {code}" if code else "That is not an error code"
+        why = (f"It is not one of the {len(load_help())} codes in {document}. Check the number again. If it is right, the code may be new, and we do not guess. Ask FBR or your tax adviser."
+               if code else f"A code has four digits, such as 0052. All codes are in {document}.")
+        return f'<section class="sheet help"><h2>{what}</h2><p>{why}</p></section>'
 
-    rule, help_ = load_rulebook()[code], load_help()[code]
-    same = f'<div class="note"><b>{typed} has the same fix as {code}.</b></div>' if typed != code else ""
-    place = f"{LABELS[rule.field]} (<code>{rule.field}</code>)" if rule.field in LABELS else "The field that FBR’s message names"
-    if rule.level == "item":
+    rule = load_rulebook().get(code)
+    label = f"FBR error {code}" + (", for purchase invoices" if for_purchases(code) else "") + (f": “{escape(rule.message)}”" if rule else "")
+    place = _nice(help_.where) or LABELS.get(help_.field, "The field that FBR’s message names")
+    if help_.field.isidentifier():
+        place += f" (<code>{help_.field}</code>)"
+    if help_.item:
         place += ", on the item that FBR’s reply names"
     steps = "".join(f"<li>{_nice(step)}</li>" for step in help_.steps)
+    how = ("<h3>What you can do</h3><p>The problem is often not in the invoice itself.</p>" if help_.outside else "<h3>How to fix it</h3>") + f"<ol>{steps}</ol>"
+    example = (f'<dl class="facts"><div><dt>Wrong</dt><dd class="was">{_nice(help_.wrong) or "Empty"}</dd></div>'
+               f'<div><dt>Right</dt><dd class="now">{_nice(help_.right) or "Leave it empty"}</dd></div></dl>' if help_.wrong != help_.right else "")
     tip = f'<div class="note"><b>Good to know:</b> {_nice(help_.tip)}</div>' if help_.tip else ""
     return (
-        f'<section class="sheet help"><div><h2>{_nice(rule.title)}</h2><p class="soft">FBR error {code}: “{escape(rule.message)}”</p></div>{same}'
-        f"<div><h3>What it means</h3><p>{_nice(rule.meaning)}</p></div><div><h3>Where to look</h3><p>{place}</p></div>"
-        f"<div><h3>How to fix it</h3><ol>{steps}</ol></div>"
-        f'<dl class="facts"><div><dt>Wrong</dt><dd class="was">{_nice(help_.wrong) or "Empty"}</dd></div>'
-        f'<div><dt>Right</dt><dd class="now">{_nice(help_.right) or "Leave it empty"}</dd></div></dl>{tip}'
-        f'<p class="soft source">From {document}, page {rule.page}, in our own easy words. FBR can change its rules, so check with FBR or your tax adviser.</p></section>')
+        f'<section class="sheet help"><div><h2>{_nice(help_.title)}</h2><p class="soft">{label}</p></div>'
+        f"<div><h3>What it means</h3><p>{_nice(help_.meaning)}</p></div><div><h3>Where to look</h3><p>{place}</p></div>"
+        f"<div>{how}</div>{example}{tip}"
+        f'<p class="soft source">The meaning is from {document}, page {help_.page}. The steps are our own advice, in easy words. '
+        "FBR can change its rules, so check with FBR or your tax adviser.</p></section>")
+
+
+def _curly(text: str) -> str:
+    return text.replace("'", "’")
 
 
 def _nice(text: str) -> str:
-    return escape(text.replace("'", "’"))
+    return escape(_curly(text))
 
 
 def _grouped(changes: list[Change]) -> list[tuple[str, Change]]:
