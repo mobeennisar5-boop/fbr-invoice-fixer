@@ -22,6 +22,7 @@ from fbr_fixer.fixes import typed_value
 from fbr_fixer.graph import build_graph, question
 from fbr_fixer.notice import NOT_VERIFIED, fixed_name, to_json
 from fbr_fixer.screen import Change
+from fbr_fixer.totals import TOTAL
 
 HERE = Path(__file__).parent
 CONFIG = {"configurable": {"thread_id": "one-invoice"}}  # every visitor gets their own graph, so one name is enough
@@ -33,7 +34,7 @@ EXAMPLES = {  # name: (file, note, the mistakes to circle on the start screen)
                        [(None, "invoiceDate"), (None, "buyerProvince"), (1, "uoM")]),
     "Empty province": ("0074_buyer_province_empty", "The AI works it out from the city.", [(None, "buyerProvince")]),
     "Laptops sold by KG": ("0099_kg_for_laptops", "The AI is not sure, so it asks you.", [(1, "uoM")]),
-    "Tax on the wrong price": ("0102_tax_not_on_retail_price", "Fixed by plain arithmetic, without AI.", [(1, "salesTaxApplicable")]),
+    "Tax on the wrong price": ("0102_tax_not_on_retail_price", "Fixed by plain arithmetic, without AI. The total too.", [(1, "salesTaxApplicable"), (1, "totalValues")]),
 }
 S = st.session_state
 
@@ -142,13 +143,19 @@ def save_own_value(every: bool = False) -> None:
     save({"action": "answer", "value": value, "all": every}, ask, value, "person")
 
 
+def keep() -> None:
+    """The person says that the total is right as it is."""
+    ask = question(S.result)
+    save({"action": "answer", "value": ask["old"], "all": False}, ask, ask["old"], "person")
+
+
 def save(reply: dict, ask: dict, new, by: str) -> None:
     """Remember the decision and what it changes, so it can be shown while the graph works."""
     def old(item):
         return S.result["invoice"]["items"][item - 1].get(ask["field"]) if reply["all"] else ask["old"]
 
     items = ask["same"] if reply["all"] else [ask["item"]]
-    S.pending = [Change(item, ask["field"], old(item), new, by) for item in items]
+    S.pending = [Change(item, ask["field"], old(item), new, by) for item in items if old(item) != new]
     S.reply, S.phase, S.error = reply, "saving", ""
 
 
@@ -216,7 +223,7 @@ def fix_panel() -> None:
     choices = choices_for(ask, S.result["invoice"])
     st.html(screen.headline(*screen.heading(ask)))
     last = S.result["history"][-1] if S.result["history"] else None
-    if last and last["by"] == "person" and (last["item"], last["field"]) == (ask["item"], ask["field"]):
+    if last and ask["code"] != TOTAL and last["by"] == "person" and (last["item"], last["field"]) == (ask["item"], ask["field"]):
         st.html(screen_note(f"“{screen.show(last['new'])}” was not accepted.", "Please look at it again."))
 
     if ask["same"]:
@@ -233,6 +240,7 @@ def fix_panel() -> None:
                 st.button(f"Only item {ask['item']}", key="approve", on_click=approve, disabled=busy)
             else:
                 st.button("Approve this change", key="approve", type="primary", on_click=approve, disabled=busy)
+            keep_button(ask, busy)
             if choices != [ask["new"]]:  # with one allowed value there is nothing else to use
                 st.button("Use a different value", key="toggle", on_click=lambda: S.update(open=not S.open), disabled=busy,
                           icon=":material/keyboard_arrow_down:", icon_position="right")
@@ -248,8 +256,14 @@ def fix_panel() -> None:
         st.html(screen_note("No suggestion this time.", screen.no_suggestion(ask, S.ai_note.get("why", "")) + " Please decide."))
         with st.container(key="answer", border=True):
             own_value(ask, choices, busy)
+        keep_button(ask, busy)
     st.button("Reject and stop", key="reject", type="tertiary", on_click=reject, disabled=busy)
     st.html(screen.so_far(changes_now(), S.get("pending") or []) or "<span></span>")
+
+
+def keep_button(ask: dict, busy: bool) -> None:
+    if ask["code"] == TOTAL:
+        st.button(f"Keep {screen.show(ask['old'])}", key="keep", on_click=keep, disabled=busy)
 
 
 def own_value(ask: dict, choices: list[str], busy: bool) -> None:
@@ -282,13 +296,15 @@ def own_value(ask: dict, choices: list[str], busy: bool) -> None:
 def done_panel() -> None:
     changes = changes_now()
     if not changes:
-        st.html(screen.headline("This invoice already passes the practice check", "There was nothing to fix."))
+        st.html(screen.headline("This invoice already passes the practice check", "Nothing was changed." if S.result["history"] else "There was nothing to fix."))
         st.html(screen_note(NOT_VERIFIED, "This is only a practice check."))
+        kept_totals()
         st.button("Check another invoice", key="restart", type="primary", on_click=restart)
         return
     decided = "the change" if len(changes) == 1 else f"all {len(changes)} changes"
     st.html(screen.headline("This invoice now passes the practice check", f"You decided {decided}. Your original file is not changed."))
     st.html(screen_note(NOT_VERIFIED, "Do not send this file to the real FBR."))
+    kept_totals()
     with st.container(key="buttons", horizontal=True, gap="small"):
         if S.from_excel:
             st.download_button("Download fixed Excel", to_excel(S.result["invoice"], changes), file_name=f"{fixed_name(S.file_name)}.xlsx",
@@ -299,6 +315,12 @@ def done_panel() -> None:
     st.html(screen.changes_table(changes))
 
 
+def kept_totals() -> None:
+    kept = [h["item"] for h in S.result["history"] if h["code"] == TOTAL and h["new"] == h["old"]]
+    if kept:
+        st.html(f'<p class="soft">You kept a total that is not the sales value plus the taxes: item {screen.item_numbers(kept)}.</p>')
+
+
 def stopped_panel() -> None:
     result = S.result
     if result["status"] == "unsupported":
@@ -306,9 +328,10 @@ def stopped_panel() -> None:
         st.button("Choose another invoice", key="restart", type="primary", on_click=restart)
         return
     rejected = bool(result["history"]) and result["history"][-1]["decision"] == "reject"
+    why = "you stopped before the last question" if rejected and result["history"][-1]["code"] == TOTAL else "the invoice still has a mistake"
     st.html(screen.headline("You stopped before the end" if rejected else "A person needs to check this invoice",
                             ("" if rejected else result["message"] + " ")
-                            + "No file was saved, because the invoice still has a mistake. Your original file is not changed."))
+                            + f"No file was saved, because {why}. Your original file is not changed."))
     with st.container(key="buttons", horizontal=True, gap="small"):
         st.button("Start this invoice again", key="again", type="primary", on_click=again)
         st.button("Choose another invoice", key="restart", on_click=restart)
@@ -325,7 +348,7 @@ def draw_sheet() -> str:
         if S.source == OWN:
             return screen.empty_sheet("Your invoice will show here after the check.", checking=phase == "checking")
         file, _, mistakes = EXAMPLES[S.example_name]
-        foot = "Checking the invoice." if phase == "checking" else "Red circles show what the checker refuses. You fix them one by one."
+        foot = "Checking the invoice." if phase == "checking" else "Red circles show what is wrong. You fix them one by one."
         return screen.sheet(load_example(file), wrong=mistakes, foot=foot, checking=phase == "checking")
     result = S.result
     if result["status"] == "unsupported":

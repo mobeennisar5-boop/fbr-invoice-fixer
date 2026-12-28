@@ -8,7 +8,7 @@ from html import escape
 from typing import Any
 
 from .ai import MAX_NEW_QUESTIONS
-from .rulebook import for_purchases, load_help, load_rulebook, load_source, read_code
+from .rulebook import OWN_CHECK, find_rule, for_purchases, load_help, load_rulebook, load_source, read_code
 
 PAUSE = 1.1  # seconds, so the person can see what was approved before the next question comes
 PIECES = "Numbers, pieces, units"
@@ -41,14 +41,14 @@ class Change:
 
 
 def changes_from(history: list[dict]) -> list[Change]:
-    """One change for each field, even when it took two fixes. Rejected fixes are left out."""
+    """One change for each field, even when it took two fixes. Rejected fixes and values that stayed the same are left out."""
     found: dict[Place, Change] = {}
     for h in history:
         if h["decision"] != "reject":
             place = (h["item"], h["field"])
             first = found[place].old if place in found else h["old"]
             found[place] = Change(*place, first, h["new"], h["by"])
-    return list(found.values())
+    return [c for c in found.values() if c.old != c.new]
 
 
 def show(value: Any) -> str:
@@ -74,9 +74,10 @@ def heading(ask: dict) -> tuple[str, str]:
     elif is_blank(ask["old"]):
         title = f"The {label[0].lower() + label[1:]} is missing"
     else:
-        title = load_rulebook()[ask["code"]].title
+        title = find_rule(ask["code"]).title
     meaning = ask["meaning"].replace("'", "’")
-    return title, f"{meaning} This is FBR error {ask['code']}."
+    source = "our own check, not an FBR error" if ask["code"] == OWN_CHECK.code else f"FBR error {ask['code']}"
+    return title, f"{meaning} This is {source}."
 
 
 def chosen_by(ask: dict, choices: list[str]) -> str:
@@ -87,14 +88,17 @@ def chosen_by(ask: dict, choices: list[str]) -> str:
 
 def no_suggestion(ask: dict, ai_note: str) -> str:
     """Why there is no suggestion. It must be true, so the AI is only named when it was really asked."""
-    fixer = load_rulebook()[ask["code"]].fixer
+    fixer = find_rule(ask["code"]).fixer
     if ask["field"] == "hsCode" and not is_blank(ask["old"]):
         return "Our sample list does not have this product code."
     if fixer == "person":
         return "Only a person can know this. The app never makes up a value."
+    if ask["code"] == OWN_CHECK.code:
+        return "There is a discount, and we do not know if it is already taken off."
     if fixer == "ai":
         return {"off": "The AI is switched off here, because there is no key.",
                 "empty": "This was left empty and more than one answer is possible, so only you can know.",
+                "no city": "We found no city that we know in the address, so nothing was sent to the AI.",
                 "limit": f"You have used the {MAX_NEW_QUESTIONS} AI questions for this visit.",
                 "down": "The AI could not answer just now.",
                 "off list": "The AI gave an answer that is not in our list, so the app did not use it."}.get(ai_note, "The AI was not sure, so it did not guess.")

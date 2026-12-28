@@ -53,7 +53,7 @@ ITEMS = {
     "valueSalesExcludingST": (LABELS["valueSalesExcludingST"], "Price of all pieces, without sales tax"),
     "fixedNotifiedValueOrRetailPrice": (LABELS["fixedNotifiedValueOrRetailPrice"], "Only for 3rd Schedule goods, such as soap. Otherwise 0"),
     "salesTaxApplicable": (LABELS["salesTaxApplicable"], "Tax in rupees"),
-    "totalValues": (LABELS["totalValues"], "Sales value plus sales tax"),
+    "totalValues": (LABELS["totalValues"], "Sales value plus all taxes"),
     "salesTaxWithheldAtSource": (LABELS["salesTaxWithheldAtSource"], "0 if there is none"),
     "extraTax": (LABELS["extraTax"], "Leave empty for reduced rate goods"),
     "furtherTax": (LABELS["furtherTax"], "0 if there is none"),

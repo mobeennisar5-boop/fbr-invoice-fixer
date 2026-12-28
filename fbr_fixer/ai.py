@@ -8,6 +8,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,7 +19,7 @@ from pydantic import BaseModel, Field
 
 from .checker import _blank
 from .fixes import Fix, allowed_answers, plain
-from .rulebook import load_reference, load_rulebook
+from .rulebook import load_places, load_reference, load_rulebook
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 GROQ_MODEL = "openai/gpt-oss-120b"
@@ -59,7 +60,7 @@ def ai_propose(invoice: dict, code: str, item: int | None, models: list | None =
     """Suggest a fix for one AI error code. Works like fixes.propose().
 
     When the AI gives no suggestion, report is told why: "empty" (nothing was typed, so the AI is not
-    asked), "limit", "off" (no key), "down", "not sure" or "off list".
+    asked), "no city" (the same, and no city in the address), "limit", "off" (no key), "down", "not sure" or "off list".
 
     Without a visitor (command line and scoring) nothing is remembered and there is no limit.
     """
@@ -73,11 +74,15 @@ def ai_propose(invoice: dict, code: str, item: int | None, models: list | None =
         report("empty")
         return None
 
+    facts = _facts(invoice, code, item)
+    if item is None and _blank(facts["typed value"]) and not facts["city"]:  # nothing to choose from, so any answer is a guess
+        report("no city")
+        return None
+
     models = get_models() if models is None else models
     if not models:
         report("off")
         return None
-    facts = _facts(invoice, code, item)
     question = json.dumps({"facts": facts, "allowed answers": allowed}, ensure_ascii=False, default=str)
     same = json.dumps([[plain(fact) for fact in facts.values()], allowed])
     key = hashlib.sha256(same.encode()).hexdigest()  # so the question itself is not kept
@@ -144,7 +149,7 @@ def _facts(invoice: dict, code: str, item: int | None) -> dict:
     """Only what the AI needs. Never the names, tax numbers or full addresses."""
     if item is None:
         side = "seller" if code == "0073" else "buyer"
-        return {"typed value": invoice.get(f"{side}Province"), "city": _city(invoice.get(f"{side}Address"))}
+        return {"typed value": invoice.get(f"{side}Province"), "city": _place(invoice.get(f"{side}Address"))}
     line = invoice["items"][item - 1]
     return {
         "typed value": line.get(load_rulebook()[code].field),
@@ -156,9 +161,27 @@ def _facts(invoice: dict, code: str, item: int | None) -> dict:
     }
 
 
-def _city(address: Any) -> str:
-    """The part after the last comma. Without a comma we cannot tell the city from the house, so nothing is sent."""
-    return address.rsplit(",", 1)[1].strip() if isinstance(address, str) and "," in address else ""
+def _place(address: Any) -> str:
+    """The city in an address, or else the province. Only names from our own list, so a house, street or person is never sent.
+
+    The name must stand at the end of a part ("House 5 Kotli", "Karachi, House 5"), because Lahore Road can be in any city.
+    """
+    city = province = ""
+    for part in re.split(r"[,;\n]", address) if isinstance(address, str) else []:
+        words = re.findall(r"[a-z]+|[0-9]+", part.casefold())
+        while words and (words[-1] in ("pakistan", "cantt", "city") or re.fullmatch(r"[0-9]{5}", words[-1])):
+            words.pop()
+        text = " ".join(words)
+        name, text = _last_name(text, load_places()["provinces"])
+        province = name or province
+        city = _last_name(text, load_places()["cities"])[0] or city
+    return city or province
+
+
+def _last_name(text: str, names: dict[str, str]) -> tuple[str, str]:
+    """The longest known name at the end of the text, and the text before it."""
+    found = max((plain_name for plain_name in names if f" {text}".endswith(f" {plain_name}")), key=len, default="")
+    return (names[found], text[:-len(found)].strip()) if found else ("", text)
 
 
 def _choose(question: str, models: list) -> Choice | None:

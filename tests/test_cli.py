@@ -189,3 +189,13 @@ def test_every_pass_says_that_fbr_did_not_check_it(tmp_path, invoice, typing, ca
     main([path, "--fix"])
     assert "FBR Verification: Not Available — Simulation Environment." in capsys.readouterr().out
     assert saved(path)["simulation"] == "SIMULATION: not checked by FBR."
+
+
+def test_wrong_total_is_shown_and_can_be_kept(tmp_path, invoice, item, capsys, monkeypatch):
+    path = write(tmp_path, json.dumps(invoice | {"items": [item | {"totalValues": 1500.0}]}))
+    assert main([path]) == 0
+    assert "Our own check: the total of item 1" in capsys.readouterr().out
+    monkeypatch.setattr("builtins.input", lambda _: "k")
+    assert main([path, "--fix"]) == 0
+    fixed = json.loads((tmp_path / "invoice_practice_fixed.json").read_text(encoding="utf-8"))
+    assert fixed["items"][0]["totalValues"] == 1500.0

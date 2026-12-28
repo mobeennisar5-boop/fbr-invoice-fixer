@@ -73,7 +73,7 @@ class Recorder:
                 elif problem == "refused":
                     self.stopped = f"{self.name} refused the question ({name}). Trying again would not help."
                 elif wait is None:
-                    self.stopped = f"{self.name} is not answering ({name}). The free limit may be used up for now."
+                    self.stopped = f"{self.name} is not answering ({name}). Please check your internet. If it works, the free limit may be used up for now."
                 else:
                     print(f"  {self.name} is busy ({name}). Trying again in {wait} seconds.")
                     time.sleep(wait)

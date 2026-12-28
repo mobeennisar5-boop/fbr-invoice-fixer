@@ -245,19 +245,19 @@ def test_hidden_set_needs_the_practice_set_first(command, capsys):
 def test_practice_then_hidden(command, tmp_path, capsys):
     model = Fake(careful)
     assert command(model, "dev", "--repeats", "2") == 0
-    assert model.calls == 22  # 11 questions, 2 times
+    assert model.calls == 20  # 10 questions, 2 times
     assert command(model, "hidden", "--repeats", "2") == 0
-    assert model.calls == 22 + 28
+    assert model.calls == 20 + 26
     data = json.loads((tmp_path / "dev.json").read_text(encoding="utf-8"))
     assert data["prompts"] == [version_id()] and data["finished"] == version_id()
-    assert data["scores"]["Fake"]["silent_every_time"] == 4 and data["scores"]["Fake"]["right_every_time"] == 2
+    assert data["scores"]["Fake"]["silent_every_time"] == 3 and data["scores"]["Fake"]["right_every_time"] == 2
     assert "2 of 7" in (tmp_path / "dev.md").read_text(encoding="utf-8")
     command(model, "dev", "--repeats", "2")
-    assert model.calls == 50  # everything was saved
+    assert model.calls == 46  # everything was saved
 
 
 def test_stopped_run_continues_where_it_was(command, tmp_path, capsys):
-    left = [5]
+    left = [4]
 
     def tired(question):
         left[0] -= 1

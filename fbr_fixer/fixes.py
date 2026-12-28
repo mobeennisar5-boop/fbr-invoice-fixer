@@ -12,6 +12,7 @@ from typing import Any
 
 from .checker import OPTIONAL_NUMBERS, REQUIRED_NUMBERS, RETAIL_PRICE, bad_number_field, expected_tax, is_amount, is_tax_id, match_allowed
 from .rulebook import load_reference
+from .totals import TOTAL, total_parts
 
 CLEAR_DATE_FORMATS = ("%Y/%m/%d", "%Y.%m.%d", "%d-%b-%Y", "%d %b %Y", "%d-%B-%Y", "%d %B %Y", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S")
 DAY_OR_MONTH_FIRST = re.compile(r"([0-9]{1,2})[-/.]([0-9]{1,2})[-/.]([0-9]{4})")
@@ -190,6 +191,15 @@ def typed_value(field: str, text: str) -> str | float:
     return text if amount is None else amount
 
 
+def _total(item, _value):
+    if item.get("discount"):  # nobody told us if the discount belongs in the total
+        return None
+    parts = total_parts(item)
+    total = float(sum(parts.values()))
+    sums = " + ".join(f"{name} {amount:,.2f}" for name, amount in parts.items())
+    return total, f"{sums[0].upper()}{sums[1:]} = {total:,.2f}. If the total is right, another amount is wrong. Then stop and check it."
+
+
 def _number(_item, value):
     number = read_amount(value)
     return None if number is None else (number, "Same amount, written as a number instead of text.")
@@ -207,5 +217,6 @@ ITEM_FIXERS = {
     "0091": ("extraTax", _extra_tax),
     "0102": ("salesTaxApplicable", _tax_on(RETAIL_PRICE, "Retail price")),
     "0104": ("salesTaxApplicable", _tax_on("valueSalesExcludingST", "Sales value")),
+    TOTAL: ("totalValues", _total),
     "0300": (None, _number),  # the checker finds which number is bad
 }

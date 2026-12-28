@@ -13,7 +13,8 @@ from langgraph.types import interrupt
 
 from .checker import MAX_TEXT, UnsupportedInvoice, bad_number_field, is_too_long, validate
 from .fixes import Fix, apply_fix, plain, propose
-from .rulebook import load_reference, load_rulebook
+from .rulebook import find_rule, load_reference
+from .totals import TOTAL, wrong_total
 
 GROUPED = ("0013", "0046", "0052", "0099")  # sale type, rate and unit: one answer can be right for many items
 MAX_TRIES = 3  # for the same error, so an invoice with many different errors can still be fixed
@@ -39,7 +40,7 @@ def build_graph(ai_propose: Proposer | None = None, checkpointer=None):
 
     def suggest(state: State) -> State:
         code, item = state["error"]["code"], state["error"]["item"]
-        proposer = {"code": propose, "ai": ai_propose}.get(load_rulebook()[code].fixer)
+        proposer = {"code": propose, "ai": ai_propose}.get(find_rule(code).fixer)
         fix = proposer(state["invoice"], code, item) if proposer else None
         if fix is None:
             return {"proposal": None}
@@ -79,7 +80,7 @@ def check(state: State) -> State:
         response = validate(state["invoice"])
     except UnsupportedInvoice as error:
         return base | {"response": None, "status": "unsupported", "message": str(error)}
-    passed = response["validationResponse"]["status"] == "Valid"
+    passed = response["validationResponse"]["status"] == "Valid" and not wrong_total(state["invoice"], base["history"])
     return base | {
         "response": response,
         "status": "passed" if passed else "running",
@@ -92,10 +93,10 @@ def find_cause(state: State) -> State:
     if body["invoiceStatuses"] is None:
         code, item = body["errorCode"], None
     else:
-        bad = next(s for s in body["invoiceStatuses"] if s["errorCode"])
-        code, item = bad["errorCode"], int(bad["itemSNo"])
+        bad = next((s for s in body["invoiceStatuses"] if s["errorCode"]), None)
+        code, item = (bad["errorCode"], int(bad["itemSNo"])) if bad else (TOTAL, wrong_total(state["invoice"], state["history"]))
 
-    rule = load_rulebook().get(code)
+    rule = find_rule(code)
     if rule is None:  # FBR added or changed a code and our rule book is old, so nobody should guess
         return {"status": "handed_over", "message": f"Error {code} is not in the rule book, so a person must check it."}
     if state["tries"].get(_key(code, item), 0) >= MAX_TRIES:
@@ -111,7 +112,7 @@ def find_cause(state: State) -> State:
 
 def person_decides(state: State) -> State:
     error, proposal = state["error"], state["proposal"]
-    rule = load_rulebook()[error["code"]]
+    rule = find_rule(error["code"])
     ask = error | {"kind": "approve" if proposal else "answer", "message": rule.message, "meaning": rule.meaning}
     ask |= proposal or {"old": _current(state["invoice"], error)}
     ask["same"] = _same_mistake(state)

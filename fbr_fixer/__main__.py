@@ -18,6 +18,7 @@ from .graph import build_graph, question
 from .notice import NOT_VERIFIED, fixed_name, to_json
 from .rulebook import load_rulebook
 from .screen import item_numbers
+from .totals import TOTAL, wrong_total
 
 ENV_FILE = Path(__file__).parent.parent / ".env"
 
@@ -53,6 +54,8 @@ def _check(invoice) -> int:
     if reply["status"] == "Valid":
         print("The invoice passes the simulated FBR check.")
         print(NOT_VERIFIED)
+        if number := wrong_total(invoice, []):
+            print(f"Our own check: the total of item {number} is not the sales value plus the taxes. Use --fix to look at it.")
         return 0
 
     print("The invoice has errors (simulated FBR check):")
@@ -120,10 +123,14 @@ def _ask_person(ask: dict, invoice: dict) -> dict:
         print(f"  Items {item_numbers(ask['same'])} have the same mistake.")
 
     menu = "[a] approve  [t] type another value  [r] reject: " if suggested else "[t] type the value  [r] reject: "
+    if ask["code"] == TOTAL:
+        menu = "[k] keep the total  " + menu
     while True:
         key = input(f"  {menu}").strip().lower()
         if key == "a" and suggested:
             return {"action": "approve", "all": _for_all(ask)}
+        if key == "k" and ask["code"] == TOTAL:
+            return {"action": "answer", "value": ask["old"]}
         if key == "r":
             return {"action": "reject"}
         if key == "t" and (value := _typed_value(ask["field"], choices)) != "":

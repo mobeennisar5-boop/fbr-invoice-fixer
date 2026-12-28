@@ -52,7 +52,7 @@ Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free 
 - If many items have the same wrong unit, sale type or tax rate, one answer can fix them all. The person chooses this with a button that says how many items it changes. Amounts are always decided one by one.
 - On the screen, the same question is asked only once: the answer is remembered for all visitors. Each visitor can cause 10 new AI questions. After that the app asks the person. The scoring always asks the AI again.
 - If Gemini is down, Groq is the backup. If both are down, the app asks you.
-- Buyer and seller names, tax numbers and full addresses are not sent to the AI. For a province it gets the typed value and the city. For an item it gets the product, description, sale type, rate and unit.
+- Buyer and seller names, tax numbers and full addresses are not sent to the AI. For a province it gets the typed value and the city. Only a name from our own list of places can be sent (`fbr_fixer/data/places.json`), so a house number never leaves. If we know no city in the address and no province was typed, the AI is not asked. For an item it gets the product, description, sale type, rate and unit.
 - Free Gemini uses what you send to improve Google's products. Use fake invoices only.
 
 ## Put it online
@@ -78,7 +78,7 @@ python -m evals.run hidden
 ```
 
 - `dev` is a practice set of 37 invoices. It is used to improve the prompt.
-- `hidden` is the final exam: 20 other invoices, with 14 questions for the AI. In 5 of them the only right answer is "I am not sure". The prompt and the models must not be changed after looking at these results. If it is, the report says so.
+- `hidden` is the final exam: 20 other invoices, with 13 questions for the AI. In 4 of them the only right answer is "I am not sure". It was 14 in the final exam: since then the app itself sees that one address has no city. The prompt and the models must not be changed after looking at these results. If it is, the report says so.
 - Gemini and Groq are scored separately, and every question is asked 3 times.
 - The most important number is wrong suggestions, and the target is 0. "Not sure" only costs the person some typing, but a wrong suggestion can be approved by mistake.
 - The results are saved in `evals/results/`, with every answer the models gave.
@@ -114,6 +114,7 @@ The hidden test had 15 questions for the AI. When sale types moved to normal cod
 - `fbr_fixer/notice.py` writes on every result and file that FBR did not check it.
 - `fbr_fixer/checker.py` checks an invoice and replies in FBR's format.
 - `fbr_fixer/fixes.py` suggests sure fixes for 10 error codes. If there is any doubt, it leaves the choice to a person.
+- `fbr_fixer/totals.py` checks that each total is the sales value plus the taxes.
 - `fbr_fixer/ai.py` asks the AI to choose from a list, for 3 more error codes.
 - `fbr_fixer/graph.py` runs the steps with LangGraph. It pauses and asks a person before every change.
 - `fbr_fixer/data/rulebook.json` explains 18 FBR error codes in easy words, with the page number in FBR's document.
@@ -131,10 +132,11 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 - If FBR adds or changes a code, the rule book must be updated by hand. The app hands an unknown code to a person.
 - Covers 18 error codes on sale invoices, for standard rate, reduced rate and 3rd schedule goods.
 - The screen is tested with Streamlit 1.69. After an upgrade, the look must be checked again.
-- Does not check further tax, total value, or SRO numbers.
+- Does not check further tax or SRO numbers.
+- The total is our own check, because FBR's document has no error code for it and does not say how it is made. The app only asks, and you can keep your total. A total of 0 is not asked about, because FBR's own sample has 0.
 - The limit of 10 AI questions starts again when the page is opened again. It protects against accidents, not against somebody who wants to break it.
 - `pillow` 13.0.0, which Streamlit installs, has a known problem (CVE-2026-137940) in a function for doing arithmetic with pictures. The app does not use that function and accepts no pictures. Update it when 13.1.0 is out.
 - At most 200 items in one invoice, and 500 characters in one field. A bigger invoice is refused, never shortened.
 - Excel files must use our template. PDF files and photos cannot be read.
-- The hidden test is small (14 questions for the AI), so its scores are a check, not proof.
+- The hidden test is small (13 questions for the AI), so its scores are a check, not proof.
 - Product, unit and rate lists are samples, not FBR's full lists.

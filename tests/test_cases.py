@@ -41,7 +41,8 @@ def test_hidden_mistakes_are_not_copies_of_the_practice_ones():
     assert not mistakes(DEV) & mistakes(HIDDEN)
 
 
-def test_hidden_set_asks_the_ai_fourteen_questions():
+def test_hidden_set_asks_the_ai_thirteen_questions():
+    """It was 14 in the final exam. Since update 10.8 the app itself sees that an address has no city."""
     asked = []
     for case in HIDDEN:
         error = case["errors"][0]
@@ -49,7 +50,7 @@ def test_hidden_set_asks_the_ai_fourteen_questions():
             told = []
             ai_propose(case["invoice"], error["code"], error["item"], [], told.append)
             asked += told
-    assert asked == ["off"] * 14
+    assert sorted(asked) == ["no city"] + ["off"] * 13
 
 
 def test_every_fixable_code_is_covered():

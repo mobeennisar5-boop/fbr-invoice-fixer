@@ -39,6 +39,12 @@ class Help:
     outside: bool = False  # the problem is often not in the invoice itself
 
 
+OWN_CHECK = Rule(
+    code="TOTAL", title="The total does not match", message="This is our own check. FBR has no error code for it.",
+    meaning="The total should be the sales value plus the taxes. If you just corrected a tax, the total can still be the old one.",
+    field="totalValues", level="item", fixer="code", page=0, note="FBR's document does not say how the total is made.")
+
+
 def _read(name: str) -> dict:
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
@@ -46,6 +52,11 @@ def _read(name: str) -> dict:
 @cache
 def load_rulebook() -> dict[str, Rule]:
     return {row["code"]: Rule(**row) for row in _read("rulebook.json")["rules"]}
+
+
+def find_rule(code: str) -> Rule | None:
+    """The rule for an FBR code, or for our own check of the total."""
+    return OWN_CHECK if code == OWN_CHECK.code else load_rulebook().get(code)
 
 
 @cache
@@ -80,3 +91,9 @@ def for_purchases(code: str) -> bool:
 @cache
 def load_reference() -> dict:
     return _read("reference.json")
+
+
+@cache
+def load_places() -> dict[str, dict[str, str]]:
+    """The cities and provinces that may be sent to the AI, each found by its name in small letters."""
+    return {kind: {name.casefold(): name for name in _read("places.json")[kind]} for kind in ("cities", "provinces")}

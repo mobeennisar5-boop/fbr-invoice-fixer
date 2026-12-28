@@ -208,7 +208,7 @@ def test_excel_file_is_fixed_and_comes_back_as_excel(app):
 
 
 def test_json_file_comes_back_as_json_only(app):
-    at = press(start(app, "Tax on the wrong price"), "approve")
+    at = press(press(start(app, "Tax on the wrong price"), "approve"), "approve")
     assert [d.key for d in at.get("download_button")] == ["download"]
 
 
@@ -217,7 +217,7 @@ def test_example_after_an_excel_file_is_json_again(app):
     press(at, "restart")
     at.radio(key="source").set_value("Try an example").run()
     at.radio(key="example").set_value("Tax on the wrong price").run()
-    press(press(at, "check"), "approve")
+    press(press(press(at, "check"), "approve"), "approve")
     assert [d.key for d in at.get("download_button")] == ["download"]
 
 
@@ -430,3 +430,42 @@ def test_going_back_from_the_code_help(app):
     at = with_code(app, "0009: The buyer’s number is missing")
     at.radio(key="source").set_value("Try an example").run()
     assert "Laptop computer" in text(at) and at.button(key="check")
+
+
+def with_total(app, invoice, item, **more):
+    return press(own_file(app, json.dumps(invoice | {"items": [item | {"totalValues": 1500.0} | more]}).encode()), "check")
+
+
+def test_wrong_total_can_be_corrected(app, invoice, item):
+    at = with_total(app, invoice, item)
+    assert "The total does not match" in text(at) and "our own check, not an FBR error" in text(at) and "1,300" in text(at)
+    press(at, "approve")
+    assert at.session_state.phase == "done" and at.session_state.result["invoice"]["items"][0]["totalValues"] == 1300.0
+    assert "You kept" not in text(at)
+
+
+def test_total_can_be_kept_and_the_result_says_so(app, invoice, item):
+    at = with_total(app, invoice, item)
+    assert at.button(key="keep").label == "Keep 1,500"
+    press(at, "keep")
+    assert at.session_state.phase == "done" and "You kept a total" in text(at) and "item 1" in text(at)
+    assert "What changed" not in text(at) and len(at.get("download_button")) == 0
+
+
+def test_total_with_a_discount_has_no_suggestion(app, invoice, item):
+    at = with_total(app, invoice, item, discount=100.0)
+    assert "There is a discount" in text(at) and at.button(key="keep") and "approve" not in [b.key for b in at.button]
+    at.text_input(key="typed_1").set_value("1,200").run()
+    press(at, "save")
+    assert at.session_state.result["invoice"]["items"][0]["totalValues"] == 1200.0
+
+
+def test_stopping_at_the_total_does_not_claim_a_mistake(app, invoice, item):
+    at = press(with_total(app, invoice, item), "reject")
+    assert "before the last question" in text(at) and "still has a mistake" not in text(at)
+
+
+def test_no_known_city_is_explained(app, invoice):
+    broken = invoice | {"buyerProvince": "", "buyerAddress": "Shop 4, Main Bazaar"}
+    at = press(own_file(app, json.dumps(broken).encode()), "check")
+    assert "found no city that we know" in text(at)

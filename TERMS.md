@@ -14,7 +14,7 @@
 
 - **Your file** is kept in the memory of the app only while you use the page. The app does not save it in a database. There are no accounts.
 - **Error codes:** the code you choose is not saved and not sent to the AI.
-- **The AI:** for some mistakes, a small question goes to an outside AI service. It can hold the product, its description, the unit, the sale type, the tax rate, the value that was typed, and the part of an address after the last comma. The app does not add names, tax numbers or amounts. The AI service handles this under its own privacy rules.
+- **The AI:** for some mistakes, a small question goes to an outside AI service. It can hold the product, its description, the unit, the sale type, the tax rate, the value that was typed, and the name of the city or province in an address, when it is in our list of places. The rest of an address is not sent. The app does not add names, tax numbers or amounts. The AI service handles this under its own privacy rules.
 - **Remembered answers:** the app remembers the AI's answers until it restarts, so the same question is not asked twice. It does not keep the question.
 - **The website:** Streamlit runs the online app on servers in the United States. Like most websites, it can see technical data such as your internet address, and it may use cookies. The font comes from Google, so Google can see your internet address too.
 - **If something breaks,** a technical error message can stay in the log of the website.
