@@ -18,11 +18,10 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from .checker import OPTIONAL_NUMBERS, REQUIRED_NUMBERS
+from .checker import MAX_ITEMS, OPTIONAL_NUMBERS, REQUIRED_NUMBERS
 from .rulebook import load_reference
 from .screen import LABELS, Change
 
-MAX_ITEMS = 200
 MAX_UNPACKED = 30_000_000  # bytes; an Excel file is a zip, and a tiny one can hide a huge one
 NUMBERS = REQUIRED_NUMBERS + OPTIONAL_NUMBERS
 SAMPLE = Path(__file__).parent.parent / "examples" / "0005_date_province_and_unit.json"

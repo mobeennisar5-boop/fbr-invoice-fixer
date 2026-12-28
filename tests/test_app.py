@@ -273,3 +273,22 @@ def test_empty_unit_is_asked_without_blaming_the_ai(app, monkeypatch, invoice, i
     boxes = item | {"hsCode": "4819.1000", "productDescription": "Paper boxes", "uoM": ""}
     page = text(press(own_file(app, json.dumps(invoice | {"items": [boxes]}).encode()), "check"))
     assert "was left empty" in page and "AI was not sure" not in page
+
+
+def test_file_with_too_many_items_is_refused_quickly(app, invoice):
+    """About 330,000 empty items fit in 1 MB. Drawing them all would fill the memory."""
+    content = json.dumps(invoice | {"items": [{}] * 330_000}, separators=(",", ":")).encode()
+    assert len(content) < 1_000_000
+    at = press(own_file(app, content), "check")
+    page = text(at)
+    assert "more than 200 items" in page and len(page) < 50_000
+
+
+def test_very_deep_file_gives_one_clear_line(app):
+    at = press(own_file(app, b"[" * 500_000), "check")
+    assert at.session_state.phase == "start" and "not proper JSON" in text(at)
+
+
+def test_typed_value_has_a_limit(app, invoice):
+    at = press(own_file(app, json.dumps(invoice | {"buyerNTNCNIC": ""}).encode()), "check")
+    assert at.text_input(key="typed_1").max_chars == 500

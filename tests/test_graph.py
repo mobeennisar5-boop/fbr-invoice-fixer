@@ -182,3 +182,15 @@ def test_known_cases_with_a_careful_person(case):
     assert result["invoice"] == case["expected_invoice"]
     assert seen == case["errors"]
     assert case["invoice"] == original
+
+
+def test_too_long_answer_is_asked_again(invoice):
+    graph = build_graph()
+    start(graph, invoice | {"buyerNTNCNIC": ""})
+    result = reply(graph, action="answer", value="1" * 501)
+    assert "500" in question(result)["problem"] and result["history"] == []
+
+
+def test_product_code_that_is_a_list_asks_the_person(invoice, item):
+    ask = question(start(build_graph(), invoice | {"items": [item | {"hsCode": ["0101.2100"]}]}))
+    assert (ask["kind"], ask["field"]) == ("answer", "hsCode")

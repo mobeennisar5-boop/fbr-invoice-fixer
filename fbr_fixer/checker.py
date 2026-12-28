@@ -15,6 +15,9 @@ TAX_ID = re.compile(r"[0-9]{7}|[0-9]{9}|[0-9]{13}")
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 PERCENT = re.compile(r"([0-9]+(?:\.[0-9]+)?)%")
 PAISA = Decimal("0.01")
+# One huge file must not slow the app down for everybody, and no real invoice needs this much.
+MAX_ITEMS = 200
+MAX_TEXT = 500  # characters in one field
 MAX_AMOUNT = 10**15  # far above any real invoice; bigger numbers are typing mistakes
 REDUCED_RATE = "Goods at Reduced Rate"
 THIRD_SCHEDULE = "3rd Schedule Goods"
@@ -62,10 +65,32 @@ def _refuse_out_of_scope(invoice) -> None:
     items = invoice.get("items")
     if not isinstance(items, list) or not items or not all(isinstance(i, dict) for i in items):
         raise UnsupportedInvoice("The invoice has no proper list of items.")
+    if len(items) > MAX_ITEMS:
+        raise UnsupportedInvoice(f"This invoice has more than {MAX_ITEMS} items.")
+    _refuse_long_text(invoice, "the invoice", skip="items")
+    for number, item in enumerate(items, start=1):
+        _refuse_long_text(item, f"item {number}")
     for item in items:
         special = match_allowed(item.get("saleType"), load_reference()["unsupported_sale_types"])
         if special:
             raise UnsupportedInvoice(f"The sale type \"{special}\" is not supported yet.")
+
+
+def _refuse_long_text(holder: dict, where: str, skip: str = "") -> None:
+    for field, value in holder.items():
+        if field != skip and is_too_long(value):
+            raise UnsupportedInvoice(f"The text in \"{field[:40]}\" of {where} is longer than {MAX_TEXT} characters.")
+
+
+def is_too_long(value) -> bool:
+    if isinstance(value, str):
+        return len(value) > MAX_TEXT
+    if not isinstance(value, (list, dict)):
+        return False
+    try:
+        return len(repr(value)) > MAX_TEXT
+    except RecursionError:  # lists inside lists, thousands of times
+        return True
 
 
 def _invoice_error(invoice: dict) -> str | None:

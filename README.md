@@ -106,6 +106,7 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 - Covers 18 error codes on sale invoices, for standard rate, reduced rate and 3rd schedule goods.
 - The screen is tested with Streamlit 1.69. After an upgrade, the look must be checked again.
 - Does not check further tax, total value, or SRO numbers.
+- At most 200 items in one invoice, and 500 characters in one field. A bigger invoice is refused, never shortened.
 - Excel files must use our template. PDF files and photos cannot be read.
 - The hidden test is small (14 questions for the AI), so its scores are a check, not proof.
 - Product, unit and rate lists are samples, not FBR's full lists.

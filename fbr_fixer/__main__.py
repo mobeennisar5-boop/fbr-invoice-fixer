@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     except OSError:
         print(f"Cannot open the file: {path}")
         return 2
-    except ValueError:  # broken JSON or broken text
+    except (ValueError, RecursionError):  # broken JSON, broken text, or lists inside lists without end
         print(f"This file is not proper JSON: {path}")
         return 2
     if not args.fix:
@@ -99,6 +99,8 @@ def _ask_person(ask: dict, invoice: dict) -> dict:
     suggested = ask["kind"] == "approve"
     choices = choices_for(ask, invoice)
 
+    if ask.get("problem"):
+        print(f"\n{ask['problem']}")
     where = f"Item {ask['item']}" if ask["item"] else "Invoice"
     print(f"\n{where}: {ask['code']} - {ask['message']}")
     print(f"  What it means: {ask['meaning']}")

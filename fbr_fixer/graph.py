@@ -11,7 +11,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
-from .checker import UnsupportedInvoice, bad_number_field, validate
+from .checker import MAX_TEXT, UnsupportedInvoice, bad_number_field, is_too_long, validate
 from .fixes import Fix, apply_fix, propose
 from .rulebook import load_reference, load_rulebook
 
@@ -103,7 +103,7 @@ def find_cause(state: State) -> State:
     field = rule.field
     if code == "0300":
         field = bad_number_field(state["invoice"]["items"][item - 1])
-    elif code == "0052" and state["invoice"]["items"][item - 1]["hsCode"] not in load_reference()["products"]:
+    elif code == "0052" and state["invoice"]["items"][item - 1]["hsCode"] not in list(load_reference()["products"]):  # a list, because an odd file can hold any value here
         field = "hsCode"  # the product code itself is unknown, so a new sale type cannot help
     return {"error": {"code": code, "item": item, "field": field}}
 
@@ -164,5 +164,7 @@ def _problem(reply: Any, proposal: dict | None) -> str | None:
         return "There is no suggestion to approve. Please type the correct value or reject."
     if action == "answer":
         value = reply.get("value")
-        return "Please type a value." if value is None or (isinstance(value, str) and not value.strip()) else None
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return "Please type a value."
+        return f"Please type at most {MAX_TEXT} characters." if is_too_long(value) else None
     return "Please approve, reject or type a value."

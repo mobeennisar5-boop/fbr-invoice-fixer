@@ -112,5 +112,13 @@ Files: `evals/cases_hidden.json`, `evals/run.py`, `evals/score.py`
 - [ ] Run both sets with the real models, and put the hidden scores in the README.
 
 ### Task 10: Go live
+Before the public link, the five problems from the security audit are fixed one by one:
+- [x] 10.1: the same item limit for JSON as for Excel, and a limit on text length
+- [ ] 10.2: remember AI answers, and limit new AI questions for each visitor
+- [ ] 10.3: only Groq online
+- [ ] 10.4: say "simulation" on the result and in the fixed files
+- [ ] 10.5: lock the package versions
+
+Then:
 - [ ] Needs from Been: a GitHub repository and a Streamlit account.
 - [ ] README with the flow picture, scores, limits and a short demo video.

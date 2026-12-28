@@ -156,3 +156,17 @@ def test_code_missing_from_the_rule_book_does_not_crash(tmp_path, invoice, capsy
     path = write(tmp_path, json.dumps(invoice))
     assert main([path]) == 1
     assert "9999" in capsys.readouterr().out
+
+
+def test_very_deep_file_gives_one_clear_line(tmp_path, capsys):
+    path = tmp_path / "deep.json"
+    path.write_text("[" * 500_000, encoding="utf-8")
+    assert main([str(path)]) == 2
+    assert "not proper JSON" in capsys.readouterr().out
+
+
+def test_reason_for_asking_again_is_shown(tmp_path, invoice, typing, capsys):
+    path = write(tmp_path, json.dumps(invoice | {"buyerNTNCNIC": ""}))
+    typing("t", "1" * 501, "r")
+    main([str(path), "--fix"])
+    assert "500 characters" in capsys.readouterr().out

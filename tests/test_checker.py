@@ -3,7 +3,7 @@ from datetime import datetime
 
 import pytest
 
-from fbr_fixer.checker import UnsupportedInvoice, validate
+from fbr_fixer.checker import MAX_ITEMS, MAX_TEXT, UnsupportedInvoice, validate
 from fbr_fixer.rulebook import load_rulebook
 
 
@@ -141,3 +141,34 @@ def test_checking_never_changes_the_invoice(invoice):
     before = copy.deepcopy(invoice)
     validate(invoice)
     assert invoice == before
+
+
+# ---- Size limits, so one file cannot slow the app down for everybody
+
+def test_number_of_items_is_limited(invoice, item):
+    assert codes(validate(invoice | {"items": [item] * MAX_ITEMS})) == [""] * MAX_ITEMS
+    with pytest.raises(UnsupportedInvoice, match="more than 200 items"):
+        validate(invoice | {"items": [item] * (MAX_ITEMS + 1)})
+
+
+@pytest.mark.parametrize("field, on_item", [("buyerAddress", False), ("productDescription", True), ("unknown", True)])
+def test_length_of_each_text_is_limited(invoice, item, field, on_item):
+    def with_text(text):
+        return invoice | ({"items": [item | {field: text}]} if on_item else {field: text})
+
+    assert validate(with_text("a" * MAX_TEXT))["validationResponse"]["status"] == "Valid"
+    with pytest.raises(UnsupportedInvoice, match=f"{field}.*500 characters"):
+        validate(with_text("a" * (MAX_TEXT + 1)))
+
+
+def test_long_text_cannot_hide_in_a_list(invoice, item):
+    with pytest.raises(UnsupportedInvoice, match="item 2"):
+        validate(invoice | {"items": [item, item | {"productDescription": ["a" * 9000]}]})
+
+
+def test_very_deep_value_is_refused(invoice):
+    deep = []
+    for _ in range(200_000):
+        deep = [deep]
+    with pytest.raises(UnsupportedInvoice):
+        validate(invoice | {"buyerAddress": deep})

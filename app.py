@@ -17,7 +17,7 @@ from langsmith import tracing_context
 
 from fbr_fixer import screen
 from fbr_fixer.ai import ai_propose, choices_for
-from fbr_fixer.checker import match_allowed
+from fbr_fixer.checker import MAX_TEXT, match_allowed
 from fbr_fixer.excel import ExcelProblem, read_excel, template, to_excel
 from fbr_fixer.fixes import typed_value
 from fbr_fixer.graph import build_graph, question
@@ -105,7 +105,7 @@ def check() -> None:
         except ExcelProblem as problem:
             S.error = str(problem)
             return
-        except ValueError:  # broken JSON or broken text
+        except (ValueError, RecursionError):  # broken JSON, broken text, or lists inside lists without end
             S.error = "This file is not proper JSON. Please choose another file."
             return
         S.file_name = name.stem
@@ -239,7 +239,7 @@ def own_value(ask: dict, choices: list[str], busy: bool) -> None:
         with st.container(key="picks"):
             picked = st.radio(label, [*choices, ANOTHER], index=None, key=f"pick_{S.step}", disabled=busy, width="stretch")
     if picked == ANOTHER:
-        st.text_input("Type the value" if choices else label, key=f"typed_{S.step}", disabled=busy)
+        st.text_input("Type the value" if choices else label, key=f"typed_{S.step}", max_chars=MAX_TEXT, disabled=busy)
     if ask["field"] == "uoM":
         st.html(f'<p class="soft">The quantity stays {screen.escape(screen.show(quantity(ask)))}. If the new unit means something else, '
                 "stop here and check with the seller.</p>")
