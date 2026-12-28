@@ -50,6 +50,21 @@ Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free 
 - Buyer and seller names, tax numbers and full addresses are not sent to the AI. For a province it gets the typed value and the city. For an item it gets the product, description, sale type, rate and unit.
 - Free Gemini uses what you send to improve Google's products. Use fake invoices only.
 
+## Put it online
+
+The app can run for free on [Streamlit Community Cloud](https://share.streamlit.io), straight from GitHub. The main file is `app.py`.
+
+1. Make a **new** Groq key, only for the online app. If something goes wrong, delete that key. The app then asks the visitor instead of the AI.
+2. Put the key in the app's "Secrets" on Streamlit, never in GitHub:
+
+```
+GROQ_API_KEY = "your new key"
+```
+
+Only Groq is used online. Gemini works only when there is a `.env` file, so only on your own computer. A Gemini key in "Secrets" is ignored, because the free plan may not serve visitors in Europe or the UK, and Google may use what is sent.
+
+There is no backup online. If Groq is down or its daily limit is used up, the app asks the visitor.
+
 ## Score the AI
 
 ```

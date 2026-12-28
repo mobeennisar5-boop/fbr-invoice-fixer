@@ -10,8 +10,10 @@ import logging
 import os
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
 from .checker import _blank
@@ -104,6 +106,23 @@ def choices_for(ask: dict, invoice: dict) -> list[str]:
     """The list to show a person for a question from the graph. Empty means they type the value."""
     # An unknown product code is asked for under 0052, and the list of sale types does not help there.
     return [] if ask["field"] == "hsCode" else allowed_answers(invoice, ask["code"], ask["item"])
+
+
+def load_keys(env_file: Path) -> None:
+    """Read the keys. Gemini is only used when they come from a .env file, so only on your own computer.
+
+    Free Gemini may not serve visitors in Europe or the UK, and Google may use what is sent. The .env file never goes
+    to GitHub, so it is never online, and a Gemini key that was put online by mistake is not used.
+    """
+    load_dotenv(env_file)
+    if not env_file.exists():
+        os.environ.pop("GEMINI_API_KEY", None)
+
+
+def services() -> str:
+    """The names of the AI services that can get a question, to tell the visitor. Empty when there is no key."""
+    names = {"GEMINI_API_KEY": "Google Gemini", "GROQ_API_KEY": "Groq"}
+    return " or ".join(name for key, name in names.items() if os.environ.get(key))
 
 
 def get_models() -> list[tuple[str, Any]]:

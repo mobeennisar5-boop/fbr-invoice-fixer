@@ -369,3 +369,19 @@ def test_suggestion_can_be_approved_for_all_items(app, invoice, item):
 def test_single_mistake_has_no_button_for_all(app):
     at = start(app, "Laptops sold by KG")
     assert not [b for b in at.button if b.key in ("save_all", "approve_all")] and at.button(key="save").label == "Use this value"
+
+
+@pytest.mark.parametrize("name, told", [("Groq", "Parts of it may go to Groq, so"), ("", "I will not use a real one")])
+def test_fake_switch_names_the_ai(app, monkeypatch, name, told):
+    monkeypatch.setattr(ai, "services", lambda: name)
+    app.run()
+    app.radio(key="source").set_value("Use my own file").run()
+    label = app.toggle(key="fake").label
+    assert told in label and ("may go to" in label) == bool(name)
+
+
+def test_the_app_checks_the_keys_before_every_step(app, monkeypatch):
+    checked = []
+    monkeypatch.setattr(ai, "load_keys", checked.append)
+    app.run()
+    assert [path.name for path in checked] == [".env"]

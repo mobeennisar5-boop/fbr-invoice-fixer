@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import dotenv.main
 import pytest
 
 from fbr_fixer import ai
@@ -240,3 +241,38 @@ def test_capitals_and_spaces_do_not_make_a_new_question(invoice, item):
     model = says(None)
     ask_all(with_units(invoice, item, ["box", "Box", " BOX ", "box\n"]), Visitor({}), model)
     assert len(model.seen) == 1
+
+
+# ---- Which AI may be used
+
+@pytest.fixture
+def keys(monkeypatch):
+    """Set the keys like the hosting page does. The old ones come back after the test."""
+    def ready(**values):
+        for name in ("GEMINI_API_KEY", "GROQ_API_KEY"):
+            monkeypatch.setenv(name, "")
+            monkeypatch.delenv(name)
+            if name in values:
+                monkeypatch.setenv(name, values[name])
+        monkeypatch.setattr(ai, "load_dotenv", dotenv.main.load_dotenv)
+    return ready
+
+
+def test_online_only_groq_is_used_even_with_a_gemini_key(keys, tmp_path, real_get_models):
+    keys(GEMINI_API_KEY="fake", GROQ_API_KEY="fake")
+    ai.load_keys(tmp_path / ".env")
+    assert [name for name, _ in real_get_models()] == ["Groq"] and ai.services() == "Groq"
+
+
+def test_on_your_own_computer_gemini_comes_first(keys, tmp_path, real_get_models):
+    keys()
+    (tmp_path / ".env").write_text("GEMINI_API_KEY=fake\nGROQ_API_KEY=fake\n", encoding="utf-8")
+    ai.load_keys(tmp_path / ".env")
+    assert [name for name, _ in real_get_models()] == ["Gemini", "Groq"] and ai.services() == "Google Gemini or Groq"
+
+
+def test_empty_keys_mean_no_ai(keys, tmp_path, real_get_models):
+    keys()
+    (tmp_path / ".env").write_text("GEMINI_API_KEY=\nGROQ_API_KEY=\n", encoding="utf-8")
+    ai.load_keys(tmp_path / ".env")
+    assert real_get_models() == [] and ai.services() == ""

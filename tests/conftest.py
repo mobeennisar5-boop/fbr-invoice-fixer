@@ -13,7 +13,7 @@ def no_real_ai(monkeypatch):
     """Tests must never use a real key, even when there is a .env file on this computer."""
     monkeypatch.setattr(ai, "get_models", lambda: [])
     monkeypatch.setattr("fbr_fixer.__main__.load_dotenv", lambda *_: None)
-    monkeypatch.setattr("dotenv.load_dotenv", lambda *_: None)  # app.py imports it from here
+    monkeypatch.setattr(ai, "load_dotenv", lambda *_: None)
 
 
 @pytest.fixture

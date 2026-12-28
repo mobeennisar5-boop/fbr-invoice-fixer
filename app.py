@@ -11,11 +11,10 @@ from functools import partial
 from pathlib import Path
 
 import streamlit as st
-from dotenv import load_dotenv
 from langgraph.types import Command
 from langsmith import tracing_context
 
-from fbr_fixer import screen
+from fbr_fixer import ai, screen
 from fbr_fixer.ai import Visitor, ai_propose, choices_for
 from fbr_fixer.checker import MAX_TEXT, match_allowed
 from fbr_fixer.excel import ExcelProblem, read_excel, template, to_excel
@@ -40,7 +39,7 @@ S = st.session_state
 
 def main() -> None:
     st.set_page_config(page_title="FBR Invoice Fixer", page_icon=":material/receipt_long:", layout="wide")
-    load_dotenv(HERE / ".env")
+    ai.load_keys(HERE / ".env")
     st.html(HERE / "style.css")
     for name, value in {"phase": "start", "step": 0, "example_name": next(iter(EXAMPLES)), "error": "", "open": False}.items():
         S.setdefault(name, value)
@@ -190,7 +189,8 @@ def start_panel() -> None:
                     st.download_button("Sample JSON", sample_file(), file_name="sample_invoice.json", mime="application/json", key="sample",
                                        icon=":material/download:", on_click="ignore", disabled=busy)
                 st.html('<p class="soft">No file yet? The template has a correct invoice to type over. The sample has three mistakes to fix.</p>')
-                fake = st.toggle("**This is a fake invoice.** Parts of it may go to an AI service, so I will not use a real one.",
+                goes_to = f"Parts of it may go to {ai.services()}, so " if ai.services() else ""
+                fake = st.toggle(f"**This is a fake invoice.** {goes_to}I will not use a real one.",
                                  key="fake", disabled=busy)
             ready = bool(file and fake)
     if busy:
