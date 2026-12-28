@@ -81,3 +81,10 @@ def test_the_same_fix_in_many_items_is_one_row():
     changes = [Change(None, "invoiceDate", "a", "b", "code")] + [Change(n, "uoM", "box", "KG", "person") for n in range(1, 51)]
     for html in (screen.so_far(changes), screen.changes_table(changes)):
         assert "Unit, items 1 to 50" in html and html.count("box") == 1
+
+
+@pytest.mark.parametrize("typed, words", [("52", "FBR error 0052"), ("0012", "0012 has the same fix as 0053"), ("0402", "no help for code 0402"),
+                                          ("abc", "not an error code"), ("<b>x</b>", "not an error code"), ("0091", "Leave it empty"), ("0009", "Empty")])
+def test_help_for_typed_codes(typed, words):
+    html = screen.code_help(typed)
+    assert words in html and "<b>x" not in html

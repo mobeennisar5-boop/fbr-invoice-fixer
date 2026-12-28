@@ -26,7 +26,7 @@ from fbr_fixer.screen import Change
 HERE = Path(__file__).parent
 CONFIG = {"configurable": {"thread_id": "one-invoice"}}  # every visitor gets their own graph, so one name is enough
 EXCEL = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-EXAMPLE, OWN = "Try an example", "Use my own file"
+EXAMPLE, OWN, CODE = "Try an example", "Use my own file", "I have an error code"
 ANOTHER = "Another value"
 EXAMPLES = {  # name: (file, note, the mistakes to circle on the start screen)
     "Three mistakes": ("0005_date_province_and_unit", "Date, province and unit. Best one to start with.",
@@ -174,8 +174,8 @@ def start_panel() -> None:
     st.html(screen.headline("Fix a rejected tax invoice, one mistake at a time",
                             "See what is wrong, read the suggested fix, and decide. Nothing changes until you approve it.", big=True))
     with st.container(key="choose", gap="small"):
-        st.html("<h2>Choose an invoice</h2>")
-        source = st.radio("Where the invoice comes from", [EXAMPLE, OWN], key="source", horizontal=True,
+        st.html("<h2>How do you want to start?</h2>")
+        source = st.radio("Where the invoice comes from", [EXAMPLE, OWN, CODE], key="source", horizontal=True,
                           label_visibility="collapsed", disabled=busy)
         if source == EXAMPLE:
             names = list(EXAMPLES)
@@ -183,6 +183,12 @@ def start_panel() -> None:
                                       captions=[note for _, note, _ in EXAMPLES.values()],
                                       label_visibility="collapsed", disabled=busy)
             ready = True
+        elif source == CODE:
+            with st.container(key="code_box", border=True):
+                st.selectbox("Error code from FBR’s reply", screen.code_choices(), index=None, key="code", accept_new_options=True,
+                             placeholder="Choose or type your code, such as 0052")
+                st.html('<p class="soft">You do not need to upload anything. No AI is used here, and nothing is saved.</p>')
+            return
         else:
             with st.container(key="own", border=True):
                 file = st.file_uploader("Our Excel template, or a JSON file in FBR’s format", type=["xlsx", "json"], key="file", disabled=busy)
@@ -314,6 +320,8 @@ def stopped_panel() -> None:
 def draw_sheet() -> str:
     phase = S.phase
     if phase in ("start", "checking"):
+        if S.source == CODE:
+            return screen.code_help(S.code) if S.get("code") else screen.empty_sheet("Choose your code, and the way to fix it will show here.")
         if S.source == OWN:
             return screen.empty_sheet("Your invoice will show here after the check.", checking=phase == "checking")
         file, _, mistakes = EXAMPLES[S.example_name]

@@ -1,0 +1,209 @@
+{
+  "about": "Help for people who already have an error code from FBR. Written from the document named in rulebook.json. Empty text in wrong or right means an empty field. also: other codes with the same fix.",
+  "help": {
+    "0001": {
+      "steps": [
+        "Check the seller's number. It may only have digits, without dashes or spaces: 7 or 9 for an NTN, 13 for a CNIC.",
+        "Compare every digit with the seller's own sales tax registration.",
+        "If the number is right and FBR still refuses it, the registration itself can be the problem. Ask FBR or your tax adviser."
+      ],
+      "wrong": "90000-01",
+      "right": "9000001",
+      "tip": "",
+      "also": []
+    },
+    "0002": {
+      "steps": [
+        "Remove dashes, spaces and letters from the buyer's number.",
+        "Count the digits: 13 for a CNIC, 7 or 9 for an NTN.",
+        "If the count is wrong, ask the buyer for the number. Do not add or remove a digit yourself."
+      ],
+      "wrong": "12345-6789012-3",
+      "right": "1234567890123",
+      "tip": "FBR's document allows 7 or 9 digits for an NTN here, but only 7 under code 0402. So a 9 digit NTN can still be refused.",
+      "also": []
+    },
+    "0005": {
+      "steps": [
+        "Write the year first, then the month, then the day, with dashes between them.",
+        "Check that day and month are not mixed up. 05/04/2025 can mean April or May.",
+        "In Excel, set the cell to Text, so Excel does not change the date again."
+      ],
+      "wrong": "21-Apr-2025",
+      "right": "2025-04-21",
+      "tip": "FBR's own message shows 01-DEC-2021, but its explanation and examples use 2025-04-21.",
+      "also": []
+    },
+    "0009": {
+      "steps": [
+        "Ask the buyer for the NTN or CNIC.",
+        "Type only the digits: 13 for a CNIC, 7 or 9 for an NTN.",
+        "If the buyer is really not registered for sales tax, set the buyer type to Unregistered. Then the number can be empty. Do not do this only to avoid the error."
+      ],
+      "wrong": "",
+      "right": "8000001",
+      "tip": "",
+      "also": []
+    },
+    "0013": {
+      "steps": [
+        "Find out which sale type this product has. If you are not sure, ask your tax adviser, because the tax depends on it.",
+        "Choose it from the list in your invoice software, or copy FBR's words exactly.",
+        "Check that the tax rate fits the sale type too."
+      ],
+      "wrong": "Normal sale",
+      "right": "Goods at Standard Rate (default)",
+      "tip": "",
+      "also": []
+    },
+    "0019": {
+      "steps": [
+        "Find the HS code of the product in Pakistan's customs tariff, or ask your supplier or tax adviser.",
+        "Type it with the dot, such as 0101.2100.",
+        "Do not use the code of a similar product. The code decides the tax."
+      ],
+      "wrong": "",
+      "right": "0101.2100",
+      "tip": "",
+      "also": [
+        "0044"
+      ]
+    },
+    "0046": {
+      "steps": [
+        "Check that a tax rate is typed on this item, with the % sign.",
+        "Check that the rate belongs to the sale type of this item.",
+        "If you change the rate, calculate the sales tax and the total again."
+      ],
+      "wrong": "17%",
+      "right": "18%",
+      "tip": "The example is for goods at standard rate. Your product can have another rate.",
+      "also": [
+        "0020"
+      ]
+    },
+    "0052": {
+      "steps": [
+        "Check the product code first. One wrong digit makes it another product.",
+        "If the product code is right, choose the sale type that FBR allows for it.",
+        "Then check the tax rate, because it depends on the sale type."
+      ],
+      "wrong": "A product code and a sale type that do not belong together",
+      "right": "A sale type that FBR allows for this product code",
+      "tip": "FBR can report this for the whole invoice and not say which item it is. Then check every item.",
+      "also": []
+    },
+    "0053": {
+      "steps": [
+        "Type exactly one of these two words: Registered or Unregistered.",
+        "Do not shorten the word.",
+        "If you choose Registered, the buyer's number is needed too."
+      ],
+      "wrong": "Regd",
+      "right": "Registered",
+      "tip": "",
+      "also": [
+        "0012"
+      ]
+    },
+    "0058": {
+      "steps": [
+        "Compare the two numbers. Often the seller's number was typed in the buyer's place by mistake.",
+        "Ask the buyer for the right NTN or CNIC and type it.",
+        "FBR does not accept an invoice from a business to itself."
+      ],
+      "wrong": "The same number for seller and buyer",
+      "right": "The buyer's own number",
+      "tip": "",
+      "also": []
+    },
+    "0073": {
+      "steps": [
+        "Look at the seller's address and find its province.",
+        "Write the name of the province, not the city.",
+        "Use the spelling from the list in your invoice software."
+      ],
+      "wrong": "Karachi",
+      "right": "Sindh",
+      "tip": "FBR's document only speaks of an empty province. That a city name is refused is our own reading.",
+      "also": []
+    },
+    "0074": {
+      "steps": [
+        "Find the province where the goods go. Usually it is in the buyer's address.",
+        "Write the name of the province, not the city.",
+        "Use the spelling from the list in your invoice software."
+      ],
+      "wrong": "Lahore",
+      "right": "Punjab",
+      "tip": "FBR's document only speaks of an empty province. That a city name is refused is our own reading.",
+      "also": []
+    },
+    "0090": {
+      "steps": [
+        "Check that the sale type is right. The retail price is needed for 3rd Schedule goods.",
+        "Find the fixed or retail price of the product.",
+        "Type it as a plain number, and calculate the sales tax from it."
+      ],
+      "wrong": "",
+      "right": "1000",
+      "tip": "FBR's document does not say if this is the price of one piece or of the whole line. We read it as the whole line. Check this with your tax adviser.",
+      "also": []
+    },
+    "0091": {
+      "steps": [
+        "Make the extra tax field completely empty. A 0 is not empty.",
+        "If a real amount is there, do not just delete it. First find out why it was typed.",
+        "Check that the sale type of this item is right."
+      ],
+      "wrong": "0",
+      "right": "",
+      "tip": "FBR's document does not say for which sale types this is. That it covers reduced rate goods is our own reading.",
+      "also": []
+    },
+    "0099": {
+      "steps": [
+        "Look up which units FBR allows for this product code. Your invoice software may show them in a list.",
+        "Choose the unit that you really sold in, with FBR's exact words.",
+        "Check the quantity again. 5 KG and 5 pieces are not the same."
+      ],
+      "wrong": "KG, for laptops",
+      "right": "Numbers, pieces, units",
+      "tip": "",
+      "also": []
+    },
+    "0102": {
+      "steps": [
+        "This code is for 3rd Schedule goods. Their tax comes from the retail price, not from the sales value.",
+        "Calculate: retail price x tax rate. For 1,000 at 18% the sales tax is 180.",
+        "Type the result in the sales tax field, and check the total."
+      ],
+      "wrong": "150",
+      "right": "180",
+      "tip": "FBR's document does not print the formula. We read the retail price as the price of the whole line.",
+      "also": []
+    },
+    "0104": {
+      "steps": [
+        "Calculate: sales value without tax x tax rate. For 1,000 at 18% the sales tax is 180.",
+        "If the result is different from what you typed, check the sales value and the rate first.",
+        "Correct the wrong one, and check the total."
+      ],
+      "wrong": "150",
+      "right": "180",
+      "tip": "FBR's document gives no rule for rounding. Use two decimals.",
+      "also": []
+    },
+    "0300": {
+      "steps": [
+        "Read the end of FBR's message. It names the field and the item.",
+        "Type only a number there: no commas, no Rs, no letters, no minus sign.",
+        "If there is no amount, FBR's own examples use 0. Extra tax is different: see code 0091."
+      ],
+      "wrong": "Rs 1,000",
+      "right": "1000",
+      "tip": "FBR's document does not list what makes a number wrong. The points here are our own reading.",
+      "also": []
+    }
+  }
+}

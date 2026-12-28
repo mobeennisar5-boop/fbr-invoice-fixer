@@ -405,3 +405,28 @@ def test_terms_and_privacy_are_on_every_page(app, invoice):
         box = next(e for e in at.expander if e.label == "Terms and privacy")
         words = " ".join(m.value for m in box.markdown)
         assert "not connected to FBR" in words and "outside AI service" in words and "Use only made-up invoices" in words
+
+
+def with_code(app, text_):
+    app.run()
+    app.radio(key="source").set_value("I have an error code").run()
+    return app.selectbox(key="code").set_value(text_).run() if text_ else app
+
+
+def test_code_help_needs_no_file_and_no_button(app):
+    at = with_code(app, None)
+    assert "Choose your code" in text(at) and not [b for b in at.button if b.key == "check"]
+
+
+def test_every_code_in_the_list_shows_its_help(app):
+    at = with_code(app, None)
+    assert len(at.selectbox(key="code").options) == 18
+    for option in at.selectbox(key="code").options:
+        page = text(at.selectbox(key="code").set_value(option).run())
+        assert "How to fix it" in page and f"FBR error {option[:4]}" in page
+
+
+def test_going_back_from_the_code_help(app):
+    at = with_code(app, "0009: The buyer’s number is missing")
+    at.radio(key="source").set_value("Try an example").run()
+    assert "Laptop computer" in text(at) and at.button(key="check")

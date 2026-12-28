@@ -8,7 +8,7 @@ from html import escape
 from typing import Any
 
 from .ai import MAX_NEW_QUESTIONS
-from .rulebook import load_rulebook
+from .rulebook import help_code, load_help, load_rulebook, load_source, read_code
 
 PAUSE = 1.1  # seconds, so the person can see what was approved before the next question comes
 PIECES = "Numbers, pieces, units"
@@ -200,6 +200,41 @@ def _fixed(change: Change, fresh: bool, short: bool = False) -> str:
     old = "" if is_blank(change.old) else f'<s class="old{anim}">{escape(word(change.old))}</s> '
     new = "blank" if is_blank(change.new) else word(change.new)
     return f'<span>{old}<b class="ink{anim}">{escape(new)}</b></span>'
+
+
+def code_choices() -> list[str]:
+    return [f"{code}: {rule.title}" for code, rule in load_rulebook().items()]
+
+
+def code_help(text: str) -> str:
+    """The page for one error code. text is what the person chose or typed."""
+    typed = read_code(text)
+    code = help_code(typed)
+    source, url = load_source()
+    document = f'<a href="{url}" target="_blank" rel="noopener">{escape(source)}</a>'
+    if code is None:
+        what = f"We have no help for code {typed}" if typed else "That is not an error code"
+        why = f"We know {len(load_rulebook())} codes, and we do not guess about others." if typed else "A code has four digits, such as 0052."
+        return f'<section class="sheet help"><h2>{what}</h2><p>{why} All codes are in {document}.</p></section>'
+
+    rule, help_ = load_rulebook()[code], load_help()[code]
+    same = f'<div class="note"><b>{typed} has the same fix as {code}.</b></div>' if typed != code else ""
+    place = f"{LABELS[rule.field]} (<code>{rule.field}</code>)" if rule.field in LABELS else "The field that FBR’s message names"
+    if rule.level == "item":
+        place += ", on the item that FBR’s reply names"
+    steps = "".join(f"<li>{_nice(step)}</li>" for step in help_.steps)
+    tip = f'<div class="note"><b>Good to know:</b> {_nice(help_.tip)}</div>' if help_.tip else ""
+    return (
+        f'<section class="sheet help"><div><h2>{_nice(rule.title)}</h2><p class="soft">FBR error {code}: “{escape(rule.message)}”</p></div>{same}'
+        f"<div><h3>What it means</h3><p>{_nice(rule.meaning)}</p></div><div><h3>Where to look</h3><p>{place}</p></div>"
+        f"<div><h3>How to fix it</h3><ol>{steps}</ol></div>"
+        f'<dl class="facts"><div><dt>Wrong</dt><dd class="was">{_nice(help_.wrong) or "Empty"}</dd></div>'
+        f'<div><dt>Right</dt><dd class="now">{_nice(help_.right) or "Leave it empty"}</dd></div></dl>{tip}'
+        f'<p class="soft source">From {document}, page {rule.page}, in our own easy words. FBR can change its rules, so check with FBR or your tax adviser.</p></section>')
+
+
+def _nice(text: str) -> str:
+    return escape(text.replace("'", "’"))
 
 
 def _grouped(changes: list[Change]) -> list[tuple[str, Change]]:
