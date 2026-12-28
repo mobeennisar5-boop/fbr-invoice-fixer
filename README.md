@@ -1,5 +1,7 @@
 # FBR Invoice Fixer
 
+[![Tests](https://github.com/mobeennisar5-boop/fbr-invoice-fixer/actions/workflows/tests.yml/badge.svg)](https://github.com/mobeennisar5-boop/fbr-invoice-fixer/actions/workflows/tests.yml)
+
 An AI agent that finds and fixes errors in tax invoices rejected by FBR (Pakistan). A person approves every fix.
 
 **Status:** the practice checker, the LangGraph flow with approval, the fixes by normal code and AI, the screen and the scoring are ready. The online version comes next. See [docs/build-plan.md](docs/build-plan.md).
@@ -11,7 +13,7 @@ An AI agent that finds and fixes errors in tax invoices rejected by FBR (Pakista
 You need Python 3.11 or newer. Open a terminal in this folder:
 
 ```
-pip install langgraph langchain-google-genai langchain-groq python-dotenv openpyxl pytest "streamlit>=1.69,<1.70"
+pip install -r requirements.txt
 streamlit run app.py
 ```
 
@@ -34,6 +36,7 @@ python -m fbr_fixer examples/0002_dashes_in_buyer_number.json --fix
 Run the tests (they need no key and no internet):
 
 ```
+pip install pytest
 python -m pytest
 ```
 
@@ -52,7 +55,7 @@ Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free 
 
 ## Put it online
 
-The app can run for free on [Streamlit Community Cloud](https://share.streamlit.io), straight from GitHub. The main file is `app.py`.
+The app can run for free on [Streamlit Community Cloud](https://share.streamlit.io), straight from GitHub. The main file is `app.py`. Choose Python 3.14 under "Advanced settings". `requirements.txt` has the exact versions that were tested.
 
 1. Make a **new** Groq key, only for the online app. If something goes wrong, delete that key. The app then asks the visitor instead of the AI.
 2. Put the key in the app's "Secrets" on Streamlit, never in GitHub:
@@ -101,6 +104,8 @@ The hidden test had 15 questions for the AI. When sale types moved to normal cod
 
 ## What is inside
 
+- `TERMS.md` has the terms and the privacy text, which the app shows at the bottom of the page.
+- `requirements.txt` has the exact version of every package. GitHub runs all tests with them after every push.
 - `app.py` is the Streamlit screen. `style.css` and `.streamlit/config.toml` hold its look.
 - `fbr_fixer/screen.py` draws the invoice and writes the words on the screen.
 - `fbr_fixer/excel.py` makes the Excel template, and reads and writes invoices in it. No AI is used for this.
@@ -125,6 +130,7 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 - The screen is tested with Streamlit 1.69. After an upgrade, the look must be checked again.
 - Does not check further tax, total value, or SRO numbers.
 - The limit of 10 AI questions starts again when the page is opened again. It protects against accidents, not against somebody who wants to break it.
+- `pillow` 13.0.0, which Streamlit installs, has a known problem (CVE-2026-137940) in a function for doing arithmetic with pictures. The app does not use that function and accepts no pictures. Update it when 13.1.0 is out.
 - At most 200 items in one invoice, and 500 characters in one field. A bigger invoice is refused, never shortened.
 - Excel files must use our template. PDF files and photos cannot be read.
 - The hidden test is small (14 questions for the AI), so its scores are a check, not proof.

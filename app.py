@@ -56,6 +56,8 @@ def main() -> None:
          "done": done_panel, "stopped": stopped_panel}[S.phase]()
     with right:
         st.html(draw_sheet())
+    with st.container(key="terms"), st.expander("Terms and privacy"):
+        st.markdown(terms())
     if S.step:
         to_top()
 
@@ -347,6 +349,11 @@ def changes_now() -> list[Change]:
 def known_answers() -> dict:
     """AI answers for all visitors, so the same question is not asked twice. Empty again after a restart."""
     return {}
+
+
+@st.cache_data
+def terms() -> str:
+    return (HERE / "TERMS.md").read_text(encoding="utf-8")
 
 
 @st.cache_data

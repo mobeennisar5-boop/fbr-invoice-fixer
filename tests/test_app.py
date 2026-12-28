@@ -397,3 +397,11 @@ def test_the_app_checks_the_keys_before_every_step(app, monkeypatch):
     monkeypatch.setattr(ai, "load_keys", checked.append)
     app.run()
     assert [path.name for path in checked] == [".env"]
+
+
+def test_terms_and_privacy_are_on_every_page(app, invoice):
+    app.run()
+    for at in (app, start(app)):
+        box = next(e for e in at.expander if e.label == "Terms and privacy")
+        words = " ".join(m.value for m in box.markdown)
+        assert "not connected to FBR" in words and "outside AI service" in words and "Use only made-up invoices" in words

@@ -117,7 +117,7 @@ Before the public link, the five problems from the security audit are fixed one 
 - [x] 10.2: remember AI answers, and limit new AI questions for each visitor. One answer can also fix the same mistake in many items
 - [x] 10.3: only Groq online
 - [x] 10.4: say "simulation" on the result and in the fixed files
-- [ ] 10.5: lock the package versions
+- [x] 10.5: lock the package versions, run the tests on GitHub, and show terms and privacy in the app
 
 Then:
 - [ ] Needs from Been: a GitHub repository and a Streamlit account.

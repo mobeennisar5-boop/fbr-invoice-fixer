@@ -14,6 +14,7 @@
 .stHtml h1.title.big { font-size: 42px; line-height: 1.1; }
 .stHtml p.small { margin-top: 10px; color: #35405F; text-wrap: pretty; }
 .soft { color: #4C5878; }
+.st-key-terms { margin-top: 28px; }
 .card { background: #FFF; border: 1px solid #C5CEDF; border-radius: 6px; padding: 20px; margin: 0; }
 .note { background: #FFF0AE; border-radius: 6px; padding: 16px 20px; }
 .stHtml p.problem { color: #8F2017; font-weight: 600; }
