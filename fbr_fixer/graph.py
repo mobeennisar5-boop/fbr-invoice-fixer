@@ -12,9 +12,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
 from .checker import MAX_TEXT, UnsupportedInvoice, bad_number_field, is_too_long, validate
-from .fixes import Fix, apply_fix, propose
+from .fixes import Fix, apply_fix, plain, propose
 from .rulebook import load_reference, load_rulebook
 
+GROUPED = ("0013", "0046", "0052", "0099")  # sale type, rate and unit: one answer can be right for many items
 MAX_TRIES = 3  # for the same error, so an invoice with many different errors can still be fixed
 
 Proposer = Callable[[dict, str, int | None], Fix | None]
@@ -113,9 +114,10 @@ def person_decides(state: State) -> State:
     rule = load_rulebook()[error["code"]]
     ask = error | {"kind": "approve" if proposal else "answer", "message": rule.message, "meaning": rule.meaning}
     ask |= proposal or {"old": _current(state["invoice"], error)}
+    ask["same"] = _same_mistake(state)
 
     reply = interrupt(ask)
-    while problem := _problem(reply, proposal):
+    while problem := _problem(reply, ask):
         reply = interrupt(ask | {"problem": problem})
 
     if reply["action"] == "reject":
@@ -125,21 +127,28 @@ def person_decides(state: State) -> State:
             "status": "handed_over",
             "message": "The fix was rejected, so a person takes over.",
         }
+    items = ask["same"] if reply.get("all") else [error["item"]]
     if reply["action"] == "approve":
-        return {"decision": proposal | {"decision": "approve"}}
+        return {"decision": proposal | {"decision": "approve", "items": items}}
     typed = {"old": ask["old"], "new": reply["value"], "reason": "Typed by a person.", "by": "person"}
-    return {"decision": typed | {"decision": "answer"}}
+    return {"decision": typed | {"decision": "answer", "items": items}}
 
 
 def apply_decision(state: State) -> State:
-    error, decision = state["error"], state["decision"]
-    path = (error["field"],) if error["item"] is None else ("items", error["item"] - 1, error["field"])
-    fix = Fix(path, decision["old"], decision["new"], decision["reason"], decision["by"])
-    key = _key(error["code"], error["item"])
+    decision = dict(state["decision"])
+    invoice, history, tries = state["invoice"], list(state["history"]), dict(state["tries"])
+    for item in decision.pop("items"):
+        error = state["error"] | {"item": item}
+        path = (error["field"],) if item is None else ("items", item - 1, error["field"])
+        old = decision["old"] if item == state["error"]["item"] else _current(invoice, error)
+        invoice = apply_fix(invoice, Fix(path, old, decision["new"], decision["reason"], decision["by"]))
+        history.append(error | decision | {"old": old})
+        key = _key(error["code"], item)
+        tries[key] = tries.get(key, 0) + 1
     return {
-        "invoice": apply_fix(state["invoice"], fix),
-        "history": state["history"] + [error | decision],
-        "tries": state["tries"] | {key: state["tries"].get(key, 0) + 1},
+        "invoice": invoice,
+        "history": history,
+        "tries": tries,
         "error": None,
         "proposal": None,
         "decision": None,
@@ -150,15 +159,33 @@ def _key(code: str, item: int | None) -> str:
     return f"{code}:{item or 'invoice'}"
 
 
+def _same_mistake(state: State) -> list[int]:
+    """Numbers of all items that one answer can fix, or an empty list when it is only this item."""
+    error, items = state["error"], state["invoice"].get("items")
+    if error["code"] not in GROUPED or error["field"] == "hsCode":
+        return []
+
+    def alike(item: dict) -> list[str]:
+        return [plain(item.get(field)) for field in ("hsCode", "uoM", "saleType", "rate")]
+
+    this = alike(items[error["item"] - 1])
+    statuses = state["response"]["validationResponse"]["invoiceStatuses"]
+    same = [number for number, (item, status) in enumerate(zip(items, statuses), start=1)
+            if status["errorCode"] == error["code"] and alike(item) == this]
+    return same if len(same) > 1 else []
+
+
 def _current(invoice: dict, error: dict) -> Any:
     holder = invoice if error["item"] is None else invoice["items"][error["item"] - 1]
     return holder.get(error["field"])
 
 
-def _problem(reply: Any, proposal: dict | None) -> str | None:
+def _problem(reply: Any, ask: dict) -> str | None:
     """Why the person's reply cannot be used, or None when it is clear."""
-    action = reply.get("action") if isinstance(reply, dict) else None
-    if action == "reject" or (action == "approve" and proposal):
+    action, suggested = reply.get("action") if isinstance(reply, dict) else None, ask["kind"] == "approve"
+    if action in ("approve", "answer") and reply.get("all") and not ask["same"]:
+        return "No other item has the same mistake."
+    if action == "reject" or (action == "approve" and suggested):
         return None
     if action == "approve":
         return "There is no suggestion to approve. Please type the correct value or reject."

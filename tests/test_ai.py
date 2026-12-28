@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from fbr_fixer import ai
-from fbr_fixer.ai import Choice, ai_propose, allowed_answers
+from fbr_fixer.ai import Choice, Visitor, ai_propose, allowed_answers
 from fbr_fixer.rulebook import load_rulebook
 
 CASES = json.loads((Path(__file__).parent.parent / "evals" / "cases_dev.json").read_text(encoding="utf-8"))
@@ -162,3 +162,81 @@ def test_empty_province_is_still_sent_because_the_city_can_tell(no_province):
 def test_only_units_and_provinces_go_to_the_ai():
     """A sale type or a rate is a tax decision. AI made up tax rules here, so normal code or a person decides."""
     assert {code for code, rule in load_rulebook().items() if rule.fixer == "ai"} == {"0073", "0074", "0099"}
+
+
+# ---- Remembered answers, and the limit for each visitor
+
+def with_units(invoice, item, units):
+    return invoice | {"items": [item | {"uoM": unit} for unit in units]}
+
+
+def ask_all(invoice, visitor, model):
+    """Ask about the unit of every item. Returns why there was no suggestion, for the items without one."""
+    told = []
+    for number in range(1, len(invoice["items"]) + 1):
+        ai_propose(invoice, "0099", number, [("Fake", model)], told.append, visitor)
+    return told
+
+
+def test_the_same_question_is_asked_once(invoice, item):
+    model = says("Numbers, pieces, units")
+    assert ask_all(with_units(invoice, item, ["box"] * 200), Visitor({}), model) == []
+    assert len(model.seen) == 1
+
+
+def test_not_sure_is_remembered_too(invoice, item):
+    model = says(None)
+    assert ask_all(with_units(invoice, item, ["box"] * 3), Visitor({}), model) == ["not sure"] * 3
+    assert len(model.seen) == 1
+
+
+def test_visitor_has_a_limited_number_of_new_questions(invoice, item):
+    model, visitor = says(None), Visitor({})
+    many = with_units(invoice, item, [f"box {n}" for n in range(200)])
+    assert ask_all(many, visitor, model) == ["not sure"] * 10 + ["limit"] * 190
+    assert len(model.seen) == 10
+    assert ask_all(with_units(invoice, item, ["box 3"]), visitor, model) == ["not sure"]  # remembered, so still free
+
+
+def test_visitors_share_answers_but_not_the_limit(invoice, item):
+    model, answers = says(None), {}
+    ten = with_units(invoice, item, [f"box {n}" for n in range(10)])
+    first, second = Visitor(answers), Visitor(answers)
+    ask_all(ten, first, model)
+    ask_all(ten, second, model)
+    assert len(model.seen) == 10
+    assert ask_all(with_units(invoice, item, ["sack"]), first, model) == ["limit"]
+    assert ask_all(with_units(invoice, item, ["sack"]), second, model) == ["not sure"]
+
+
+@pytest.mark.parametrize("bad", [TimeoutError(), Choice(value="Mars", reason="?")])
+def test_bad_answers_are_not_remembered_but_count(no_province, bad):
+    visitor = Visitor({})
+    assert ai_propose(no_province, "0074", None, [("Fake", FakeAI(bad))], visitor=visitor) is None
+    assert ai_propose(no_province, "0074", None, [("Fake", says("Azad Jammu and Kashmir"))], visitor=visitor)
+    assert visitor.asked == 2
+
+
+def test_without_a_key_nothing_is_counted(no_province):
+    visitor, told = Visitor({}), []
+    ai_propose(no_province, "0074", None, [], told.append, visitor)
+    assert (visitor.asked, told) == (0, ["off"])
+
+
+def test_memory_does_not_grow_without_end(invoice, item, monkeypatch):
+    monkeypatch.setattr(ai, "MAX_REMEMBERED", 5)
+    answers = {}
+    ask_all(with_units(invoice, item, [f"box {n}" for n in range(9)]), Visitor(answers), says(None))
+    assert 0 < len(answers) <= 5
+
+
+def test_invoice_text_is_not_kept_in_the_memory(invoice, item):
+    answers = {}
+    ask_all(with_units(invoice, item | {"productDescription": "My secret product"}, ["box"]), Visitor(answers), says(None))
+    assert answers and "secret" not in str(answers)
+
+
+def test_capitals_and_spaces_do_not_make_a_new_question(invoice, item):
+    model = says(None)
+    ask_all(with_units(invoice, item, ["box", "Box", " BOX ", "box\n"]), Visitor({}), model)
+    assert len(model.seen) == 1

@@ -170,3 +170,12 @@ def test_reason_for_asking_again_is_shown(tmp_path, invoice, typing, capsys):
     typing("t", "1" * 501, "r")
     main([str(path), "--fix"])
     assert "500 characters" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("answer, left", [("y", 0), ("n", 1)])
+def test_fix_can_use_one_value_for_all_items(tmp_path, invoice, item, typing, capsys, answer, left):
+    path = write(tmp_path, json.dumps(invoice | {"items": [item | {"uoM": "box"}] * 2}))
+    typing("t", "1", answer)
+    main([path, "--fix"])
+    out = capsys.readouterr().out
+    assert "Items 1 and 2 have the same mistake" in out and out.count("Item 2: 0099") == left

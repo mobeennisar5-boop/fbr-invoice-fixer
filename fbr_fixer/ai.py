@@ -1,24 +1,28 @@
-"""AI suggestions for the 6 error codes where the right word must be chosen from a list.
+"""AI suggestions for the 3 error codes where the right word must be chosen from a list.
 
 Normal code makes the list of allowed answers. The AI picks one of them or says it is not sure.
 None means there is no safe suggestion, so the graph asks a person.
 """
 
+import hashlib
 import json
 import logging
 import os
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 from .checker import _blank
-from .fixes import Fix, allowed_answers
+from .fixes import Fix, allowed_answers, plain
 from .rulebook import load_reference, load_rulebook
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 GROQ_MODEL = "openai/gpt-oss-120b"
 TIMEOUT = 20  # seconds, before we try the backup
+MAX_NEW_QUESTIONS = 10  # for one visitor of the screen, because the free AI plans have a daily limit
+MAX_REMEMBERED = 500  # answers
 
 INSTRUCTIONS = """You help to correct one field of a rejected sales tax invoice from Pakistan.
 Choose the allowed answer that means the same as the typed value, or that the facts clearly support.
@@ -40,12 +44,22 @@ class Choice(BaseModel):
     reason: str = Field(description="One short sentence in easy English.")
 
 
+@dataclass
+class Visitor:
+    """One visitor of the screen. All visitors share the remembered answers, but everybody has an own limit."""
+
+    answers: dict[str, Choice]
+    asked: int = 0
+
+
 def ai_propose(invoice: dict, code: str, item: int | None, models: list | None = None,
-               report: Callable[[str], None] = lambda _: None) -> Fix | None:
+               report: Callable[[str], None] = lambda _: None, visitor: Visitor | None = None) -> Fix | None:
     """Suggest a fix for one AI error code. Works like fixes.propose().
 
     When the AI gives no suggestion, report is told why: "empty" (nothing was typed, so the AI is not
-    asked), "off" (no key), "down", "not sure" or "off list".
+    asked), "limit", "off" (no key), "down", "not sure" or "off list".
+
+    Without a visitor (command line and scoring) nothing is remembered and there is no limit.
     """
     allowed = allowed_answers(invoice, code, item)
     if not allowed:
@@ -58,10 +72,28 @@ def ai_propose(invoice: dict, code: str, item: int | None, models: list | None =
         return None
 
     models = get_models() if models is None else models
-    choice = _choose(_facts(invoice, code, item), allowed, models)
-    if choice is None:
-        report("down" if models else "off")
+    if not models:
+        report("off")
         return None
+    facts = _facts(invoice, code, item)
+    question = json.dumps({"facts": facts, "allowed answers": allowed}, ensure_ascii=False, default=str)
+    same = json.dumps([[plain(fact) for fact in facts.values()], allowed])
+    key = hashlib.sha256(same.encode()).hexdigest()  # so the question itself is not kept
+    choice = visitor.answers.get(key) if visitor else None
+    if choice is None:
+        if visitor:
+            if visitor.asked >= MAX_NEW_QUESTIONS:
+                report("limit")
+                return None
+            visitor.asked += 1  # also when the AI fails, because a failed question can use up the limit too
+        choice = _choose(question, models)
+        if choice is None:
+            report("down")
+            return None
+        if visitor and choice.value in (None, *allowed):
+            if len(visitor.answers) >= MAX_REMEMBERED:
+                visitor.answers.clear()
+            visitor.answers[key] = choice
     if choice.value not in allowed:
         report("not sure" if choice.value is None else "off list")
         return None
@@ -111,8 +143,7 @@ def _city(address: Any) -> str:
     return address.rsplit(",", 1)[1].strip() if isinstance(address, str) and "," in address else ""
 
 
-def _choose(facts: dict, allowed: list[str], models: list) -> Choice | None:
-    question = json.dumps({"facts": facts, "allowed answers": allowed}, ensure_ascii=False, default=str)
+def _choose(question: str, models: list) -> Choice | None:
     for name, model in models:
         try:
             choice = model.invoke([("system", INSTRUCTIONS), ("human", question)])

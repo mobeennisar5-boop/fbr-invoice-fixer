@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from html import escape
 from typing import Any
 
+from .ai import MAX_NEW_QUESTIONS
 from .rulebook import load_rulebook
 
 PAUSE = 1.1  # seconds, so the person can see what was approved before the next question comes
@@ -94,6 +95,7 @@ def no_suggestion(ask: dict, ai_note: str) -> str:
     if fixer == "ai":
         return {"off": "The AI is switched off here, because there is no key.",
                 "empty": "This was left empty and more than one answer is possible, so only you can know.",
+                "limit": f"You have used the {MAX_NEW_QUESTIONS} AI questions for this visit.",
                 "down": "The AI could not answer just now.",
                 "off list": "The AI gave an answer that is not in our list, so the app did not use it."}.get(ai_note, "The AI was not sure, so it did not guess.")
     return "There is no single sure answer, so the app did not guess."
@@ -110,11 +112,11 @@ def suggestion(ask: dict, choices: list[str]) -> str:
     return '<dl class="card facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
 
 
-def so_far(changes: list[Change], fresh: Change | None = None) -> str:
+def so_far(changes: list[Change], fresh: list[Change] = ()) -> str:
     """The short list of fixes under the question."""
     if not changes:
         return ""
-    rows = "".join(f"<div><span>{escape(_label(c))}</span><span>{_fixed(c, c == fresh)}</span></div>" for c in changes)
+    rows = "".join(f"<div><span>{escape(label)}</span><span>{_fixed(c, c in fresh)}</span></div>" for label, c in _grouped(changes))
     return f'<section class="sofar"><h2>Fixed so far</h2>{rows}</section>'
 
 
@@ -122,8 +124,8 @@ def changes_table(changes: list[Change]) -> str:
     if not changes:
         return ""
     rows = "".join(
-        f'<tr><th scope="row">{escape(_label(c))}</th><td class="was">{escape(show(c.old))}</td>'
-        f'<td class="now">{escape(show(c.new))}</td><td>{FOUND_BY[c.by]}</td></tr>' for c in changes)
+        f'<tr><th scope="row">{escape(label)}</th><td class="was">{escape(show(c.old))}</td>'
+        f'<td class="now">{escape(show(c.new))}</td><td>{FOUND_BY[c.by]}</td></tr>' for label, c in _grouped(changes))
     return ('<section class="card"><h2>What changed</h2><div class="scroll"><table class="lines changes"><thead><tr>'
             '<th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Found by</th>'
             f"</tr></thead><tbody>{rows}</tbody></table></div></section>")
@@ -134,10 +136,10 @@ def empty_sheet(text: str, checking: bool = False) -> str:
 
 
 def sheet(invoice: dict, wrong: list[Place] = (), changes: list[Change] = (), active: bool = False,
-          fresh: Change | None = None, foot: str = "", checking: bool = False, stamp: bool = False) -> str:
+          fresh: list[Change] = (), foot: str = "", checking: bool = False, stamp: bool = False) -> str:
     """Draw the invoice. Wrong fields get a red circle, and fixed fields show the old and the new value.
 
-    active adds the yellow marker. fresh is the change that was made just now, so only that one is animated.
+    active adds the yellow marker. fresh is what was changed just now, so only that is animated.
     """
     fixed = {c.place: c for c in changes}
 
@@ -147,7 +149,7 @@ def sheet(invoice: dict, wrong: list[Place] = (), changes: list[Change] = (), ac
             return (f'<span class="wrong"><span class="hl{" on" if active else ""}"></span><span class="ring"></span>'
                     f"<b>{escape(text)}</b></span>")
         if place in fixed:
-            return _fixed(fixed[place], fixed[place] == fresh, short=True)
+            return _fixed(fixed[place], fixed[place] in fresh, short=True)
         return f"<span>{escape(text)}</span>"
 
     def extra(item: int | None, fields: list[str]) -> str:
@@ -200,8 +202,28 @@ def _fixed(change: Change, fresh: bool, short: bool = False) -> str:
     return f'<span>{old}<b class="ink{anim}">{escape(new)}</b></span>'
 
 
-def _label(change: Change) -> str:
-    return LABELS[change.field] + (f", item {change.item}" if change.item else "")
+def _grouped(changes: list[Change]) -> list[tuple[str, Change]]:
+    """One row for the same fix in many items, with a label such as "Unit, items 1 to 11"."""
+    groups: dict[str, list[Change]] = {}
+    for c in changes:
+        groups.setdefault(repr((c.field, c.old, c.new, c.by)), []).append(c)
+    return [(LABELS[g[0].field] + _of_items([c.item for c in g if c.item]), g[0]) for g in groups.values()]
+
+
+def _of_items(numbers: list[int]) -> str:
+    return f", item{'s' if len(numbers) > 1 else ''} {item_numbers(numbers)}" if numbers else ""
+
+
+def item_numbers(numbers: list[int]) -> str:
+    """[1, 3, 4, 5, 9] is "1, 3 to 5 and 9"."""
+    runs: list[list[int]] = []
+    for n in numbers:
+        if runs and n == runs[-1][-1] + 1:
+            runs[-1].append(n)
+        else:
+            runs.append([n])
+    parts = [part for run in runs for part in ([f"{run[0]} to {run[-1]}"] if len(run) > 2 else map(str, run))]
+    return " and ".join(filter(None, [", ".join(parts[:-1]), parts[-1]]))
 
 
 def _unit(value: Any, quantity: Any = None) -> str:

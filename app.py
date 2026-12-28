@@ -16,7 +16,7 @@ from langgraph.types import Command
 from langsmith import tracing_context
 
 from fbr_fixer import screen
-from fbr_fixer.ai import ai_propose, choices_for
+from fbr_fixer.ai import Visitor, ai_propose, choices_for
 from fbr_fixer.checker import MAX_TEXT, match_allowed
 from fbr_fixer.excel import ExcelProblem, read_excel, template, to_excel
 from fbr_fixer.fixes import typed_value
@@ -44,6 +44,8 @@ def main() -> None:
     st.html(HERE / "style.css")
     for name, value in {"phase": "start", "step": 0, "example_name": next(iter(EXAMPLES)), "error": "", "open": False}.items():
         S.setdefault(name, value)
+    if "visitor" not in S:
+        S.visitor = Visitor(known_answers())
 
     st.html('<header class="bar"><b>FBR Invoice Fixer</b><span>Simulated FBR checker with fake invoices. '
             "Not connected to the real FBR.</span></header>")
@@ -72,7 +74,7 @@ def run(send, new: bool = False) -> None:
     try:
         if new:
             S.ai_note = {}
-            S.graph = build_graph(partial(ai_propose, report=partial(S.ai_note.__setitem__, "why")))
+            S.graph = build_graph(partial(ai_propose, report=partial(S.ai_note.__setitem__, "why"), visitor=S.visitor))
         S.ai_note.clear()
         S.result = invoke(send)
     except Exception:  # a strange uploaded file must not leave the visitor on a broken page
@@ -83,7 +85,7 @@ def run(send, new: bool = False) -> None:
         S.error = ""
     time.sleep(max(0.0, screen.PAUSE - (time.monotonic() - began)))
     S.step += 1
-    S.open, S.pending = False, None
+    S.open, S.pending = False, []
     st.rerun()
 
 
@@ -115,12 +117,12 @@ def check() -> None:
     S.phase = "checking"
 
 
-def approve() -> None:
+def approve(every: bool = False) -> None:
     ask = question(S.result)
-    save({"action": "approve"}, Change(ask["item"], ask["field"], ask["old"], ask["new"], ask["by"]))
+    save({"action": "approve", "all": every}, ask, ask["new"], ask["by"])
 
 
-def save_own_value() -> None:
+def save_own_value(every: bool = False) -> None:
     """The person picked or typed a value. An answer outside the allowed list is refused here, before it is used."""
     ask = question(S.result)
     picked = S.get(f"pick_{S.step}")
@@ -135,11 +137,17 @@ def save_own_value() -> None:
             S.error = f"The checker does not accept “{screen.show(value)}” here."
             return
         value = allowed
-    save({"action": "answer", "value": value}, Change(ask["item"], ask["field"], ask["old"], value, "person"))
+    save({"action": "answer", "value": value, "all": every}, ask, value, "person")
 
 
-def save(reply: dict, change: Change) -> None:
-    S.reply, S.pending, S.phase, S.error = reply, change, "saving", ""
+def save(reply: dict, ask: dict, new, by: str) -> None:
+    """Remember the decision and what it changes, so it can be shown while the graph works."""
+    def old(item):
+        return S.result["invoice"]["items"][item - 1].get(ask["field"]) if reply["all"] else ask["old"]
+
+    items = ask["same"] if reply["all"] else [ask["item"]]
+    S.pending = [Change(item, ask["field"], old(item), new, by) for item in items]
+    S.reply, S.phase, S.error = reply, "saving", ""
 
 
 def reject() -> None:
@@ -202,12 +210,18 @@ def fix_panel() -> None:
     if last and last["by"] == "person" and (last["item"], last["field"]) == (ask["item"], ask["field"]):
         st.html(screen_note(f"“{screen.show(last['new'])}” was not accepted.", "Please look at it again."))
 
+    if ask["same"]:
+        st.html(f'<p class="same"><b>Items {screen.item_numbers(ask["same"])} have the same mistake.</b> You can fix them together.</p>')
+
     if ask["kind"] == "approve":
         st.html(screen.suggestion(ask, choices))
         approved = busy and S.reply["action"] == "approve"
         with st.container(key="buttons", horizontal=True, gap="small"):
             if approved:
                 st.button("Approved", key="saved", icon=":material/check:", disabled=True)
+            elif ask["same"]:
+                st.button(f"Approve for all {len(ask['same'])} items", key="approve_all", type="primary", on_click=approve, args=(True,), disabled=busy)
+                st.button(f"Only item {ask['item']}", key="approve", on_click=approve, disabled=busy)
             else:
                 st.button("Approve this change", key="approve", type="primary", on_click=approve, disabled=busy)
             if choices != [ask["new"]]:  # with one allowed value there is nothing else to use
@@ -226,7 +240,7 @@ def fix_panel() -> None:
         with st.container(key="answer", border=True):
             own_value(ask, choices, busy)
     st.button("Reject and stop", key="reject", type="tertiary", on_click=reject, disabled=busy)
-    st.html(screen.so_far(changes_now(), S.get("pending")) or "<span></span>")
+    st.html(screen.so_far(changes_now(), S.get("pending") or []) or "<span></span>")
 
 
 def own_value(ask: dict, choices: list[str], busy: bool) -> None:
@@ -241,13 +255,19 @@ def own_value(ask: dict, choices: list[str], busy: bool) -> None:
     if picked == ANOTHER:
         st.text_input("Type the value" if choices else label, key=f"typed_{S.step}", max_chars=MAX_TEXT, disabled=busy)
     if ask["field"] == "uoM":
-        st.html(f'<p class="soft">The quantity stays {screen.escape(screen.show(quantity(ask)))}. If the new unit means something else, '
+        stays = "Every quantity stays as it is" if ask["same"] else f"The quantity stays {screen.escape(screen.show(quantity(ask)))}"
+        st.html(f'<p class="soft">{stays}. If the new unit means something else, '
                 "stop here and check with the seller.</p>")
     show_error()
+    wait = busy or (picked is None and len(choices) <= 3)
     if busy and S.reply["action"] == "answer":
         st.button("Saved", key="saved", icon=":material/check:", disabled=True)
+    elif ask["same"]:
+        with st.container(key="save_buttons", horizontal=True, gap="small"):
+            st.button(f"Use this for all {len(ask['same'])} items", key="save_all", type="primary", on_click=save_own_value, args=(True,), disabled=wait)
+            st.button(f"Only item {ask['item']}", key="save", on_click=save_own_value, disabled=wait)
     else:
-        st.button("Use this value", key="save", type="primary", on_click=save_own_value, disabled=busy or (picked is None and len(choices) <= 3))
+        st.button("Use this value", key="save", type="primary", on_click=save_own_value, disabled=wait)
 
 
 def done_panel() -> None:
@@ -297,15 +317,18 @@ def draw_sheet() -> str:
         return screen.sheet(load_example(file), wrong=mistakes, foot=foot, checking=phase == "checking")
     result = S.result
     if result["status"] == "unsupported":
-        return screen.empty_sheet("This invoice cannot be shown.")
+        return screen.empty_sheet(result["message"])
     if phase == "done":
         return screen.sheet(result["invoice"], changes=changes_now(), stamp=True,
                             foot="Blue shows what you changed." if changes_now() else "Nothing had to change.")
     error = result.get("error")
-    wrong = [(error["item"], error["field"])] if error and phase != "saving" else []
+    ask = question(result) if phase == "fix" else None
+    same = ask["same"] if ask else []  # the person sees every item that one answer would change
+    wrong = [(item, error["field"]) for item in same or [error["item"]]] if error and phase != "saving" else []
     foot = "The red circle is the mistake that is still there." if phase == "stopped" else \
+        f"The red circles are the same mistake in {len(same)} items. Blue is already fixed." if same else \
         "The red circle is the mistake you are fixing now. Blue is already fixed."
-    return screen.sheet(result["invoice"], wrong=wrong, changes=changes_now(), active=True, fresh=S.get("pending"), foot=foot)
+    return screen.sheet(result["invoice"], wrong=wrong, changes=changes_now(), active=True, fresh=S.get("pending") or [], foot=foot)
 
 
 def changes_now() -> list[Change]:
@@ -313,10 +336,16 @@ def changes_now() -> list[Change]:
     error = S.result.get("error") if S.phase in ("fix", "saving", "stopped") else None
     asked = (error["item"], error["field"]) if error else None
     changes = [c for c in screen.changes_from(S.result["history"]) if c.place != asked]
-    return changes + [S.pending] if S.phase == "saving" else changes
+    return changes + S.pending if S.phase == "saving" else changes
 
 
 # ---- Small helpers
+
+@st.cache_resource
+def known_answers() -> dict:
+    """AI answers for all visitors, so the same question is not asked twice. Empty again after a restart."""
+    return {}
+
 
 @st.cache_data
 def template_file() -> bytes:

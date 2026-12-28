@@ -16,6 +16,7 @@ from .checker import UnsupportedInvoice, validate
 from .fixes import typed_value
 from .graph import build_graph, question
 from .rulebook import load_rulebook
+from .screen import item_numbers
 
 ENV_FILE = Path(__file__).parent.parent / ".env"
 
@@ -112,15 +113,22 @@ def _ask_person(ask: dict, invoice: dict) -> dict:
     else:
         print("  Suggested:     nothing, because there is no sure answer")
 
+    if ask["same"]:
+        print(f"  Items {item_numbers(ask['same'])} have the same mistake.")
+
     menu = "[a] approve  [t] type another value  [r] reject: " if suggested else "[t] type the value  [r] reject: "
     while True:
         key = input(f"  {menu}").strip().lower()
         if key == "a" and suggested:
-            return {"action": "approve"}
+            return {"action": "approve", "all": _for_all(ask)}
         if key == "r":
             return {"action": "reject"}
         if key == "t" and (value := _typed_value(ask["field"], choices)) != "":
-            return {"action": "answer", "value": value}
+            return {"action": "answer", "value": value, "all": _for_all(ask)}
+
+
+def _for_all(ask: dict) -> bool:
+    return bool(ask["same"]) and input(f"  Use this for all {len(ask['same'])} items? [y/n]: ").strip().lower() == "y"
 
 
 def _typed_value(field: str, choices: list[str]) -> str | float:

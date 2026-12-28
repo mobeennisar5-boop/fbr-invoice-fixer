@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from fbr_fixer import ai
@@ -23,6 +24,7 @@ class FakeAI:
 @pytest.fixture
 def app(monkeypatch):
     monkeypatch.setattr("fbr_fixer.screen.PAUSE", 0)
+    st.cache_resource.clear()  # the remembered AI answers
     return AppTest.from_file(APP, default_timeout=30)
 
 
@@ -292,3 +294,78 @@ def test_very_deep_file_gives_one_clear_line(app):
 def test_typed_value_has_a_limit(app, invoice):
     at = press(own_file(app, json.dumps(invoice | {"buyerNTNCNIC": ""}).encode()), "check")
     assert at.text_input(key="typed_1").max_chars == 500
+
+
+class CountingAI:
+    def __init__(self):
+        self.calls = 0
+
+    def invoke(self, _messages):
+        self.calls += 1
+        return ai.Choice(value=None, reason="Not clear.")
+
+
+def test_second_visitor_gets_the_remembered_answer(app, monkeypatch):
+    model = CountingAI()
+    monkeypatch.setattr(ai, "get_models", lambda: [("Fake", model)])
+    start(app, "Laptops sold by KG")
+    assert "AI was not sure" in text(start(AppTest.from_file(APP, default_timeout=30), "Laptops sold by KG"))
+    assert model.calls == 1
+
+
+def test_after_the_limit_the_person_decides(app, monkeypatch, invoice, item):
+    model = CountingAI()
+    monkeypatch.setattr(ai, "get_models", lambda: [("Fake", model)])
+    many = invoice | {"items": [item | {"uoM": f"box {n}"} for n in range(12)]}
+    at = press(own_file(app, json.dumps(many).encode()), "check")
+    for _ in range(10):
+        assert "AI was not sure" in text(at)
+        at.radio(key=f"pick_{at.session_state.step}").set_value("Numbers, pieces, units").run()
+        press(at, "save")
+    assert model.calls == 10
+    assert "You have used the 10 AI questions" in text(at) and not at.exception
+    press(press(at, "reject"), "restart")
+    assert "You have used the 10 AI questions" in text(press(own_file(at, json.dumps(many | {"items": [item | {"uoM": "sack"}]}).encode()), "check"))
+
+
+def test_refused_invoice_gives_the_reason_on_both_sides(app, invoice, item):
+    page = text(press(own_file(app, json.dumps(invoice | {"items": [item] * 201}).encode()), "check"))
+    assert page.count("This invoice has more than 200 items.") == 2 and "cannot be shown" not in page
+
+
+def same_units(invoice, item, count):
+    return json.dumps(invoice | {"items": [item | {"uoM": "box"}] * count}).encode()
+
+
+def test_same_mistake_in_all_items_is_fixed_with_one_answer(app, monkeypatch, invoice, item):
+    model = CountingAI()
+    monkeypatch.setattr(ai, "get_models", lambda: [("Fake", model)])
+    at = press(own_file(app, same_units(invoice, item, 11)), "check")
+    assert "Items 1 to 11 have the same mistake." in text(at)
+    assert at.button(key="save_all").disabled  # nothing is chosen for the person
+    at.radio(key="pick_1").set_value("Numbers, pieces, units").run()
+    assert at.button(key="save_all").label == "Use this for all 11 items"
+    press(at, "save_all")
+    assert at.session_state.phase == "done" and "Unit, items 1 to 11" in text(at)
+    assert model.calls == 1 and at.session_state.visitor.asked == 1
+
+
+def test_one_item_can_still_be_fixed_alone(app, invoice, item):
+    at = press(own_file(app, same_units(invoice, item, 3)), "check")
+    at.radio(key="pick_1").set_value("Numbers, pieces, units").run()
+    assert at.button(key="save").label == "Only item 1"
+    assert "Items 2 and 3 have the same mistake." in text(press(at, "save"))
+
+
+def test_suggestion_can_be_approved_for_all_items(app, invoice, item):
+    content = json.dumps(invoice | {"items": [item | {"rate": "17%"}] * 4}).encode()
+    at = press(own_file(app, content), "check")
+    assert at.button(key="approve_all").label == "Approve for all 4 items"
+    assert text(at).count('class="ring"') == 4  # every item that the button would change
+    press(at, "approve_all")
+    assert at.session_state.phase == "done" and "Tax rate, items 1 to 4" in text(at)
+
+
+def test_single_mistake_has_no_button_for_all(app):
+    at = start(app, "Laptops sold by KG")
+    assert not [b for b in at.button if b.key in ("save_all", "approve_all")] and at.button(key="save").label == "Use this value"

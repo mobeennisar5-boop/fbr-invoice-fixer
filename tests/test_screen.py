@@ -1,5 +1,6 @@
 import pytest
 
+from fbr_fixer import screen
 from fbr_fixer.screen import Change, changes_from, changes_table, heading, sheet, show
 
 
@@ -35,7 +36,7 @@ def test_sheet_marks_the_wrong_field_and_the_fixed_field(invoice):
 
 def test_only_the_new_change_is_animated(invoice):
     changes = [Change(None, "invoiceDate", "a", "b", "code"), Change(1, "uoM", "KG", "Liter", "ai")]
-    assert sheet(invoice, changes=changes, fresh=changes[1]).count("fresh") == 2  # the old and the new value
+    assert sheet(invoice, changes=changes, fresh=[changes[1]]).count("fresh") == 2  # the old and the new value
 
 
 @pytest.mark.parametrize("place", [(None, "sellerNTNCNIC"), (None, "buyerNTNCNIC"), (None, "buyerRegistrationType"),
@@ -68,3 +69,15 @@ def test_heading_says_missing_when_the_value_is_empty():
     assert heading(ask)[0] == "The buyer’s province is missing"
     assert heading(ask | {"old": "Karachi"})[0] == "The buyer’s province is not a province name"
     assert "0074" in heading(ask)[1]
+
+
+@pytest.mark.parametrize("numbers, text", [([4], "4"), ([1, 2], "1 and 2"), ([1, 2, 3], "1 to 3"), ([1, 3, 4, 5, 9], "1, 3 to 5 and 9"),
+                                           (list(range(1, 201)), "1 to 200")])
+def test_item_numbers_are_short(numbers, text):
+    assert screen.item_numbers(numbers) == text
+
+
+def test_the_same_fix_in_many_items_is_one_row():
+    changes = [Change(None, "invoiceDate", "a", "b", "code")] + [Change(n, "uoM", "box", "KG", "person") for n in range(1, 51)]
+    for html in (screen.so_far(changes), screen.changes_table(changes)):
+        assert "Unit, items 1 to 50" in html and html.count("box") == 1

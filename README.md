@@ -44,6 +44,8 @@ Copy `.env.example`, name the copy `.env`, and put a free Gemini key and a free 
 - Normal code makes the list of allowed answers. The AI picks one and gives a reason, or says it is not sure. An answer outside the list is thrown away.
 - The AI is asked only about units and provinces. Sale types and tax rates are tax decisions: normal code suggests one when our list leaves a single answer, and a person chooses otherwise.
 - If a unit is empty and the product can have more than one, the AI is not asked, because it could only guess.
+- If many items have the same wrong unit, sale type or tax rate, one answer can fix them all. The person chooses this with a button that says how many items it changes. Amounts are always decided one by one.
+- On the screen, the same question is asked only once: the answer is remembered for all visitors. Each visitor can cause 10 new AI questions. After that the app asks the person. The scoring always asks the AI again.
 - If Gemini is down, Groq is the backup. If both are down, the app asks you.
 - Buyer and seller names, tax numbers and full addresses are not sent to the AI. For a province it gets the typed value and the city. For an item it gets the product, description, sale type, rate and unit.
 - Free Gemini uses what you send to improve Google's products. Use fake invoices only.
@@ -106,6 +108,7 @@ The codes and messages come from [FBR's technical document, version 1.12](https:
 - Covers 18 error codes on sale invoices, for standard rate, reduced rate and 3rd schedule goods.
 - The screen is tested with Streamlit 1.69. After an upgrade, the look must be checked again.
 - Does not check further tax, total value, or SRO numbers.
+- The limit of 10 AI questions starts again when the page is opened again. It protects against accidents, not against somebody who wants to break it.
 - At most 200 items in one invoice, and 500 characters in one field. A bigger invoice is refused, never shortened.
 - Excel files must use our template. PDF files and photos cannot be read.
 - The hidden test is small (14 questions for the AI), so its scores are a check, not proof.

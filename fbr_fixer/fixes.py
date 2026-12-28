@@ -65,6 +65,11 @@ def apply_fix(invoice: dict, fix: Fix) -> dict:
     return fixed
 
 
+def plain(value: Any) -> str:
+    """For comparing what people typed: "box", "Box" and " BOX " are the same."""
+    return "" if value is None else " ".join(str(value).casefold().split())
+
+
 def allowed_answers(invoice: dict, code: str, item: int | None) -> list[str]:
     """Every answer from our lists that the checker would accept for this error. Empty when there is no list."""
     if code in ("0073", "0074"):

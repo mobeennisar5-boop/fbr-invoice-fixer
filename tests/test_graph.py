@@ -194,3 +194,59 @@ def test_too_long_answer_is_asked_again(invoice):
 def test_product_code_that_is_a_list_asks_the_person(invoice, item):
     ask = question(start(build_graph(), invoice | {"items": [item | {"hsCode": ["0101.2100"]}]}))
     assert (ask["kind"], ask["field"]) == ("answer", "hsCode")
+
+
+# ---- The same mistake in many items
+
+PIECES = "Numbers, pieces, units"
+
+
+def boxes(invoice, item, units):
+    return invoice | {"items": [item | {"uoM": unit} for unit in units]}
+
+
+def test_one_answer_can_fix_all_items_with_the_same_mistake(invoice, item):
+    graph = build_graph()
+    ask = question(start(graph, boxes(invoice, item, ["box", PIECES, " Box", "BOX", "sack"])))
+    assert ask["same"] == [1, 3, 4]
+    result = reply(graph, action="answer", value=PIECES, all=True)
+    assert [i["uoM"] for i in result["invoice"]["items"]] == [PIECES] * 4 + ["sack"]
+    assert [(h["item"], h["old"], h["new"], h["by"]) for h in result["history"]] == \
+        [(1, "box", PIECES, "person"), (3, " Box", PIECES, "person"), (4, "BOX", PIECES, "person")]
+    assert (question(result)["item"], question(result)["same"]) == (5, [])
+
+
+def test_one_approval_can_fix_all_items(invoice, item):
+    graph = build_graph()
+    ask = question(start(graph, invoice | {"items": [item | {"rate": "17%"}] * 3}))
+    assert (ask["kind"], ask["new"], ask["same"]) == ("approve", "18%", [1, 2, 3])
+    result = reply(graph, action="approve", all=True)
+    assert result["status"] == "passed" and len(result["history"]) == 3
+    assert {h["decision"] for h in result["history"]} == {"approve"}
+
+
+def test_without_all_only_one_item_changes(invoice, item):
+    graph = build_graph()
+    start(graph, boxes(invoice, item, ["box"] * 3))
+    result = reply(graph, action="answer", value=PIECES)
+    assert [i["uoM"] for i in result["invoice"]["items"]] == [PIECES, "box", "box"]
+    assert question(result)["same"] == [2, 3]
+
+
+@pytest.mark.parametrize("other", [{"hsCode": "4819.1000"}, {"uoM": "sack"}, {"uoM": ""}])
+def test_different_items_are_not_the_same_mistake(invoice, item, other):
+    items = [item | {"uoM": "box"}, item | {"uoM": "box"} | other]
+    assert question(start(build_graph(), invoice | {"items": items}))["same"] == []
+
+
+def test_amounts_are_always_fixed_one_by_one(invoice, item):
+    """Each item has its own tax, so one answer cannot be right for all."""
+    ask = question(start(build_graph(), invoice | {"items": [item | {"salesTaxApplicable": 5.0}] * 2}))
+    assert ask["code"] == "0104" and ask["same"] == []
+
+
+def test_all_is_refused_when_there_is_nothing_to_group(invoice, item):
+    graph = build_graph()
+    start(graph, boxes(invoice, item, ["box"]))
+    result = reply(graph, action="answer", value=PIECES, all=True)
+    assert question(result)["problem"] and result["history"] == []
